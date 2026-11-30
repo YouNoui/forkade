@@ -675,7 +675,7 @@ window.RumbleClarity=class{
     }draw(dt);requestAnimationFrame(frame);
   }
   window.EchoRumble={setSettingsPaused:v=>settingsPaused=!!v,get core(){return core;},online,ui,art,clarity,get lesson(){return lesson;},effectsReduced:reduce,start,draw,input,emote:()=>emoteTap=true,avatar:()=>({...avatar}),pause,frames,fork,stop:()=>{playing=false;},isPlaying:()=>playing};
-  const coop=new RumbleCoop({core,prepare:async()=>{playing=false;online.token=null;online.ghosts.forEach(g=>g.actor.root.visible=false);online.ghosts=[];core.config=null;core.options=RumbleV2Rules.options({hero:'volt',difficulty:'normal'});core.reset();await art.prepare('volt',{});$('post-panel').hidden=true;},begin:()=>{document.body.classList.add('coop');playing=true;paused=false;reported=false;$('sheet').hidden=true;frames.length=0;},disconnected:()=>{playing=false;},solo:()=>{document.body.classList.remove('coop');start();}});
+  const coop=new RumbleCoop({core,prepare:async()=>{playing=false;online.token=null;online.ghosts.forEach(g=>g.actor.root.visible=false);online.ghosts=[];core.config=null;core.options=RumbleV2Rules.options({hero:'volt',difficulty:'normal'});core.reset();await art.prepare('volt',{});$('post-panel').hidden=true;},begin:()=>{lessonSeen=true;RumbleLesson.remember();document.body.classList.add('coop');playing=true;paused=false;reported=false;$('sheet').hidden=true;frames.length=0;},disconnected:()=>{playing=false;},solo:()=>{document.body.classList.remove('coop');start();}});
   window.EchoRumble.coop=coop;
   $('start').focus();requestAnimationFrame(frame);
 })();
