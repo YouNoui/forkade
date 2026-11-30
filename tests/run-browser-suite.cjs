@@ -7,7 +7,7 @@ const scripts = [
   'drift-upgrade', 'trail-upgrade', 'glass-upgrade', 'wrecker-upgrade',
   'demo-upgrade', 'match-upgrade', 'rampage-upgrade', 'rampage-browser',
   'echo3d-upgrade', 'echo3d-browser', 'rumble-sharing-browser',
-  'rumble-browser', 'rumble-clarity-browser', 'coop-availability', 'rumble-v2-browser', 'offline', 'portal-browser'
+  'rumble-browser', 'rumble-clarity-browser', 'coop-availability', 'rumble-v2-browser', 'offline', 'portal-browser', 'skyhop-portal-browser'
 ];
 function run(name, extra = {}) {
   return new Promise((resolve, reject) => {
@@ -27,6 +27,7 @@ function run(name, extra = {}) {
   await run('skyhop-feel', { WEBKIT: '1' });
   await run('coop-availability', { WEBKIT: '1' });
   await run('portal-browser', { WEBKIT: '1' });
+  await run('skyhop-portal-browser', { WEBKIT: '1' });
   await run('rumble-clarity-browser', { WEBKIT: '1' });
   await run('game-live');
   const fixture = serve();

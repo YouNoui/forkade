@@ -1,5 +1,7 @@
 # CrazyGames launch boundary
 
+The collection below remains supported. The **Sky Hop-only** resubmission has its own `portal/crazygames-skyhop.zip`, with no collection features; see [the standalone build notes](crazygames-skyhop.md). The default builder generates both packages.
+
 Requirements checked 30 November 2026. This PR prepares **Basic Launch only**; it does not submit, register an account, install the SDK, or change the public site. The owner explicitly retained the existing local retention features on that date.
 
 Run the normal AGENTS generators, then `python tools/build_portal.py`. Upload `portal/crazygames.zip` as an HTML5 build; `index.html` is at its root. `portal/manifest.json` records measured bytes, file count and SHA-256. With no SDK, the **whole uncompressed package** counts as initial download: check against 50 MB initial, 250 MB total and 1,500 files, not merely the compressed ZIP. The mobile homepage threshold is 20 MB. All paths are relative and runtime assets are embedded. [Technical requirements](https://docs.crazygames.com/requirements/technical/)
