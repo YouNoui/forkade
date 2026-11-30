@@ -1,0 +1,18 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),digest=b=>crypto.createHash('sha256').update(b).digest('hex');
+function tree(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?tree(path.join(dir,e.name)):[path.join(dir,e.name)]);}
+test('portal build is deterministic, within Basic limits and leaves every normal-site byte untouched',()=>{
+ const before=new Map(tree(path.join(root,'web')).map(f=>[f,digest(fs.readFileSync(f))])),out=fs.mkdtempSync(path.join(os.tmpdir(),'forkade-portal-'));
+ try{const build=()=>execFileSync(process.platform==='win32'?'python':'python3',['tools/build_portal.py','--output',out],{cwd:root,stdio:'pipe'});build();const first=digest(fs.readFileSync(path.join(out,'crazygames.zip')));build();assert.equal(digest(fs.readFileSync(path.join(out,'crazygames.zip'))),first);
+  const report=JSON.parse(fs.readFileSync(path.join(out,'manifest.json')));assert.ok(report.initialDownloadBytes<=50e6&&report.totalBytes<=250e6&&report.files<=1500);assert.equal(report.initialDownloadBytes,report.totalBytes);assert.equal(report.sdk,false);
+  const shipped=JSON.parse(fs.readFileSync(path.join(root,'portal/manifest.json'))),zip=fs.readFileSync(path.join(root,'portal/crazygames.zip'));assert.equal(shipped.sha256,digest(zip));assert.equal(shipped.zipBytes,zip.length);assert.equal(shipped.totalBytes,report.totalBytes);assert.equal(shipped.initialDownloadBytes,report.initialDownloadBytes);assert.equal(shipped.files,report.files);
+  assert.deepEqual(new Map(tree(path.join(root,'web')).map(f=>[f,digest(fs.readFileSync(f))])),before,'portal generation must never mutate the main site');
+  const contents=file=>execFileSync(process.platform==='win32'?'python':'python3',['-c','import zipfile,hashlib,json,sys; z=zipfile.ZipFile(sys.argv[1]); print(json.dumps({n:hashlib.sha256(z.read(n)).hexdigest() for n in sorted(z.namelist())}))',file],{encoding:'utf8'});
+  assert.equal(contents(path.join(out,'crazygames.zip')),contents(path.join(root,'portal/crazygames.zip')),'checked-in ZIP content must match current sources across zlib versions');
+  const html=execFileSync(process.platform==='win32'?'python':'python3',['-c','import zipfile,sys;sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read("index.html"))',path.join(out,'crazygames.zip')],{encoding:'utf8',maxBuffer:20e6});
+  assert.deepEqual(require('../tools/scan_client.cjs').scan(html),[],'scan portal client without exposing matches');
+  execFileSync(process.platform==='win32'?'python':'python3',['-c','import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert all(0 <= z.read(n).find(b"<meta charset=") < 1024 for n in ["index.html","fair.html"])',path.join(out,'crazygames.zip')]);
+  for(const name of fs.readdirSync(path.join(root,'web/games')).filter(n=>n.endsWith('.js')))assert.ok(html.includes(fs.readFileSync(path.join(root,'web/games',name),'utf8').replace(/\r\n/g,'\n')),'unchanged game source: '+name);
+  const entries=JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',['-c','import json,zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); print(json.dumps(z.namelist()))',path.join(out,'crazygames.zip')],{encoding:'utf8'}));assert.ok(entries.includes('index.html'));assert.ok(entries.every(n=>!/(?:admin|stats|sw\.js|manifest\.webmanifest|privacy|terms|\.env)/i.test(n)));assert.ok(entries.every(n=>!n.startsWith('/')&&!n.includes('..')));
+ }finally{fs.rmSync(out,{recursive:true,force:true});}
+});
