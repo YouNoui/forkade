@@ -31,7 +31,8 @@ function inspect(){
  if(document.documentElement.scrollWidth>innerWidth)fail.push('Document horizontal overflow');
  return {fonts:[...fonts].sort(),radii:[...radii].sort(),offGrid:[...spacing].sort(),buttonStyles:[...buttons].sort(),fail:[...new Set(fail)]};
 }
-(async()=>{fs.mkdirSync(out,{recursive:true});const f=serve();await new Promise(r=>f.app.listen(0,'127.0.0.1',r));const base=process.env.CHECK_URL||'http://127.0.0.1:'+f.app.address().port;const browser=await chromium.launch({channel:'chromium',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const results=[];
+module.exports=inspect;
+if(require.main===module)(async()=>{fs.mkdirSync(out,{recursive:true});const f=serve();await new Promise(r=>f.app.listen(0,'127.0.0.1',r));const base=process.env.CHECK_URL||'http://127.0.0.1:'+f.app.address().port;const browser=await chromium.launch({channel:'chromium',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const results=[];
  try{for(const width of [390,1280]){const c=await browser.newContext({viewport:{width,height:844},hasTouch:width===390,isMobile:width===390,serviceWorkers:'block',reducedMotion:'reduce',extraHTTPHeaders:{DNT:'1'}});
  try{for(const scene of (process.env.STYLE_SCENES?process.env.STYLE_SCENES.split(','):['home','skyhop-start','game-over','locker','settings','rankings','rumble','rumble-play','echo3d','rampage','fair','admin','playground','delete','privacy','terms','guidelines'])){
  const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});await p.route('**/api/**',r=>r.fulfill({contentType:'application/json',body:'{"rows":[],"entries":[]}'}));
