@@ -88,14 +88,14 @@ canvas{display:block;width:100%;height:100%}button{min-height:44px;min-width:44p
   #skyhop-start-play{position:sticky;bottom:0;width:100%}
   #skyhop-start-saved{min-height:calc(var(--t-xs) * 1.45)}
   /* Time Gaps keeps touch rewind and jump below the canvas in either orientation. */
-  body.touch .stage[data-mode="time-gaps"]:not(.d3){box-sizing:border-box;padding-top:calc(var(--s7) + var(--s4));padding-bottom:calc(var(--s7) + var(--s6))}
-  body.touch .stage[data-mode="time-gaps"]:not(.d3) #game{width:min(100vw,calc((100dvh - 160px) * 900 / 560));max-height:calc(100dvh - 160px)}
-  body.touch .stage[data-mode="time-gaps"].portrait-game #game{width:min(100vw,calc((100dvh - 160px) * 560 / 900))}
-  body.touch .stage[data-mode="time-gaps"] .touchctl .pad{display:flex;gap:var(--s2);left:var(--s4);bottom:max(var(--s2),env(safe-area-inset-bottom))}
-  body.touch .stage[data-mode="time-gaps"] .touchctl .u,body.touch .stage[data-mode="time-gaps"] .touchctl .dn{display:none!important}
-  body.touch .stage[data-mode="time-gaps"] .touchctl .side{flex-direction:row;right:var(--s4);bottom:max(var(--s2),env(safe-area-inset-bottom))}
-  body.touch .stage[data-mode="time-gaps"] .touchctl .tbtn{position:static;width:52px;height:52px;color:var(--text);background:var(--panel2)}
-  body.touch .stage[data-mode="time-gaps"] .touchctl .ps{width:44px}
+  body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]):not(.d3){box-sizing:border-box;padding-top:calc(var(--s7) + var(--s4));padding-bottom:calc(var(--s7) + var(--s6))}
+  body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]):not(.d3) #game{width:min(100vw,calc((100dvh - 160px) * 900 / 560));max-height:calc(100dvh - 160px)}
+  body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]).portrait-game #game{width:min(100vw,calc((100dvh - 160px) * 560 / 900))}
+  body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .pad{display:flex;gap:var(--s2);left:var(--s4);bottom:max(var(--s2),env(safe-area-inset-bottom))}
+  body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .u,body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .dn{display:none!important}
+  body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .side{flex-direction:row;right:var(--s4);bottom:max(var(--s2),env(safe-area-inset-bottom))}
+  body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .tbtn{position:static;width:52px;height:52px;color:var(--text);background:var(--panel2)}
+  body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .ps{width:44px}
 
 </style></head><body><div id="top"><button class="btn" id="back">× Menu</button><span id="hud"></span><button class="btn" id="pause" aria-label="Pause">Ⅱ</button><button class="btn" id="settings" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3M4 4l2 2m8 8 2 2M4 16l2-2m8-8 2-2"/></svg></button></div>
 <div id="notice"></div><div id="goal"></div><div id="stick" aria-label="Movement joystick"><div id="knob"></div></div><div id="bar"><div id="energy"></div></div>
