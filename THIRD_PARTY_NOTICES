@@ -22,3 +22,6 @@ colour treatments, accessories, game rules and story are original work.
 Assets are converted to meshopt GLB, animation clips selected, and texture atlases
 resized by tools/build_rumble_assets.mjs. Manifest records source URLs and SHA-256.
 No asset CDN or third-party runtime requests are used.
+
+Rumble clarity effects (2026)
+The echo labels/trails, arena grading, hit feedback and synthesized hit/dash tones are original Forkade code (MIT). No new third-party assets are included; character/world meshes remain the CC0 KayKit assets credited above.
