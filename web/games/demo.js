@@ -8,7 +8,10 @@
   const CELL = 30, COLS = 14, ROWS = 12, EMPTY = 0, BLOCK = 1, STEEL = 2, GAS = 3, MAX_DEBRIS = 150;
 
   class Demo extends NE.GameBase {
+    configureRound(options={}){this.demoLevels=!options.daily&&options.demoLevels===true;this.unranked=this.demoLevels;}
+    frame(ctx,dt){if(this.demoLevels){this.campaign.frame(dt);return;}super.frame(ctx,dt);}
     reset() {
+      if(this.demoLevels){this.score=0;this.state='play';this.hint=false;this.campaign=new NE.DemoCampaign(this);return;}
       this.elapsed=0;this.fxSeed=4919;this.makeTiles();this.gx = 60; this.gy = this.H - 40 - ROWS * CELL;
       this.level = 1; this.score = 0; this.state = "play";
       this.btn = { x: this.W - 210, y: this.H - 110, w: 170, h: 54 };
@@ -158,6 +161,7 @@
       }
     }
     snapshot() {
+      if(this.demoLevels)return this.campaign.snapshot();
       // don't record the result screens: then holding R from "still standing" always reaches your plan
       if (this.state !== "play" || this.phase === "fail" || this.phase === "clear") return null;
       return { grid: this.grid.slice(), charges: this.charges.slice(), left: this.left, phase: this.phase,
@@ -166,6 +170,7 @@
                debris: this.debris.map(d => ({ ...d })) };
     }
     restore(s) {
+      if(this.demoLevels){this.campaign.restore(s);return;}
       this.grid = s.grid.slice(); this.charges = s.charges.slice(); this.queue = s.queue.map(q => ({ ...q }));
       this.debris = s.debris.map(d => ({ ...d }));
       Object.assign(this, { left: s.left, phase: s.phase, boomT: s.boomT, wave: s.wave, fallT: s.fallT, idle: s.idle,
