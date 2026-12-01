@@ -340,7 +340,6 @@
     background:repeating-linear-gradient(90deg, rgba(34,225,255,.06) 0 1px, transparent 1px 28px), repeating-linear-gradient(0deg, rgba(34,225,255,.06) 0 1px, transparent 1px 28px), var(--base);}
   .f-pic img{width:100%; height:100%; object-fit:cover; display:block; transition:filter .45s var(--ease-out), opacity .45s var(--ease-out), transform .45s var(--ease-out);}
   .f-pic.half img{filter:blur(8px) saturate(.6); opacity:.55; transform:scale(1.04);}
-  .f-pic b{position:absolute; left:12px; bottom:10px; font-size:var(--t-xs); letter-spacing:.08em; color:var(--text); text-shadow:0 1px 8px #000;}
   .f-q h3{margin:0 0 var(--s2); font-size:var(--t-md);}
   .f-chips{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2);}
   .f-chips button{min-height:56px; text-align:left; flex-direction:column; align-items:flex-start; justify-content:center; gap:var(--s1); font-size:var(--t-sm);}
@@ -574,7 +573,7 @@
     <section class="finder" id="finder" aria-labelledby="finder-title">
       <h2 id="finder-title">Find your game in 10 seconds</h2>
       <div class="f-progress"><span id="f-step">Step 1 of 2</span><div class="f-bar"><i id="f-fill"></i></div></div>
-      <div class="f-pic" id="f-pic" aria-hidden="true"><img id="f-img" alt="" width="1200" height="630" hidden><b id="f-name"></b></div>
+      <div class="f-pic" id="f-pic" aria-hidden="true"><img id="f-img" alt="" width="1200" height="630" hidden></div>
       <div class="f-q" id="f-q"></div>
       <div class="f-done" id="f-done" hidden></div>
     </section>
@@ -3836,8 +3835,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         { k: "think", t: "Think", d: "puzzles and combos", quick: "match", long: "demo" }];
       const LENS = [{ k: "quick", t: "Short rounds", d: "quick restarts" }, { k: "long", t: "Longer runs", d: "a course or a level" }];
       const $ = id => document.getElementById(id), ans = {};
-      const pic = (id, half) => { const img = $("f-img"); img.hidden = false; img.src = "og/" + id + ".png"; $("f-pic").classList.toggle("half", half);
-        $("f-name").textContent = half ? "" : names[id]; };
+      const pic = (id, half) => { const img = $("f-img"); img.hidden = false; img.src = "og/" + id + ".png"; $("f-pic").classList.toggle("half", half); };
       const chips = (list, onPick) => `<div class="f-chips">${list.map(o => `<button class="btn card-btn" type="button" data-k="${o.k}"><strong>${o.t}</strong><small>${o.d}</small></button>`).join("")}</div>`;
       function step(n) {
         $("f-done").hidden = true; $("f-q").hidden = false;
@@ -4081,7 +4079,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
   <script>
 /* Version-aware update recovery. No cookies, no telemetry. */
 (()=>{'use strict';
- const version='v63',updated='30 Nov';window.ForkadeVersion={version,updated};
+ const version='v64',updated='30 Nov';window.ForkadeVersion={version,updated};
  const label=document.createElement('p');label.id='app-version';label.className='hint';label.textContent='Version '+version+' · updated '+updated;document.querySelector('#settings .sheet')?.append(label);
  if(location.protocol==='file:'||!('serviceWorker'in navigator))return;
  let reg,pending=false,reloading=false;const hadController=!!navigator.serviceWorker.controller;

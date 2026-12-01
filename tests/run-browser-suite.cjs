@@ -2,7 +2,7 @@
 const { spawn } = require('node:child_process');
 const serve = require('./server.cjs');
 const scripts = [
-  'style', 'security', 'growth', 'promo-browser', 'assist', 'bonus', 'experiment', 'fair', 'ux',
+  'style', 'finder-browser', 'security', 'growth', 'promo-browser', 'assist', 'bonus', 'experiment', 'fair', 'ux',
   'update-browser', 'social-browser', 'game-upgrades', 'skyhop-time-gaps', 'skyhop-feel', 'prism-upgrade',
   'drift-upgrade', 'trail-upgrade', 'glass-upgrade', 'wrecker-upgrade',
   'demo-upgrade', 'match-upgrade', 'rampage-upgrade', 'rampage-browser',
@@ -24,6 +24,7 @@ function run(name, extra = {}) {
   await run('browser', { WEBKIT: '1' });
   for (const name of scripts) await run(name, { RUMBLE_CI: process.env.CI ? '1' : '', SECURITY_BROWSER: name==='security'?'1':'' });
   await run('skyhop-time-gaps', { WEBKIT: '1' });
+  await run('finder-browser', { WEBKIT: '1' });
   await run('skyhop-feel', { WEBKIT: '1' });
   await run('coop-availability', { WEBKIT: '1' });
   await run('portal-browser', { WEBKIT: '1' });
