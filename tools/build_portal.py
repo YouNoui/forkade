@@ -132,5 +132,49 @@ def build(output):
     print(json.dumps(report))
     return files
 
+def build_skyhop(output):
+    """A separate shell around the canonical Sky Hop simulation, never the hub."""
+    if output.resolve() == WEB or WEB in output.resolve().parents:
+        raise ValueError('Portal output must stay outside the normal site')
+    engine = read(WEB/'engine.js')
+    engine = section(engine, '  /* ---------------------------------------------------------- rewards', '  // Procedural worlds', read(SOURCE/'skyhop-local.js')+'\n')
+    engine = section(engine, '  const Input = {', '  /* ------------------------------------------------------------- sound', read(SOURCE/'skyhop-input.js')+'\n')
+    engine = once(engine, '    addEventListener("keydown", e => { if (e.code === "Escape") stop(); });', '')
+    engine = once(engine, '"P resume   ESC menu"', '"Press P or Resume"')
+    engine = once(engine, 'if (this._ac && this._ac.state === "suspended") this._ac.resume();', 'if (this._ac && ["suspended","interrupted"].includes(this._ac.state)) this._ac.resume();')
+    engine = once(engine, '      this.rewind.overlay(ctx, this.W, this.H);', "      if(this.rewind.active&&!settings.reduceMotion){ctx.fillStyle='rgba(160,123,255,.12)';ctx.fillRect(0,0,this.W,this.H);}")
+    engine = section(engine, '      // best-score line under', '      // reward toasts', '')
+    engine = once(engine, "      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||'Assist',16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});", '')
+    engine = once(engine, '      text(ctx, `${rewards.cores()} cores`, this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });', '')
+    engine = once(engine, '    ctx.font = `${bold ? "bold " : ""}${size}px Consolas, "SF Mono", ui-monospace, monospace`;', '    size=Math.max(size,12*ctx.canvas.width/(ctx.canvas.clientWidth||ctx.canvas.width));\n    ctx.font = `${bold ? "bold " : ""}${size}px Consolas, "SF Mono", ui-monospace, monospace`;')
+    # Render ticks are fixed at 60 Hz: no jump-height changes on 144/165 Hz displays.
+    engine = once(engine, '    current.frame(ctx, dt);\n    Input.clearPressed();', '    loop.debt=(loop.debt||0)+dt;\n    while(loop.debt>=1/60){current.frame(ctx,1/60);Input.clearPressed();loop.debt-=1/60;}')
+    engine = once(engine, '    sfx.ensure();                       // unlock audio on this user gesture', '    loop.debt=0; sfx.ensure(); // unlock audio on this user gesture')
+    settings = read(WEB/'settings.js').replace("'forkade-settings'", "'skyhop-settings'").replace('analytics: true', 'analytics: false')
+    html = read(SOURCE/'skyhop.html').replace('/* UI_KIT */', read(WEB/'ui.css'))
+    game=read(WEB/'games/skyhop.js')
+    # Only the renderer's HUD is replaced by accessible CSS-sized text outside play.
+    game=section(game, '      // A rewound apex can be near', '    }\n  }\n  NE.register', '')
+    for marker, code in [('SETTINGS', settings), ('ENGINE', engine), ('GAME', game), ('SHELL', read(SOURCE/'skyhop.js'))]:
+        html = once(html, '/* '+marker+' */', code)
+    policy = "default-src 'none'; script-src " + ' '.join(sorted(hashes(html))) + "; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    html = once(html, '<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'">')
+    files = {'index.html':html.encode(), 'LICENSE.txt':read(ROOT/'LICENSE').encode()}
+    total = sum(map(len, files.values()))
+    if total > 50_000_000 or len(files)>1500:
+        raise ValueError('Basic Launch limits exceeded')
+    output.mkdir(parents=True, exist_ok=True)
+    target=output/'crazygames-skyhop.zip'
+    with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+        for name,data in sorted(files.items()):
+            info=zipfile.ZipInfo(name,(2026,1,1,0,0,0));info.create_system=3;info.external_attr=0o644<<16
+            archive.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    report={'title':'Sky Hop','initialDownloadBytes':total,'totalBytes':total,'files':len(files),'zipBytes':target.stat().st_size,'indexBytes':len(files['index.html']),'sdk':False,'initialSizeRule':'Without SDK, the entire uncompressed package counts as initial download.','sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'simulationSha256':hashlib.sha256(read(WEB/'games/skyhop.js').encode()).hexdigest()}
+    (output/'skyhop-manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(report))
+    return files
+
 if __name__ == '__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,default=ROOT/'portal');args=parser.parse_args();build(args.output)
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,default=ROOT/'portal');parser.add_argument('--target',choices=['all','collection','skyhop'],default='all');args=parser.parse_args()
+    if args.target in ['all','collection']:build(args.output)
+    if args.target in ['all','skyhop']:build_skyhop(args.output)
