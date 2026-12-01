@@ -1,12 +1,12 @@
 # Games feel audit
 
-30 November 2026 · source baseline: `main` at `9743362` · Step 1, documentation only.
+30 November 2026 · source baseline: `main` at `9743362` · Step 1 source audit. Step 2 revised by owner decision on 1 December 2026; this revision is planning only.
 
 Read all thirteen classic game implementations, their input/render/update paths, the shared engine, and the 3D shells. A read-only comparison on 30 November confirmed that all thirteen game source files served by playforkade.com match this baseline byte-for-byte. Echo Rumble is excluded: its work belongs to `feat/rumble-clarity` / PR #55. This is a source-based assessment, supplemented by existing PR #55 browser captures of Sky Hop, Prism Stacks and ECHO 3D at 390px and Rampage 3D at 1280px. Those captures are supporting visual evidence, not a new playtest, timing measurement or physical-device test. Other visual concerns below are source-based hypotheses to check during each game's work.
 
 ## Priority: weakest to strongest
 
-Sky Hop is first by owner decision because it is the CrazyGames hook, regardless of its relative polish. The remaining order weighs first-ten-second comprehension, control/feedback clarity and visual readability. It is an editorial ranking, not player research or retention data. “Says it” distinguishes the in-game explanation from launcher copy; the first column is also the proposed implementation order after this audit is merged.
+Sky Hop is first by owner decision because it is the CrazyGames hook, regardless of its relative polish. The remaining order weighs first-ten-second comprehension, control/feedback clarity and visual readability. It is an editorial ranking, not player research or retention data. “Says it” distinguishes the in-game explanation from launcher copy. The table preserves the original audit, not the implementation queue: the 1 December Step 2 plan below replaces the all-games, weakest-first rollout.
 
 | Order / game | Must understand in the first 10 seconds | Does the game say it? | Graphics weak spots | Feel weak spots | Existing difficulty ramp / visibility gap |
 | --- | --- | --- | --- | --- | --- |
@@ -28,16 +28,105 @@ Sky Hop is first by owner decision because it is the CrazyGames hook, regardless
 
 All eleven 2D games already opt into shared World/Juice backgrounds, music, particles and saved first-run hints. The [engine](../web/engine.js) dismisses a hint on the first tap or key press and stores that fact with try/catch. Improve that existing teaching path rather than layering competing hints over it. Give each game one goal sentence, then device-appropriate controls; do not describe keyboard actions that do not exist. Match/Prism already have colour-blind symbols: preserve them and make essential silhouettes readable without colour.
 
-Replay value should come from learning routes, steering, aiming, planning chains and recovering with rewind. Explain existing difficulty transitions first. No fake timers, loss-aversion pressure, extra gambling or paid mechanics; leave gifts, prize machine, reward constants, rankings, Daily rules and privacy/legal copy alone. Rampage's current round clock is a gameplay constraint, not a new retention device.
+Replay value should come from learning routes, steering, aiming, planning chains and recovering with rewind. Explain existing difficulty transitions; the selected games below also get new, authored level progression. No fake timers, loss-aversion pressure, gambling or paid mechanics; leave gifts, prize machine, reward constants, rankings, Daily rules and privacy/legal copy alone. Rampage's current round clock is a gameplay constraint, not a new retention device.
 
 Use trio B and [STYLE.md](STYLE.md) for new visual work, with explicit review of its existing game-art exception. Keep 44px touch targets and readable scores. Route sounds through the master gain; reduceMotion must cover custom animation paths as well as shared effects. Keep new effects cosmetic, bounded and separate from gameplay RNG/snapshots. Prefer existing procedural art; any added assets must be CC0 and credited in THIRD_PARTY_NOTICES.
 
 For Sky Hop, preserve Assist/rewind rescue, the exact classic-parity assertion in [skyhop-time-gaps.cjs](../tests/skyhop-time-gaps.cjs), and the opt-in, fixed-per-round, non-Daily Time Gaps mode. Its visibility improvements must not change classic seeded simulation. The existing [Time Gaps specification](skyhop-time-gaps.md) remains the mechanic reference.
 
+## Step 2: two deep passes after Sky Hop
+
+Owner decision, 1 December: stop the shallow sweep across every game. Sky Hop stays first (feel PR #57 merged; standalone portal PR #58 is its own delivery). After that, give **Demolition Chain**, then **Pulse Breaker**, one complete deep pass each. All other audit rows are parked, including Tower Wrecker; Echo Rumble remains excluded. These two are among the audit's strongest concepts, with distinct reasons to replay. This is a design judgment supported by the source audit, not a claim of measured player preference.
+
+| Order after Sky Hop | Why this concept earns a deep pass | Scope of its single game PR |
+| --- | --- | --- |
+| 1. Demolition Chain | Planning a charge, seeing a chain collapse a building, then rewinding to improve it is a complete puzzle loop. Its existing bounded solver/fallback provides a useful foundation for fair authored challenges. | A 20-level demolition route with visible goals, a level map and four discoveries. Preserve proof of solvability, extend it for new materials, and make blast reach, supports and chain order readable. |
+| 2. Pulse Breaker | Paddle aiming, readable reinforced bricks and blast cascades already provide strong moment-to-moment feedback. Short walls can teach a skill, then test it in a new arrangement; it complements Demolition Chain's slower planning. | A 20-level forge route with a level map, four discoveries, legible trajectories and distinctive impact/pickup feedback. Keep launches and every new moving obstacle deterministic and rewind-safe. |
+
+Tower Wrecker is also strong, but choosing both destruction games would spend the limited deep-pass scope on similar material/collapse ideas. Prism's two simultaneous clear rules still need a larger comprehension fix. Neither becomes a third project by default.
+
+### Shared campaign contract
+
+- Complement the existing endless/classic mode with a clearly named Levels mode. Each level has **one stated win condition**, visible progress and a target playing time of **1–3 minutes**. That is a design/playtest target, not a countdown or forced delay; reading, planning and pause can take longer. Give the goal on the map, at entry and in play. Keep the one-line opening goal and a saved, skippable first-run hint (local flag with try/catch), with accurate touch and keyboard wording.
+- A visible map shows all 20 nodes, completed/current/available states, replay of completed levels and the next discovery, for example “Level 9: ???”. New mechanics arrive at levels **5, 9, 13 and 17**, four levels apart: introduce safely, practise, vary, then combine. Teasers reveal the actual mechanic on arrival. No daily locks, streak loss, limited offers, bonus currencies or grind gates.
+- Failure offers **Restart this level** immediately, free and without losing earlier completion. Restart restores the identical authored seed, layout, launch sequence, resources and level-entry simulation state. Lives, if used within a level, refill on restart; there is no energy system, wait, ad or paid retry. Success offers the next level and map; completed levels remain freely replayable.
+- Use a versioned level catalogue and fixed per-level seeds. Gameplay randomness uses the existing seeded RNG and is independent of cosmetic effects. Snapshot/restore must cover new timers, materials, obstacles, trigger queues, objectives, resource counts and RNG state; rewind may undo an in-progress finish. Commit local completion only at the explicit completed-level transition, idempotently, outside transient rewind history. Local progress uses try/catch, survives reload, and denied storage still permits play. No new analytics or network progress service.
+- Levels are a separate, local, unranked mode, unavailable in Daily. Do not send campaign scores to existing rankings/Post, grant new cores/badges or change reward constants. Preserve the existing endless/classic scoring, rewards, Daily routes and Assist behaviour; Assist stays explicit, fixed per level attempt and keeps its existing exclusions. Rewind remains usable, including failure rescue where supported. Any shared-engine change requires proof that unrelated games are unchanged.
+- Every meaningful action gets immediate, legible feedback: selection/rejection, aim/launch, impact/clear, pickup, rewind, failure and success. Use bounded pops, trails, flashes and particles; small shakes and combo celebrations mark real events. All sound goes through the master gain, respecting mute and Safari unlock. reduceMotion removes shake and decorative motion and substitutes stable outlines/text; it must not hide collision, objective or timing information. Effects must not consume gameplay RNG or alter outcomes.
+- Follow [STYLE.md](STYLE.md), trio B, readable CSS-sized scores/goals, 44px targets and the existing game-art exception. Give each four-level chapter a consistent lighting/background treatment without obscuring play. Material symbols, silhouettes, line styles and text must work without colour. Existing procedural art first; added assets only CC0 with complete THIRD_PARTY_NOTICES credits. No new paid features, gambling, fake timers or loss-aversion pressure.
+
+### Planned levels: Demolition Chain
+
+Each listed goal means “Leave nothing above the marked line”; the site name identifies the arrangement, not an extra win condition. Show the charge budget before play. Difficulty comes from readable placement decisions rather than smaller targets or hidden rules. The new fuse rail carries one blast along its marked connected path; a blast baffle blocks a direct blast but can be bypassed by another route. Teach these rules explicitly and extend the solver before using either in a shipped level.
+
+| Level | Site / stated goal | Discovery or variation |
+| --- | --- | --- |
+| 1 | Lower the single tower below the line. | Place/remove a charge; clear blast outline. |
+| 2 | Lower the wide tower below the line. | Choose between two support columns. |
+| 3 | Lower the gas-linked tower below the line. | First gas chain, with a marked larger footprint. |
+| 4 | Lower both linked towers below the line. | Combine support choice and gas; visible charge budget. |
+| 5 | Lower the steel-capped tower below the line. | Discovery: marked steel needs two small hits. |
+| 6 | Lower the steel-footed tower below the line. | Expose the support before collapsing the cap. |
+| 7 | Lower the stepped steel site below the line. | Route gas around reinforced cells. |
+| 8 | Lower the paired steel towers below the line. | Apply steel and gas rules together. |
+| 9 | Lower the rail-linked tower below the line. | Discovery: fuse rails carry a blast along a shown path. |
+| 10 | Lower the remote tower below the line. | Reach a support through one bent rail. |
+| 11 | Lower the split-rail site below the line. | Choose between two clearly marked rail routes. |
+| 12 | Lower the steel-and-rail site below the line. | Combine rail reach with reinforced supports. |
+| 13 | Lower the baffled tower below the line. | Discovery: a marked baffle blocks direct blast reach. |
+| 14 | Lower the twin-baffle site below the line. | Find the exposed side; preview the blocked footprint. |
+| 15 | Lower the baffled rail site below the line. | Carry a blast around a baffle using a rail. |
+| 16 | Lower the protected gas site below the line. | Combine baffles, gas and steel without a new rule. |
+| 17 | Lower the bridge site below the line. | Discovery: a shared support joins two towers. |
+| 18 | Lower the split-support bridge below the line. | Two support routes, one clearly stated charge budget. |
+| 19 | Lower the reinforced bridge below the line. | Combine shared support, rails and steel. |
+| 20 | Lower the final connected site below the line. | Combine all learned rules; no surprise material. |
+
+Every shipped seed needs a verified solution within its visible budget, including new rail/baffle/support behaviour. A bounded search that cannot prove a site must reject it or use a verified fallback, never call it solvable on appearance. Validate the solution through the real simulation as well as the solver. Restarts keep the same site, so experimenting and rewind teach cause and effect.
+
+### Planned levels: Pulse Breaker
+
+The single goal is “Clear the marked wall”; required bricks are visually distinct from unbreakable boundaries. Chapters change aiming problems rather than merely increasing ball speed or HP. New shutters move on a deterministic, visibly forecast cycle; paired relay targets open a marked lane once both are hit, without a hidden time limit. Neither may trap the ball forever or make required bricks unreachable.
+
+| Level | Wall / stated goal | Discovery or variation |
+| --- | --- | --- |
+| 1 | Clear the launch wall. | Launch and return the ball; wide, readable targets. |
+| 2 | Clear the two side pockets. | Teach paddle-edge bounce angles. |
+| 3 | Clear the stepped wall. | Aim into gaps; introduce a clearly marked wide-paddle drop. |
+| 4 | Clear the split wall. | Combine centre returns and edge aiming. |
+| 5 | Clear the reinforced wall. | Discovery: HP pips show bricks that need more hits. |
+| 6 | Clear the reinforced corners. | Aim deliberately rather than raise ball speed. |
+| 7 | Clear the layered arch. | Thin openings expose stronger rows. |
+| 8 | Clear the reinforced twin walls. | Combine opening and repeated-hit aiming. |
+| 9 | Clear the blast wall. | Discovery: marked blast bricks trigger local chains. |
+| 10 | Clear the two blast clusters. | Choose an entry angle into each chain. |
+| 11 | Clear the reinforced blast wall. | Use chains to open reinforced targets. |
+| 12 | Clear the staggered blast wall. | Combine indirect shots and chain placement. |
+| 13 | Clear the shutter wall. | Discovery: one slow shutter, with visible travel/phase. |
+| 14 | Clear the side-shutter wall. | Time an angled return into an opening. |
+| 15 | Clear the shuttered blast wall. | Combine shutter timing and chains. |
+| 16 | Clear the paired-shutter wall. | Forecast both cycles; preserve reachable routes. |
+| 17 | Clear the relay wall. | Discovery: hit both marked relays to open a lane. |
+| 18 | Clear the corner-relay wall. | Plan two angles; relay hits persist until rewind/restart. |
+| 19 | Clear the shuttered relay wall. | Combine relays and forecast movement. |
+| 20 | Clear the final forge wall. | Combine all learned rules; no last-minute speed spike. |
+
+Keep ball/paddle collision and launch behaviour consistent within the campaign. Verify each wall is reachable, has no endless collision loop, and can be cleared by a recorded deterministic input route. Use real phone/desktop playthrough timings to tune target count/geometry toward 1–3 minutes; do not claim that target is measured until captured. Intro levels and expert replays may be faster.
+
+### Acceptance gates for each deep pass
+
+1. All 20 levels exist and can be selected through the map as intended; goals, progress, next-discovery tease, success and restart-this-level are visible. Record a full campaign completion and representative chapter-entry playthroughs on touch and keyboard, including actual durations and any outliers.
+2. For every level, repeat seed + input => identical result; restart restores the complete entry state; rewind across each new mechanic, failure and the finish boundary restores the same outcome. Test reload, storage denial and idempotent progress. Preserve Assist, classic/Daily routes and all reward/ranking exclusions.
+3. Demonstrate a verified winning route for every seed. For Demolition Chain, solver and live simulation agree; for Pulse Breaker, test reachability, collision loops and moving-obstacle cycles. Every four-level chapter introduces its promised discovery and applies it without hidden rules.
+4. Verify the real map → start → play → rewind → fail → instant retry → finish → next/map flow at 390×844, 844×390 and 1280, Chromium and WebKit, web and dist. Review the 390/1280 screenshots, keyboard/focus/touch controls, readable canvas text, mute/master gain, reduced motion, colour-independent cues and zero console errors.
+5. Keep effects bounded and run the existing <16ms CPU frame-cost/replay test plus relevant game tests. Report actual first-load bytes before/after and explain any increase; do not describe emulated CPU results as physical-device 60fps proof.
+6. Run the complete ship gate below, including deterministic portal builds and unchanged Sky Hop classic parity. No unrelated game changes, submission, paid mechanics or protected-system edits.
+7. Deliver one complete game per PR, with section 22 checks/exceptions, baseline/after screenshots and clips, test/size results and a second-AI review. Open it, hand off on issue #50 in at most five lines, then stop for Claude's review and owner-authorized merge before the next game.
+
 ## Delivery gate
 
-Open this docs-only audit PR and stop for Claude to review and merge after the owner's merge instruction. No Step 2 implementation starts before that merge. Then work in the table's order, one game per PR and never two PRs open within this series; Echo Rumble remains a separate, excluded task. Each game PR opens and stops for review, with one handoff of at most five lines on issue #50.
+Audit PR #56 and Sky Hop feel PR #57 are merged. Complete the current Sky Hop portal PR #58 first; never open a second PR while one is open in this sequence. This plan revision is documentation only and must not be mixed into the portal runtime work. If #58 is still open, keep the revision on its own docs branch and queue its PR immediately after #58. Then follow the two-game order above, one complete game per PR. The separately requested finder bug fix remains a separate queue item; do not silently fold it into a game PR. Echo Rumble and all other game improvements remain out of scope.
 
-For each later game PR, capture the baseline before editing: first-load bytes, 390×844/1280 screenshots and a short clip. Follow AGENTS generator order, CSP build, scan and service-worker cache bump; run npm tests, the browser suite with WEBKIT (web/dist, including landscape), security and style checks. Record section 22 checks/exceptions and before/after screenshots in the PR. Keep the portal exact-string patches working, rebuild portal/crazygames.zip and portal/manifest.json, and pass portal tests; never submit to CrazyGames.
+For each later game PR, capture the baseline before editing: first-load bytes, 390×844/1280 screenshots and a short clip. Follow AGENTS generator order, CSP after each generator, client scan and service-worker CACHE bump; run `npm test`, the complete browser suite with WEBKIT (web/dist, including landscape), isolated security and style checks. Record section 22 checks/exceptions and before/after screenshots in the PR. Keep the portal exact-string patches working, rebuild `portal/crazygames.zip` and `portal/manifest.json`, and, once PR #58 is merged, `portal/crazygames-skyhop.zip` and `portal/skyhop-manifest.json`; pass both portal test sets and preserve the standalone Sky Hop artifact when its sources are unchanged. Never submit to CrazyGames or another portal.
 
 Run the existing [game-upgrades performance/replay test](../tests/game-upgrades.cjs), preserving its <16ms CPU frame-cost gate, plus relevant per-game tests. It is not physical-phone 60fps proof, and does not cover the two classic 3D games: record the applicable browser/timing evidence and limitations for those separately. Report actual before/after first-load bytes; this audit makes no new size or performance claim. Runtime generators, cache changes, screenshots of changed UI and runtime test reruns do not apply to this documentation-only PR.
