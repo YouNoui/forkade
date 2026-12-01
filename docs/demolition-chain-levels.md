@@ -12,7 +12,7 @@ Completion is written only by Save & next / Save & level map / Save & finish, on
 
 ## Simulation and proof
 
-The authored 8×8 sites use fixed seeds and no runtime random draws. Selection, steel damage, rail queues, baffles, beam supports, resource counts, phase and fixed ticks all belong to the snapshot. Effects and committed progress stay outside it. Rewind records actions and active animation, keeping failure/finish rescue available while a result is being read. Simulation advances at 60 Hz independently of display refresh.
+The authored 8×8 sites use fixed seeds and no runtime random draws. Selection, steel damage, rail queues, baffles, beam supports, resource counts, phase and fixed ticks all belong to the snapshot. Effects and committed progress stay outside it. Rewind records actions and active animation, keeping failure/finish rescue available while a result is being read. Simulation advances at 60 Hz independently of display refresh. DOM control labels update only when their displayed state changes: replacing button text every frame can make mobile WebKit drop pointer activation.
 
 Steel (×) needs two small hits; gas (△) triggers a wider radius-2 blast, shown with a dotted outline. A connected dotted rail burns once and sends one blast to its farthest cell (stable cell-index tie break). Striped baffles block blast sightlines, gravity destinations and charge origins. Adjacent double-line beam cells fall as one span only when every cell below the span is empty; any support holds it up. Chapters introduce these at 5, 9, 13 and 17.
 
