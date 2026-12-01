@@ -42,7 +42,8 @@ jobs:
       - run: python tools/build_previews.py
   rewards-and-ux:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    # Includes the campaign's full browser matrix and fresh browser dependencies.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
