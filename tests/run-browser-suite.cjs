@@ -5,7 +5,7 @@ const scripts = [
   'style', 'finder-browser', 'security', 'growth', 'promo-browser', 'assist', 'bonus', 'experiment', 'fair', 'ux',
   'update-browser', 'social-browser', 'game-upgrades', 'skyhop-time-gaps', 'skyhop-feel', 'prism-upgrade',
   'drift-upgrade', 'trail-upgrade', 'glass-upgrade', 'wrecker-upgrade',
-  'demo-upgrade', 'demo-campaign-browser', 'match-upgrade', 'rampage-upgrade', 'rampage-browser',
+  'demo-upgrade', 'demo-campaign-browser', 'breaker-campaign-browser', 'match-upgrade', 'rampage-upgrade', 'rampage-browser',
   'echo3d-upgrade', 'echo3d-browser', 'rumble-sharing-browser',
   'rumble-browser', 'rumble-clarity-browser', 'coop-availability', 'rumble-v2-browser', 'offline', 'portal-browser', 'skyhop-portal-browser'
 ];
@@ -26,6 +26,7 @@ function run(name, extra = {}) {
   await run('skyhop-time-gaps', { WEBKIT: '1' });
   await run('finder-browser', { WEBKIT: '1' });
   await run('demo-campaign-browser', { WEBKIT: '1' });
+  await run('breaker-campaign-browser', { WEBKIT: '1' });
   await run('skyhop-feel', { WEBKIT: '1' });
   await run('coop-availability', { WEBKIT: '1' });
   await run('portal-browser', { WEBKIT: '1' });

@@ -3,7 +3,10 @@
   const NE = Forkade, P = NE.palette;
 
   class Breaker extends NE.GameBase {
+    configureRound(options={}){this.breakerLevels=!options.daily&&options.breakerLevels===true;this.unranked=this.breakerLevels;}
+    frame(ctx,dt){if(this.breakerLevels){this.campaign.frame(dt);return;}super.frame(ctx,dt);}
     reset() {
+      if(this.breakerLevels){this.score=0;this.state='play';this.hint=false;this.campaign=new NE.BreakerCampaign(this);return;}
       this.paddle = this.W / 2; this.pw = 110; this.lives = 3; this.score = 0;
       this.level=1;this.elapsed=0;this.breaks=0;this.goal=5;this.wide=0;this.fire=0;this.shield=1;this.nextCell=12;this.nextCore=120;this.drops=[];this.prevDown=false;this.bonus=0;this._keys=new Set();this.state="play";
       this.buildWall();
@@ -92,6 +95,7 @@
       }
     }
     snapshot() {
+      if(this.breakerLevels)return this.campaign.snapshot();
       if (this.state !== "play") return null;
       return {extra:[this.elapsed,this.breaks,this.goal,this.wide,this.fire,this.shield,this.nextCell,this.nextCore,this.pw,this.prevDown],drops:this.drops.map(d=>({...d})),paddle: this.paddle, lives: this.lives, score: this.score, stuck: this.stuck,
                bx: this.bx, by: this.by, bvx: this.bvx, bvy: this.bvy,
@@ -99,6 +103,7 @@
                level: this.level, speed: this.speed, phase: this.phase, bonus: this.bonus };
     }
     restore(s) {
+      if(this.breakerLevels){this.campaign.restore(s);return;}
       [this.elapsed,this.breaks,this.goal,this.wide,this.fire,this.shield,this.nextCell,this.nextCore,this.pw,this.prevDown]=s.extra;this.drops=s.drops.map(d=>({...d}));
       this.paddle = s.paddle; this.lives = s.lives; this.score = s.score; this.stuck = s.stuck;
       this.bx = s.bx; this.by = s.by; this.bvx = s.bvx; this.bvy = s.bvy;
