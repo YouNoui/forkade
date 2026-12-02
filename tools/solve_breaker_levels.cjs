@@ -1,0 +1,14 @@
+// Deterministic input-route search. Only ordinary paddle targets and launch input;
+// no state edits, teleports, enlarged paddle, hidden damage or simulation shortcuts.
+const M=require('../web/games/breaker-levels.js');
+const clamp=(x,a,b)=>Math.round(Math.max(a,Math.min(b,x))),reflect=x=>{const span=M.W-2*M.R,u=((x-M.R)%(span*2)+span*2)%(span*2);return M.R+(u<=span?u:span*2-u);};
+function remaining(s){return s.bricks.reduce((n,b)=>n+b.hp,0)+s.relays.filter(r=>!r.on).length*4;}
+function pilot(s,brain){const b=s.ball;if(s.stuck){brain.target=null;return {target:clamp(s.bricks.length?s.bricks[(s.launches*7)%s.bricks.length].x+22:M.W/2,s.pw/2,M.W-s.pw/2),launch:true};}if(b.vy<0){brain.target=null;return {target:clamp(b.x,s.pw/2,M.W-s.pw/2)};}
+ if(b.y<365)return {target:clamp(reflect(b.x+b.vx*Math.max(0,(M.PY-M.R-b.y)/b.vy)),s.pw/2,M.W-s.pw/2)};
+ if(brain.target===null||brain.target===undefined){const landing=reflect(b.x+b.vx*(M.PY-M.R-b.y)/b.vy),before=remaining(s);let best=null;for(const off of [-.85,-.65,-.45,-.25,-.08,.08,.25,.45,.65,.85]){const target=clamp(landing-off*s.pw/2,s.pw/2,M.W-s.pw/2),c=M.copy(s);let bounced=false,frames=0;for(;frames<900&&c.phase==='play'&&!c.stuck;frames++){M.step(c,{target});if(c.events.some(e=>e.kind==='bounce'))bounced=true;if(bounced&&c.ball.vy>0&&c.ball.y>365)break;}
+   const targets=c.relays.filter(r=>!r.on).map(r=>({x:r.x,y:r.y})).concat(c.bricks.map(br=>({x:br.x+22,y:br.y+11})));let near=1000;for(const t of targets)near=Math.min(near,Math.abs(reflect(c.ball.x+c.ball.vx*((t.y-c.ball.y)/c.ball.vy))-t.x));const score=(before-remaining(c))*1000+(c.phase==='clear'?100000:0)-(c.stuck?10000:0)-frames*.01-near*.1;if(!best||score>best.score)best={score,target};}brain.target=best.target;}
+ return {target:brain.target};}
+function solve(id,{maxTicks=36000,assisted=false}={}){const s=M.create(id,assisted),brain={},route=[],events=new Set();for(let tick=0;tick<maxTicks&&s.phase==='play';tick++){const input=pilot(s,brain),prev=route.at(-1);if(prev&&prev.target===input.target&&prev.launch===!!input.launch)prev.ticks++;else route.push({ticks:1,target:input.target,launch:!!input.launch});M.step(s,input);for(const e of s.events)events.add(e.kind);}return s.phase==='clear'?{level:id,assisted,seed:s.seed,ticks:s.tick,seconds:s.tick/60,lives:s.lives,events:[...events].sort(),route}:null;}
+function replay(proof){const s=M.create(proof.level,!!proof.assisted);for(const a of proof.route)for(let t=0;t<a.ticks;t++)M.step(s,a);return s;}
+if(require.main===module){const fs=require('node:fs'),out=process.argv[2],proofs=M.catalogue.map(l=>{const p=solve(l.id);if(!p)throw Error('No verified route for wall '+l.id);console.log(l.id,p.seconds.toFixed(2)+'s',p.lives+' lives',p.route.length+' input changes',p.events.join(','));return p;});if(out)fs.writeFileSync(out,JSON.stringify({version:M.VERSION,proofs}));}
+module.exports={solve,replay,pilot,remaining};
