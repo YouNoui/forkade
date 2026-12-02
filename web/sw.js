@@ -1,6 +1,6 @@
 /* FORKADE service worker - caches everything so it runs offline once installed.
    Bump CACHE when you change files to push an update to installed users. */
-const CACHE = "forkade-v64";
+const CACHE = "forkade-v65";
 const ASSETS = [
   "./",
   "./index.html",
@@ -21,6 +21,7 @@ const ASSETS = [
   "./games/wrecker.js",
   "./games/glass.js",
   "./games/demo.js",
+  "./games/demo-levels.js", "./games/demo-campaign.js",
   "./games/match.js",
   "./games3d/rumble.html", "./games3d/echo3d.html", "./games3d/rampage.html",
   "./manifest.webmanifest",

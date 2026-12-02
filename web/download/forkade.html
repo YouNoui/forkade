@@ -331,6 +331,28 @@
   .proof div{background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s2) var(--s1); text-align:center;}
   .proof b{display:block; font-size:var(--t-xl); color:var(--brand); font-variant-numeric:tabular-nums; line-height:1.45;}
   .proof span{font-size:var(--t-xs); color:var(--muted); letter-spacing:.06em;}
+  #demo-levels{position:absolute;inset:0;z-index:100;overflow:auto;background:var(--bg);color:var(--text);text-align:left;font-size:var(--t-sm);line-height:1.45;}
+  .demo-campaign>:not(#demo-levels){visibility:hidden;}
+  body.touch .stage.on.demo-campaign{touch-action:pan-y;}
+  .dc-preview{display:grid;grid-template-columns:128px 1fr;gap:var(--s3)}#dc-mini{width:128px;height:128px;border-radius:var(--r-sm)}
+  .dc-shell{max-width:1120px;margin:auto;padding:var(--s4);min-height:100dvh;}
+  .dc-top,.dc-head,.dc-actions,.dc-status{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;}
+  .dc-top{justify-content:space-between;margin-bottom:var(--s4)}.dc-top h1{font-size:var(--t-lg);margin:0;flex:1;}
+  #demo-levels h2{font-size:var(--t-xl);margin:0 0 var(--s2)}#demo-levels h3{font-size:var(--t-md);margin:0 0 var(--s2)}#demo-levels p{margin:0 0 var(--s2)}
+  .dc-kicker{color:var(--brand);font-weight:700;font-size:var(--t-xs)}.dc-note{font-size:var(--t-xs);color:var(--muted)}
+  #dc-map{max-width:720px;margin:auto}.dc-map-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin:var(--s4) 0;}
+  #demo-levels .dc-node{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s2);min-height:64px;border:1px solid var(--line);background:var(--panel);color:var(--text);box-shadow:none;}
+  .dc-node strong{font-size:var(--t-lg)}.dc-node span{font-size:var(--t-xs)}#demo-levels .dc-node.selected{outline:2px solid var(--brand);outline-offset:-2px}
+  #demo-levels .dc-node:disabled{opacity:.65}.dc-preview{padding:var(--s4);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:var(--s3)}
+  .dc-assist{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--t-xs)}.dc-assist input{width:44px;height:44px;margin:0;accent-color:var(--brand)}
+  .dc-head{justify-content:space-between;align-items:flex-start;margin-bottom:var(--s3)}.dc-head>div{flex:1}.dc-head h2{font-size:var(--t-lg)!important}
+  .dc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:var(--s4);align-items:start}
+  .dc-field{min-width:0}#dc-board{display:block;width:min(100%,calc(100dvh - 184px));height:auto;aspect-ratio:1;margin:auto;border:1px solid var(--line);border-radius:var(--r-md);touch-action:none;}
+  .dc-panel{display:grid;gap:var(--s2)}.dc-status{align-items:flex-start;flex-direction:column;font-variant-numeric:tabular-nums}.dc-status strong{font-size:var(--t-md)}.dc-status label{display:flex;align-items:center;gap:var(--s2);width:100%}.dc-status progress{flex:1;min-width:60px;accent-color:var(--brand)}
+  #dc-lesson{padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);font-size:var(--t-xs)}#dc-notice{min-height:40px;font-size:var(--t-sm);color:var(--pop)}
+  .dc-pad{display:flex;gap:var(--s1);flex-wrap:wrap}.dc-actions>.btn{flex:1}.dc-pad .btn{padding:var(--s2);min-width:44px}#dc-focus{margin-top:var(--s2)!important;}
+  @media(max-width:699px) and (orientation:portrait){.dc-shell{padding:var(--s4)}.dc-top{margin-bottom:var(--s2)}.dc-top h1{font-size:var(--t-md)}.dc-layout{display:block}.dc-panel{margin-top:var(--s2)}#dc-board{width:min(100%,304px)}.dc-map-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.dc-preview{grid-template-columns:96px 1fr}#dc-mini{width:96px;height:96px}.dc-head h2{font-size:var(--t-md)!important}.dc-head p{font-size:var(--t-xs)}.dc-pad{justify-content:center}.dc-actions{position:relative}#dc-map .dc-actions{position:sticky;bottom:0;background:var(--bg);padding:var(--s2) 0;}#dc-lesson{display:flex;align-items:center;gap:var(--s2)}#dc-lesson p{flex:1}#dc-lesson button{max-width:88px}#dc-notice{min-height:24px}.dc-status{gap:var(--s1)}}
+  @media(max-height:500px) and (orientation:landscape){.dc-shell{padding:var(--s2)}.dc-top{margin-bottom:var(--s1)}.dc-top h1{font-size:var(--t-md)}.dc-layout{grid-template-columns:minmax(0,1fr) minmax(300px,1fr);gap:var(--s3)}.dc-field{position:sticky;top:var(--s2)}.dc-head{margin-bottom:var(--s1)}.dc-head h2{font-size:var(--t-md)!important}.dc-head p{font-size:var(--t-xs)}#dc-board{width:min(100%,calc(100dvh - 148px))}.dc-status{gap:var(--s1)}.dc-panel{gap:var(--s1)}#dc-notice{min-height:0}#dc-map{max-width:900px}.dc-map-grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
   .finder{max-width:520px; margin:var(--s5) auto var(--s2); padding:var(--s4); background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg);}
   .finder h2{margin:0 0 var(--s2); font-size:var(--t-md);}
   .f-progress{display:flex; align-items:center; gap:var(--s2); font-size:var(--t-xs); color:var(--muted);}
@@ -2870,6 +2892,133 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
 
 </script>
   <script>
+/* Demolition Chain Levels v1. Authored, fixed-seed sites; no runtime random draws.
+   One model drives animated play and the bounded offline solver. No rewards/API. */
+(function(root){'use strict';
+ const W=8,H=8,VERSION=1,chars={'.':0,'#':1,S:2,G:3,'r':4,'=':5},names=['Single tower','Wide tower','Gas-linked tower','Linked towers','Steel cap','Steel feet','Stepped steel','Paired steel','Fuse rail','Bent rail','Split rails','Steel and rail','Blast baffle','Twin baffles','Baffled rail','Protected gas','Shared bridge','Split support','Reinforced bridge','Connected site'];
+ const rows=[
+ ['........','...##...','...##...','...##...','...##...','...##...','...##...','...##...'],
+ ['........','........','..####..','..####..','..####..','..####..','..####..','..####..'],
+ ['........','..####..','..####..','..#G##..','..####..','..##G#..','..####..','..####..'],
+ ['........','.##..##.','.##..##.','.GG..GG.','.##..##.','.##..##.','.##..##.','.##..##.'],
+ ['........','..SSSS..','..####..','..####..','..####..','..####..','..####..','..####..'],
+ ['........','..####..','..####..','..####..','..####..','..####..','..SSSS..','..SSSS..'],
+ ['.....SS.','....###.','...####.','..#G###.','..#####.','..SS#SS.','..##G##.','..#####.'],
+ ['........','.SS..SS.','.##..##.','.GG..GG.','.##..##.','.SS..SS.','.##..##.','.##..##.'],
+ ['........','.....##.','.....##.','.....G#.','.rrrrr#.','.##..##.','.##..##.','.##..##.'],
+ ['.##.....','.##..##.','.##..##.','.##..G#.','.##.rr#.','..rrr##.','..r..##.','..r..##.'],
+ ['........','.##..SS.','.##..##.','.Gr..r#.','..r..r..','..rrrr..','..####..','..####..'],
+ ['........','.##..SS.','.##..##.','.##..G#.','.rrrrr#.','.SS..##.','.##..SS.','.##..##.'],
+ ['........','..####..','..####..','..#G##..','..####..','..####..','..####..','..####..'],
+ ['........','.##..##.','.##..##.','.GG..GG.','.##..##.','.##..##.','.##..##.','.##..##.'],
+ ['........','.....##.','.....##.','.....G#.','.rrrrr#.','.##..##.','.##..##.','.##..##.'],
+ ['........','..SSSS..','..####..','..G##G..','..####..','..SSSS..','..####..','..####..'],
+ ['........','.##..##.','.##..##.','.##..##.','.======.','...##...','...##...','...##...'],
+ ['........','.###.##.','.###.##.','.======.','..#..#..','..#..#..','..#..#..','..#..#..'],
+ ['........','.SS..SS.','.##..##.','.G#..#G.','.======.','...SS...','.rrr#...','.r.##...'],
+ ['........','.SS..SS.','.##..##.','.G#..#G.','.======.','...SS...','.rrr#...','.r.##...']
+ ];
+ const budgets=[3,4,2,3,4,4,3,3,1,3,3,3,4,3,3,5,3,4,3,3];
+ const shields={13:[27,35],14:[18,45],15:[28,36],16:[26,37],20:[26,37]};
+ const discoveries={5:['Steel','Cross-marked steel takes two small hits. A gas blast breaks it in one.'],9:['Fuse rails','Hit a dotted rail. The fuse carries one blast to its far end.'],13:['Blast baffles','Striped baffles block direct blast paths. Reach around them or use a rail.'],17:['Shared supports','Double-line beams stay together. Any supported part holds up the shared bridge.']};
+ const catalogue=rows.map((r,i)=>Object.freeze({id:i+1,seed:41001+i*7919,name:names[i],goal:'Lower the '+names[i].toLowerCase()+' below the line.',budget:budgets[i],rows:r,baffles:shields[i+1]||[],chapter:Math.floor(i/4),discovery:discoveries[i+1]||null}));
+ function create(id,assisted=false){const l=catalogue[id-1];if(!l)throw Error('Unknown demolition level');const grid=l.rows.join('').split('').map(c=>chars[c]);for(const i of l.baffles)grid[i]=0;
+  return {version:VERSION,level:id,seed:l.seed,grid,baffles:l.baffles.slice(),left:l.budget+(assisted?1:0),assisted,charges:[],queue:[],phase:'plan',tick:0,wave:0,wait:0,removed:0,events:[],focus:grid.findIndex(Boolean),shots:0};}
+ const copy=s=>JSON.parse(JSON.stringify(s));
+ const above=s=>s.grid.reduce((n,t,i)=>n+(t&&i<W*(H-2)?1:0),0);
+ function ray(s,a,b){let x=a%W,y=a/W|0;const bx=b%W,by=b/W|0,dx=Math.abs(bx-x),dy=-Math.abs(by-y),sx=x<bx?1:-1,sy=y<by?1:-1;let e=dx+dy;
+  while(x!==bx||y!==by){const e2=2*e;if(e2>=dy){e+=dy;x+=sx;}if(e2<=dx){e+=dx;y+=sy;}if(s.baffles.includes(y*W+x))return false;}return true;}
+ function footprint(s,i,r=1){const out=[];for(let y=Math.max(0,(i/W|0)-r);y<=Math.min(H-1,(i/W|0)+r);y++)for(let x=Math.max(0,i%W-r);x<=Math.min(W-1,i%W+r);x++){const j=y*W+x;if(ray(s,i,j))out.push(j);}return out;}
+ function rail(s,start){const seen=new Set([start]),q=[[start,0]];let far=start,dist=0;
+  for(let n=0;n<q.length;n++){const [i,d]=q[n];if(d>dist||d===dist&&i>far){far=i;dist=d;}for(const j of [i-W,i+W,i%W?i-1:-1,i%W<W-1?i+1:-1])if(j>=0&&j<W*H&&s.grid[j]===4&&!seen.has(j)){seen.add(j);q.push([j,d+1]);}}
+  for(const i of seen){s.grid[i]=0;s.removed++;}s.events.push({kind:'rail',cells:[...seen],i:start,to:far});s.queue.push({i:far,r:1,at:s.wave+1});}
+ function blast(s,i,r){s.events.push({kind:'blast',i,r,wave:s.wave});for(const j of footprint(s,i,r)){const t=s.grid[j];if(!t)continue;
+  if(t===2&&r===1){s.grid[j]=1;s.events.push({kind:'steel',i:j});continue;}
+  if(t===4){rail(s,j);continue;}s.grid[j]=0;s.removed++;s.events.push({kind:'break',i:j,t});if(t===3)s.queue.push({i:j,r:2,at:s.wave+1});}
+ }
+ function fall(s){let moved=false;const handled=new Set();for(let y=H-2;y>=0;y--)for(let x=0;x<W;x++){const i=y*W+x,t=s.grid[i];if(!t||handled.has(i))continue;
+  if(t===5){let a=x,b=x;while(a>0&&s.grid[y*W+a-1]===5)a--;while(b<W-1&&s.grid[y*W+b+1]===5)b++;const cells=[];for(let k=a;k<=b;k++){cells.push(y*W+k);handled.add(y*W+k);}if(cells.every(j=>!s.grid[j+W]&&!s.baffles.includes(j+W))){for(const j of cells){s.grid[j+W]=5;s.grid[j]=0;}moved=true;s.events.push({kind:'fall',cells});}}
+  else if(!s.grid[i+W]&&!s.baffles.includes(i+W)){s.grid[i+W]=t;s.grid[i]=0;moved=true;s.events.push({kind:'fall',cells:[i]});}}
+  return moved;}
+ function select(s,i){if(s.phase!=='plan'||!Number.isInteger(i)||i<0||i>=64||!s.grid[i]||s.baffles.includes(i))return false;const at=s.charges.indexOf(i);s.focus=i;
+  if(at>=0){s.charges.splice(at,1);s.left++;return true;}if(!s.left)return false;s.charges.push(i);s.left--;return true;}
+ function fire(s){if(s.phase!=='plan'||!s.charges.length)return false;s.queue=s.charges.map(i=>({i,r:1,at:0}));s.charges=[];s.phase='blast';s.wait=0;s.wave=0;s.shots++;return true;}
+ function step(s){s.events=[];if(!['blast','fall'].includes(s.phase))return;s.tick++;if(s.wait-->0)return;
+  if(s.phase==='blast'){const now=s.queue.filter(q=>q.at<=s.wave);s.queue=s.queue.filter(q=>q.at>s.wave);for(const q of now)blast(s,q.i,q.r);s.wave++;s.wait=8;if(!s.queue.length){s.phase='fall';s.wait=2;}}
+  else {const moved=fall(s);s.wait=3;if(!moved){s.phase=above(s)===0?'clear':s.left?'plan':'fail';s.events.push({kind:s.phase});}}
+ }
+ function settle(s){let guard=0;while(['blast','fall'].includes(s.phase)&&guard++<1000)step(s);if(guard>=1000)throw Error('Unbounded demolition simulation');return s;}
+ // Preview triggered gas before gravity, using the same baffle/rail rules as play.
+ function gasFootprint(s,i){const v=copy(s);v.queue=[{i,r:1,at:0}];v.events=[];while(v.queue.length){const q=v.queue.shift();blast(v,q.i,q.r);}return [...new Set(v.events.filter(e=>e.kind==='blast'&&e.r===2).flatMap(e=>footprint(s,e.i,2)))];}
+ const api={VERSION,W,H,catalogue,discoveries,create,copy,above,ray,footprint,gasFootprint,select,fire,step,settle};
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ForkadeDemoLevels=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script>
+  <script>
+/* Local campaign presentation. Endless Demo and the shared engine stay intact. */
+(function(){'use strict';const F=Forkade,M=ForkadeDemoLevels,KEY='forkade-demo-levels-v1',HINT='forkade-demo-levels-hint',chapter=['First foundations','Steel district','Fuse works','Baffle yard','Connected skyline'];
+ const read=()=>{let done=[];try{const p=JSON.parse(localStorage.getItem(KEY)||'{}');if(p.version===M.VERSION&&Array.isArray(p.done))for(let i=1;i<=20&&p.done.includes(i);i++)done.push(i);}catch(_){}return done;};
+ let active=null;
+ F.closeDemoLevels=()=>{active?.dispose();active=null;};
+ class Campaign{
+  constructor(game){F.closeDemoLevels();active=this;this.game=game;this.done=read();this.selected=Math.min(20,this.done.length+1);this.acc=0;this.fx=[];this.trails=[];this.flash=0;this.shake=0;this.rewinding=false;this.holding=false;this.paused=false;this.elapsed=0;this.root=document.createElement('section');this.root.id='demo-levels';this.root.setAttribute('aria-label','Demolition Chain levels');document.getElementById('stage').append(this.root);document.getElementById('stage').classList.add('demo-campaign');
+   this.root.innerHTML=`<div class="dc-shell"><header class="dc-top"><button class="btn btn-sm" id="dc-exit">Back</button><h1>Demolition Chain</h1><button class="btn btn-sm" id="dc-mute">Mute</button></header><div id="dc-map"><p class="dc-kicker" id="dc-progress">20 sites · one city to bring down</p><h2>Leave nothing above the line.</h2><p>Plan a blast. Watch it fall. Rewind and try another way.</p><div class="dc-map-grid" id="dc-nodes"></div><div class="dc-preview"><canvas id="dc-mini" width="128" height="128" role="img" aria-label="Selected site preview"></canvas><div><h3 id="dc-site"></h3><p id="dc-map-goal"></p><p id="dc-budget"></p><p id="dc-tease"></p></div></div><label class="dc-assist"><input id="dc-assist" type="checkbox"> Assist · one extra charge per level</label><p class="dc-note">Free, instant retries. Progress stays here. No cores, badges or Post.</p><div class="dc-actions"><button class="btn btn-pop" id="dc-start">Play level 1</button><button class="btn" id="dc-endless">Endless mode</button></div></div><div id="dc-play" hidden><div class="dc-head"><div><p class="dc-kicker" id="dc-chapter"></p><h2 id="dc-title"></h2><p id="dc-goal"></p></div><button class="btn btn-sm" id="dc-pause">Pause</button></div><div class="dc-layout"><div class="dc-field"><canvas id="dc-board" width="512" height="512" tabindex="0" role="img" aria-label="Demolition site. Use arrows to aim, Space to place or remove a charge, Enter to detonate."></canvas><p id="dc-focus" class="dc-note"></p></div><div class="dc-panel"><div class="dc-status"><strong id="dc-count"></strong><span id="dc-above"></span><label>Rewind <progress id="dc-energy" max="1" value="1"></progress></label></div><div id="dc-lesson"><p id="dc-instruction"></p><button class="btn btn-sm" id="dc-skip">Got it / skip</button></div><p id="dc-notice" role="status" aria-live="polite"></p><div class="dc-actions"><button class="btn btn-pop" id="dc-fire">Detonate</button><button class="btn" id="dc-rewind">Hold to rewind</button></div><div class="dc-pad" aria-label="Aim controls"><button class="btn btn-sm" data-move="-8" aria-label="Aim up">↑</button><button class="btn btn-sm" data-move="-1" aria-label="Aim left">←</button><button class="btn btn-sm" id="dc-select">Place / remove</button><button class="btn btn-sm" data-move="1" aria-label="Aim right">→</button><button class="btn btn-sm" data-move="8" aria-label="Aim down">↓</button></div><div class="dc-actions"><button class="btn" id="dc-retry">Restart this level</button><button class="btn" id="dc-map-back">Level map</button><button class="btn btn-sm" id="dc-help">How to play</button></div><p class="dc-note" id="dc-legend"></p><label class="dc-assist"><input id="dc-effects" type="checkbox"> Reduce effects</label></div></div></div></div>`;
+   this.$=id=>this.root.querySelector('#dc-'+id);this.canvas=this.$('board');this.ctx=this.canvas.getContext('2d');this.root.onclick=e=>this.click(e);this.root.onkeydown=e=>this.key(e);this.canvas.onpointerdown=e=>{if(!this.sim||this.paused)return;const r=this.canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);this.sim.focus=Math.max(0,Math.min(63,y*8+x));this.toggle();this.canvas.focus();};this.canvas.onpointermove=e=>{if(e.pointerType!=='mouse'||!this.sim||this.paused)return;const r=this.canvas.getBoundingClientRect();this.sim.focus=Math.max(0,Math.min(63,Math.floor((e.clientY-r.top)/r.height*8)*8+Math.floor((e.clientX-r.left)/r.width*8)));};
+   const hold=this.$('rewind');hold.onpointerdown=e=>{if(this.paused)return;e.preventDefault();this.holding=true;try{hold.setPointerCapture(e.pointerId);}catch(_){}};hold.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();e.stopPropagation();if(!this.paused)this.holding=true;}};hold.onkeyup=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();e.stopPropagation();this.holding=false;}};hold.onblur=()=>{this.holding=false;};for(const event of ['pointerup','pointercancel','lostpointercapture'])hold.addEventListener(event,()=>{this.holding=false;});
+   this.blur=()=>{this.holding=false;if(this.sim&&!this.$('play').hidden){this.paused=true;this.sync();}};this.visibility=()=>{if(document.hidden)this.blur();};addEventListener('blur',this.blur);document.addEventListener('visibilitychange',this.visibility);
+   this.$('effects').checked=!!F.settings.reduceMotion;this.$('effects').onchange=()=>{F.settings.reduceMotion=this.$('effects').checked;F.settings.save?.();if(F.settings.reduceMotion){this.fx=[];this.trails=[];this.shake=this.flash=0;}};this.$('assist').checked=!!game.assisted;this.$('assist').onchange=()=>F.assistMode.set('demo',this.$('assist').checked);this.map();this.muteLabel();
+  }
+  dispose(){this.holding=false;removeEventListener('blur',this.blur);document.removeEventListener('visibilitychange',this.visibility);this.root.remove();document.getElementById('stage')?.classList.remove('demo-campaign');}
+  map(commit=false){if(commit)this.commit();this.paused=false;this.holding=false;this.$('play').hidden=true;this.$('map').hidden=false;this.$('nodes').innerHTML=M.catalogue.map(l=>{const complete=this.done.includes(l.id),open=l.id<=this.done.length+1;return `<button class="btn dc-node${l.id===this.selected?' selected':''}" data-level="${l.id}" ${open?'':'disabled'} aria-label="Level ${l.id}: ${complete?'completed':open?l.name:'locked'}"><strong>${l.id}</strong><span>${complete?'Done':open?'Ready':'Locked'}</span></button>`;}).join('');this.preview();this.$('start').focus({preventScroll:true});this.root.scrollTop=0;}
+  preview(){const l=M.catalogue[this.selected-1];this.$('site').textContent='Level '+l.id+' · '+l.name;this.$('map-goal').textContent=l.goal;this.$('progress').textContent='Levels · '+this.done.length+'/20 complete · '+chapter[l.chapter];this.mini();this.$('budget').textContent=l.budget+' charges · plan, detonate, rewind';const next=[5,9,13,17].find(n=>n>this.done.length+1);this.$('tease').textContent=next?'Next discovery · Level '+next+': ???':this.done.length===20?'All 20 sites complete. Replay any site.':'Final district · combine everything you learned.';this.$('start').textContent='Play level '+l.id;for(const b of this.$('nodes').children)b.classList.toggle('selected',+b.dataset.level===l.id);}
+  mini(){const s=M.create(this.selected),c=this.$('mini').getContext('2d');c.fillStyle='#142b35';c.fillRect(0,0,128,128);for(let i=0;i<64;i++)if(s.grid[i]){c.fillStyle=s.grid[i]===3?'#ffe45c':s.grid[i]===2?'#f1f3ff':'#22e1ff';c.fillRect(i%8*16+2,(i/8|0)*16+2,12,12);}c.strokeStyle='#fff';c.setLineDash([4,4]);c.beginPath();c.moveTo(0,96);c.lineTo(128,96);c.stroke();c.setLineDash([]);}
+  start(id=this.selected,retry=false){this.selected=id;if(!retry){this.entry=M.create(id,this.$('assist').checked);this.game.assisted=this.entry.assisted;}this.sim=M.copy(this.entry);this.initialAbove=M.above(this.sim);this.paused=false;this.holding=false;this.acc=0;this.elapsed=0;this.fx=[];this.trails=[];this.shake=this.flash=0;this.game.rewind=new F.Rewind(8);this.game.rewind.record(M.copy(this.sim));F.seed(this.sim.seed);this.$('map').hidden=true;this.$('play').hidden=false;this.$('chapter').textContent=chapter[Math.floor((id-1)/4)]+' · '+id+'/20'+(this.sim.assisted?' · Assist':'');this.$('title').textContent=M.catalogue[id-1].name;this.$('goal').textContent=M.catalogue[id-1].goal;this.notice('');let seen=false;try{seen=localStorage.getItem(HINT)==='1';}catch(_){}this.$('lesson').hidden=seen&&!M.discoveries[id];this.helpText();this.legend();this.sync();this.canvas.focus({preventScroll:true});this.root.scrollTop=0;this.sound('start');}
+  helpText(){const id=this.sim.level;this.$('instruction').textContent=(M.discoveries[id]?M.discoveries[id][0]+': '+M.discoveries[id][1]+' ':'')+'Tap a block to place/remove. Arrows aim, Space places, Enter detonates. Hold R / Shift or the rewind button to undo. Clear above the dashed line.';}
+  legend(){this.$('legend').textContent='□ Brick · △ Gas: dotted wider reach'+(this.sim.level>=5?' · × Steel: two small hits':'')+(this.sim.level>=9?' · ··· Fuse: far-end blast':'')+(this.sim.level>=13?' · /// Baffle: fixed shield, not a target':'')+(this.sim.level>=17?' · ═ Beam: shared support':'');}
+  commit(){if(this.sim?.phase!=='clear')return;const id=this.sim.level;if(!this.done.includes(id)&&id===this.done.length+1){this.done.push(id);try{localStorage.setItem(KEY,JSON.stringify({version:M.VERSION,done:this.done}));}catch(_){}}}
+  snapshot(){return this.sim?M.copy(this.sim):null;}
+  restore(s){this.sim=M.copy(s);this.fx=[];this.trails=[];this.shake=this.flash=0;this.notice('Rewinding · try another plan');this.sync();}
+  sound(kind){if(kind==='blast'){F.sfx._noise(.14,.08,900);F.sfx._tone(120,.15,'triangle',.09,40);}else if(kind==='clear'){F.sfx.win();}else if(kind==='reject'){F.sfx._tone(180,.06,'triangle',.04);}else F.sfx._tone(kind==='place'?620:400,.06,'triangle',.04,kind==='place'?850:500);}
+  notice(t){if(this.$('notice').textContent!==t)this.$('notice').textContent=t;}
+  toggle(){if(this.paused||this.rewinding)return;const before=M.copy(this.sim);if(M.select(this.sim,this.sim.focus)){this.game.rewind.record(before);this.sound('place');this.notice(this.sim.charges.includes(this.sim.focus)?'Charge placed · dashed outline shows its reach.':'Charge removed.');}else{this.sound('reject');this.notice(!this.sim.left?'No charges left. Remove a charge or rewind.':'Aim at a building block.');}this.sync();}
+  detonate(){if(this.paused||this.rewinding)return;const before=M.copy(this.sim);if(M.fire(this.sim)){this.game.rewind.record(before);this.notice('Blast in motion');this.sound('blast');}this.sync();}
+  move(d){if(!this.sim||this.paused||this.sim.phase!=='plan')return;let n=this.sim.focus+d;if(Math.abs(d)===1&&Math.floor(n/8)!==Math.floor(this.sim.focus/8))return;this.sim.focus=Math.max(0,Math.min(63,n));this.sound('aim');this.sync();}
+  click(e){const b=e.target.closest('button');if(!b||b.disabled)return;F.sfx.ensure();const id=b.id;
+   if(b.dataset.level){this.selected=+b.dataset.level;this.preview();this.sound('aim');return;}if(b.dataset.move){this.move(+b.dataset.move);return;}
+   if(id==='dc-exit'){F.stop();return;}if(id==='dc-endless'){F.closeDemoLevels();openGame('demo',{demoLevels:false});return;}if(id==='dc-mute'){F.sfx.toggleMute();this.muteLabel();return;}
+   if(id==='dc-start')return this.start();if(id==='dc-pause'){this.paused=!this.paused;this.holding=false;this.notice('');this.sync();return;}
+   if(id==='dc-map-back'){const complete=this.sim.phase==='clear';this.selected=complete?Math.min(20,this.sim.level+1):this.sim.level;this.map(complete);return;}
+   if(id==='dc-retry')return this.start(this.sim.level,true);if(id==='dc-help'){this.$('lesson').hidden=false;this.helpText();return;}
+   if(id==='dc-skip'){this.$('lesson').hidden=true;try{localStorage.setItem(HINT,'1');}catch(_){}return;}
+   if(id==='dc-select')return this.toggle();if(id==='dc-fire'){if(this.sim.phase==='clear'){this.commit();if(this.sim.level<20)this.start(this.sim.level+1);else this.map();}else if(this.sim.phase==='fail')this.start(this.sim.level,true);else this.detonate();}
+  }
+  key(e){if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.matches('input[type=checkbox]')&&e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)e.target.click();return;}const button=e.target.closest('button');if(button&&(e.key===' '||e.key==='Enter')){e.preventDefault();e.stopPropagation();if(!e.repeat)button.click();return;}if(e.key.toLowerCase()==='p'&&this.sim&&!this.$('play').hidden){e.preventDefault();e.stopPropagation();if(!e.repeat){this.paused=!this.paused;this.holding=false;this.notice('');this.sync();}return;}
+   if(e.target!==this.canvas)return;const moves={ArrowUp:-8,ArrowDown:8,ArrowLeft:-1,ArrowRight:1};if(moves[e.key]){e.preventDefault();this.move(moves[e.key]);}else if(e.key===' '){e.preventDefault();if(!e.repeat)this.toggle();}else if(e.key==='Enter'){e.preventDefault();if(!e.repeat)this.detonate();}}
+  muteLabel(){this.$('mute').textContent=F.sfx.muted?'Unmute':'Mute';this.$('mute').setAttribute('aria-pressed',String(F.sfx.muted));}
+  sync(){if(!this.sim)return;const s=this.sim,above=M.above(s),key=[s.level,s.left,s.charges.length,above,s.focus,s.grid[s.focus],s.phase,this.paused,this.rewinding].join(',');this.$('energy').value=this.game.rewind.energy;if(this.syncKey===key)return;this.syncKey=key;this.$('count').textContent=s.left+' charges left · '+s.charges.length+' placed';this.$('above').textContent=above+' blocks above the line';this.$('pause').textContent=this.paused?'Resume':'Pause';this.$('pause').setAttribute('aria-pressed',String(this.paused));this.$('board').setAttribute('aria-label',`Level ${s.level}. Row ${Math.floor(s.focus/8)+1}, column ${s.focus%8+1}. ${['Empty','Brick','Steel','Gas','Fuse rail','Shared beam'][s.grid[s.focus]]}. Arrows aim, Space places, Enter detonates.`);this.$('focus').textContent='Aim: row '+(Math.floor(s.focus/8)+1)+', column '+(s.focus%8+1)+' · '+['empty','brick','steel ×','gas △','fuse ···','beam ═'][s.grid[s.focus]];
+   const fire=this.$('fire');fire.textContent=s.phase==='clear'?(s.level===20?'Save & finish':'Save & next level'):s.phase==='fail'?'Restart this level':'Detonate';fire.disabled=this.paused||this.rewinding||!['clear','fail'].includes(s.phase)&&(s.phase!=='plan'||!s.charges.length);this.$('select').disabled=this.paused||this.rewinding||s.phase!=='plan';this.$('rewind').disabled=this.paused;this.$('map-back').textContent=s.phase==='clear'?'Save & level map':'Level map';if(this.paused)this.notice('Paused · Resume when ready');else if(s.phase==='clear')this.notice('Site cleared! Save progress or rewind to try a different plan.');else if(s.phase==='fail')this.notice('Still standing. Rewind or restart this level — always free.');}
+  frame(dt){if(active!==this||this.$('play').hidden)return;if(!this.paused){this.acc+=Math.min(.1,dt);while(this.acc+1e-10>=1/60){this.acc=Math.max(0,this.acc-1/60);const s=this.sim,want=this.holding||F.Input.rewind();const back=this.game.rewind.step(want,1/60);this.rewinding=!!back;if(back){if(!this.wasRewinding)F.sfx.rewind();this.restore(back);}else{if(['blast','fall'].includes(s.phase)){this.game.rewind.record(M.copy(s));M.step(s);this.effects(s.events);}this.elapsed+=1/60;}this.wasRewinding=this.rewinding;for(const f of this.fx){f.life-=1/60;f.x+=f.vx/60;f.y+=f.vy/60;f.vy+=240/60;}this.fx=this.fx.filter(f=>f.life>0);for(const t of this.trails)t.life-=1/60;this.trails=this.trails.filter(t=>t.life>0);this.flash=Math.max(0,this.flash-1/60);this.shake=Math.max(0,this.shake-1/60);}}
+   this.sync();this.render();}
+  effects(events){const still=F.settings.reduceMotion;for(const e of events){if(e.kind==='blast'){this.sound('blast');if(!still){this.flash=.12;this.shake=.12;}this.notice(e.wave?'Chain '+(e.wave+1)+' · blast reached the next link':'Blast');}if(e.kind==='rail'){this.notice('Fuse carried the blast to its far end.');this.trails.push({cells:e.cells,life:.6});}if(e.kind==='steel'){this.sound('aim');this.notice('Steel cracked · one more small hit.');}if(e.kind==='clear')this.sound('clear');if(e.kind==='fail')this.sound('reject');if(e.kind==='break'&&!still){for(let k=0;k<3;k++)this.fx.push({x:(e.i%8+.5)*64,y:(Math.floor(e.i/8)+.5)*64,vx:(k-1)*70,vy:-70-k*30,life:.45,c:e.t===3?'#ffe45c':'#22e1ff'});}}if(this.fx.length>150)this.fx.splice(0,this.fx.length-150);}
+  render(){const c=this.ctx,s=this.sim,still=F.settings.reduceMotion,ch=Math.floor((s.level-1)/4),bg=['#142b35','#22343c','#193d40','#303328','#253d45'][ch];c.save();c.fillStyle='#0b0a10';c.fillRect(0,0,512,512);const g=c.createLinearGradient(0,0,512,512);g.addColorStop(0,bg);g.addColorStop(1,'#0b0a10');c.fillStyle=g;c.fillRect(0,0,512,512);
+   // Architectural backdrop, consistent per district and static under reduced motion.
+   c.strokeStyle='rgba(34,225,255,.08)';c.lineWidth=1;for(let k=0;k<=8;k++){c.beginPath();c.moveTo(k*64,0);c.lineTo(k*64,512);c.moveTo(0,k*64);c.lineTo(512,k*64);c.stroke();}if(this.shake&&!still)c.translate(Math.sin(this.elapsed*96)*2,Math.cos(this.elapsed*76));
+   for(const i of s.baffles){const x=i%8*64,y=(i/8|0)*64;c.fillStyle='#555b5c';c.fillRect(x+1,y+1,62,62);c.save();c.beginPath();c.rect(x+1,y+1,62,62);c.clip();c.strokeStyle='#f1f3ff';c.lineWidth=3;for(let k=-64;k<128;k+=14){c.beginPath();c.moveTo(x+k,y);c.lineTo(x+k+64,y+64);c.stroke();}c.restore();}
+   for(let i=0;i<64;i++){const t=s.grid[i];if(!t)continue;const x=i%8*64,y=(i/8|0)*64,col=t===3?'#ffe45c':t===2?'#c0d5df':t===4?'#22e1ff':'#6db8c7';c.fillStyle='rgba(0,0,0,.4)';c.fillRect(x+7,y+8,54,54);const tile=c.createLinearGradient(x,y,x+58,y+58);tile.addColorStop(0,col);tile.addColorStop(1,'#1b3c48');c.fillStyle=tile;c.beginPath();c.roundRect(x+4,y+4,54,54,t===3?12:8);c.fill();c.strokeStyle=col;c.lineWidth=2;c.stroke();c.strokeStyle='#0b0a10';c.fillStyle='#0b0a10';c.lineWidth=4;
+    if(t===1){for(let a=0;a<2;a++)for(let b=0;b<2;b++)c.fillRect(x+14+a*22,y+14+b*22,12,12);}if(t===2){c.beginPath();c.moveTo(x+17,y+17);c.lineTo(x+47,y+47);c.moveTo(x+47,y+17);c.lineTo(x+17,y+47);c.stroke();}if(t===3){c.beginPath();c.moveTo(x+32,y+13);c.lineTo(x+49,y+46);c.lineTo(x+15,y+46);c.closePath();c.stroke();c.fillRect(x+30,y+25,4,10);}if(t===4){c.setLineDash([4,5]);c.beginPath();for(const [j,dx,dy] of [[i-8,0,-32],[i+8,0,32],[i%8?i-1:-1,-32,0],[i%8<7?i+1:-1,32,0]])if(j>=0&&j<64&&s.grid[j]===4){c.moveTo(x+32,y+32);c.lineTo(x+32+dx,y+32+dy);}c.stroke();c.setLineDash([]);c.beginPath();c.arc(x+32,y+32,8,0,Math.PI*2);c.stroke();}if(t===5){c.fillRect(x+8,y+21,48,6);c.fillRect(x+8,y+37,48,6);}}
+   for(const trail of this.trails){c.globalAlpha=still?1:trail.life/.6;c.strokeStyle='#ffe45c';c.lineWidth=5;for(const i of trail.cells)c.strokeRect(i%8*64+12,(i/8|0)*64+12,40,40);}c.globalAlpha=1;
+   if(s.phase==='plan'&&s.grid[s.focus]){c.fillStyle='rgba(255,228,92,.13)';c.strokeStyle='#ffe45c';c.lineWidth=2;c.setLineDash([5,5]);for(const i of M.footprint(s,s.focus)){const x=i%8*64,y=(i/8|0)*64;c.fillRect(x+2,y+2,60,60);c.strokeRect(x+2,y+2,60,60);}c.setLineDash([]);}
+   if(s.phase==='plan'&&s.grid[s.focus]){c.strokeStyle='#22e1ff';c.lineWidth=3;c.setLineDash([2,6]);for(const i of M.gasFootprint(s,s.focus))c.strokeRect(i%8*64+8,(i/8|0)*64+8,48,48);c.setLineDash([]);}
+   for(const i of s.charges){const x=(i%8+.5)*64,y=(i/8|0)*64+32;c.fillStyle='#0b0a10';c.beginPath();c.arc(x,y,14,0,Math.PI*2);c.fill();c.strokeStyle='#ffe45c';c.lineWidth=4;c.stroke();c.fillStyle='#ffe45c';c.fillRect(x-3,y-7,6,14);}
+   c.strokeStyle='#f1f3ff';c.lineWidth=3;c.setLineDash([10,8]);c.beginPath();c.moveTo(0,384);c.lineTo(512,384);c.stroke();c.setLineDash([]);c.fillStyle='#0b0a10';c.fillRect(0,385,248,38);c.fillStyle='#f1f3ff';c.font='700 28px monospace';c.fillText('CLEAR ABOVE ↑',8,413);
+   if(s.phase==='plan'){c.strokeStyle='#fff';c.lineWidth=3;c.strokeRect(s.focus%8*64+2,(s.focus/8|0)*64+2,60,60);}for(const f of this.fx){c.globalAlpha=Math.max(0,f.life/.45);c.fillStyle=f.c;c.fillRect(f.x,f.y,6,6);}c.globalAlpha=1;if(this.flash&&!still){c.fillStyle='rgba(255,228,92,.08)';c.fillRect(0,0,512,512);}if(this.rewinding){c.strokeStyle='#22e1ff';c.lineWidth=8;c.strokeRect(4,4,504,504);}c.restore();}
+ }
+ F.DemoCampaign=Campaign;
+})();
+
+</script>
+  <script>
 /* GAME 12 - Demolition Chain : plan-the-blast puzzle.
    Tap/click blocks to place charges (limited per level), then DETONATE.
    A charge blows a 3x3 hole; GAS cans blow 5x5 and set off anything nearby, so chains matter.
@@ -2880,7 +3029,10 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
   const CELL = 30, COLS = 14, ROWS = 12, EMPTY = 0, BLOCK = 1, STEEL = 2, GAS = 3, MAX_DEBRIS = 150;
 
   class Demo extends NE.GameBase {
+    configureRound(options={}){this.demoLevels=!options.daily&&options.demoLevels===true;this.unranked=this.demoLevels;}
+    frame(ctx,dt){if(this.demoLevels){this.campaign.frame(dt);return;}super.frame(ctx,dt);}
     reset() {
+      if(this.demoLevels){this.score=0;this.state='play';this.hint=false;this.campaign=new NE.DemoCampaign(this);return;}
       this.elapsed=0;this.fxSeed=4919;this.makeTiles();this.gx = 60; this.gy = this.H - 40 - ROWS * CELL;
       this.level = 1; this.score = 0; this.state = "play";
       this.btn = { x: this.W - 210, y: this.H - 110, w: 170, h: 54 };
@@ -3030,6 +3182,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       }
     }
     snapshot() {
+      if(this.demoLevels)return this.campaign.snapshot();
       // don't record the result screens: then holding R from "still standing" always reaches your plan
       if (this.state !== "play" || this.phase === "fail" || this.phase === "clear") return null;
       return { grid: this.grid.slice(), charges: this.charges.slice(), left: this.left, phase: this.phase,
@@ -3038,6 +3191,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
                debris: this.debris.map(d => ({ ...d })) };
     }
     restore(s) {
+      if(this.demoLevels){this.campaign.restore(s);return;}
       this.grid = s.grid.slice(); this.charges = s.charges.slice(); this.queue = s.queue.map(q => ({ ...q }));
       this.debris = s.debris.map(d => ({ ...d }));
       Object.assign(this, { left: s.left, phase: s.phase, boomT: s.boomT, wave: s.wave, fallT: s.fallT, idle: s.idle,
@@ -3390,15 +3544,16 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         el.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
     }
     function leaveFullscreen() { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
-    function requestGame(id, options = {}) { if(id==='skyhop'&&!options.daily&&Forkade.showSkyHopStart)Forkade.showSkyHopStart(()=>openGame(id,options));else openGame(id,options); }
+    function requestGame(id, options = {}) { if(id==='demo'&&!options.daily&&options.demoLevels!==false)options={...options,demoLevels:true};if(id==='skyhop'&&!options.daily&&Forkade.showSkyHopStart)Forkade.showSkyHopStart(()=>openGame(id,options));else openGame(id,options); }
     function openGame(id, options = {}) { Place.enter(id, () => runGame(id, options)); }
     function runGame(id, options = {}) {
+      Forkade.closeDemoLevels?.();
       stage.classList.remove("d3", "t-tap", "t-lr", "rumble-stage");
       const meta = (Forkade.registry.find(g => g.id === id) || {}).meta || {};
       if (meta.touch) stage.classList.add("t-" + meta.touch);
       Forkade.stats.send("play", id);
       // Preserve portrait orientation for the three adaptive games.
-      if (!["skyhop","swarm","striker","breaker"].includes(id)) phoneFullscreen();
+      if (!["skyhop","swarm","striker","breaker"].includes(id)&&!(id==='demo'&&options.demoLevels)) phoneFullscreen();
       gframe.src = "about:blank";
       stage.classList.add("on"); document.body.classList.add("playing");
       canvas.focus();
@@ -3408,6 +3563,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       window.ForkadeRumbleFriend=id==="rumble"?new URLSearchParams(location.search).get("friend"):null;
       window.ForkadeForgeConfig=window.ForkadeForgeNext||null;window.ForkadeForgeNext=null; if (typeof id !== "string") id = "echo3d"; Place.enter(id, () => run3D(id)); }
     async function run3D(id) {
+      Forkade.closeDemoLevels?.();
       if (Forkade.current()) Forkade.stop(true);
       // A fresh frame avoids Safari racing a previous about:blank navigation.
       const fresh = gframe.cloneNode(false); fresh.removeAttribute('srcdoc'); fresh.removeAttribute('src');
@@ -3424,6 +3580,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       gframe.focus();
     }
     function closeStage() {
+      Forkade.closeDemoLevels?.();
       if (!stage.classList.contains("on")) return;
       Place.leave(() => {
         stage.classList.remove("on", "d3", "portrait-game", "rumble-stage"); document.body.classList.remove("playing"); leaveFullscreen();
@@ -4079,7 +4236,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
   <script>
 /* Version-aware update recovery. No cookies, no telemetry. */
 (()=>{'use strict';
- const version='v64',updated='30 Nov';window.ForkadeVersion={version,updated};
+ const version='v65',updated='30 Nov';window.ForkadeVersion={version,updated};
  const label=document.createElement('p');label.id='app-version';label.className='hint';label.textContent='Version '+version+' · updated '+updated;document.querySelector('#settings .sheet')?.append(label);
  if(location.protocol==='file:'||!('serviceWorker'in navigator))return;
  let reg,pending=false,reloading=false;const hadController=!!navigator.serviceWorker.controller;

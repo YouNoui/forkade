@@ -331,6 +331,28 @@
   .proof div{background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s2) var(--s1); text-align:center;}
   .proof b{display:block; font-size:var(--t-xl); color:var(--brand); font-variant-numeric:tabular-nums; line-height:1.45;}
   .proof span{font-size:var(--t-xs); color:var(--muted); letter-spacing:.06em;}
+  #demo-levels{position:absolute;inset:0;z-index:100;overflow:auto;background:var(--bg);color:var(--text);text-align:left;font-size:var(--t-sm);line-height:1.45;}
+  .demo-campaign>:not(#demo-levels){visibility:hidden;}
+  body.touch .stage.on.demo-campaign{touch-action:pan-y;}
+  .dc-preview{display:grid;grid-template-columns:128px 1fr;gap:var(--s3)}#dc-mini{width:128px;height:128px;border-radius:var(--r-sm)}
+  .dc-shell{max-width:1120px;margin:auto;padding:var(--s4);min-height:100dvh;}
+  .dc-top,.dc-head,.dc-actions,.dc-status{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;}
+  .dc-top{justify-content:space-between;margin-bottom:var(--s4)}.dc-top h1{font-size:var(--t-lg);margin:0;flex:1;}
+  #demo-levels h2{font-size:var(--t-xl);margin:0 0 var(--s2)}#demo-levels h3{font-size:var(--t-md);margin:0 0 var(--s2)}#demo-levels p{margin:0 0 var(--s2)}
+  .dc-kicker{color:var(--brand);font-weight:700;font-size:var(--t-xs)}.dc-note{font-size:var(--t-xs);color:var(--muted)}
+  #dc-map{max-width:720px;margin:auto}.dc-map-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin:var(--s4) 0;}
+  #demo-levels .dc-node{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s2);min-height:64px;border:1px solid var(--line);background:var(--panel);color:var(--text);box-shadow:none;}
+  .dc-node strong{font-size:var(--t-lg)}.dc-node span{font-size:var(--t-xs)}#demo-levels .dc-node.selected{outline:2px solid var(--brand);outline-offset:-2px}
+  #demo-levels .dc-node:disabled{opacity:.65}.dc-preview{padding:var(--s4);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:var(--s3)}
+  .dc-assist{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--t-xs)}.dc-assist input{width:44px;height:44px;margin:0;accent-color:var(--brand)}
+  .dc-head{justify-content:space-between;align-items:flex-start;margin-bottom:var(--s3)}.dc-head>div{flex:1}.dc-head h2{font-size:var(--t-lg)!important}
+  .dc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:var(--s4);align-items:start}
+  .dc-field{min-width:0}#dc-board{display:block;width:min(100%,calc(100dvh - 184px));height:auto;aspect-ratio:1;margin:auto;border:1px solid var(--line);border-radius:var(--r-md);touch-action:none;}
+  .dc-panel{display:grid;gap:var(--s2)}.dc-status{align-items:flex-start;flex-direction:column;font-variant-numeric:tabular-nums}.dc-status strong{font-size:var(--t-md)}.dc-status label{display:flex;align-items:center;gap:var(--s2);width:100%}.dc-status progress{flex:1;min-width:60px;accent-color:var(--brand)}
+  #dc-lesson{padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);font-size:var(--t-xs)}#dc-notice{min-height:40px;font-size:var(--t-sm);color:var(--pop)}
+  .dc-pad{display:flex;gap:var(--s1);flex-wrap:wrap}.dc-actions>.btn{flex:1}.dc-pad .btn{padding:var(--s2);min-width:44px}#dc-focus{margin-top:var(--s2)!important;}
+  @media(max-width:699px) and (orientation:portrait){.dc-shell{padding:var(--s4)}.dc-top{margin-bottom:var(--s2)}.dc-top h1{font-size:var(--t-md)}.dc-layout{display:block}.dc-panel{margin-top:var(--s2)}#dc-board{width:min(100%,304px)}.dc-map-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.dc-preview{grid-template-columns:96px 1fr}#dc-mini{width:96px;height:96px}.dc-head h2{font-size:var(--t-md)!important}.dc-head p{font-size:var(--t-xs)}.dc-pad{justify-content:center}.dc-actions{position:relative}#dc-map .dc-actions{position:sticky;bottom:0;background:var(--bg);padding:var(--s2) 0;}#dc-lesson{display:flex;align-items:center;gap:var(--s2)}#dc-lesson p{flex:1}#dc-lesson button{max-width:88px}#dc-notice{min-height:24px}.dc-status{gap:var(--s1)}}
+  @media(max-height:500px) and (orientation:landscape){.dc-shell{padding:var(--s2)}.dc-top{margin-bottom:var(--s1)}.dc-top h1{font-size:var(--t-md)}.dc-layout{grid-template-columns:minmax(0,1fr) minmax(300px,1fr);gap:var(--s3)}.dc-field{position:sticky;top:var(--s2)}.dc-head{margin-bottom:var(--s1)}.dc-head h2{font-size:var(--t-md)!important}.dc-head p{font-size:var(--t-xs)}#dc-board{width:min(100%,calc(100dvh - 148px))}.dc-status{gap:var(--s1)}.dc-panel{gap:var(--s1)}#dc-notice{min-height:0}#dc-map{max-width:900px}.dc-map-grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
   .finder{max-width:520px; margin:var(--s5) auto var(--s2); padding:var(--s4); background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg);}
   .finder h2{margin:0 0 var(--s2); font-size:var(--t-md);}
   .f-progress{display:flex; align-items:center; gap:var(--s2); font-size:var(--t-xs); color:var(--muted);}
@@ -680,6 +702,8 @@
   <script src="games/prism.js"></script>
   <script src="games/wrecker.js"></script>
   <script src="games/glass.js"></script>
+  <script src="games/demo-levels.js"></script>
+  <script src="games/demo-campaign.js"></script>
   <script src="games/demo.js"></script>
   <script src="games/match.js"></script>
   <script>
@@ -827,15 +851,16 @@
         el.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
     }
     function leaveFullscreen() { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
-    function requestGame(id, options = {}) { if(id==='skyhop'&&!options.daily&&Forkade.showSkyHopStart)Forkade.showSkyHopStart(()=>openGame(id,options));else openGame(id,options); }
+    function requestGame(id, options = {}) { if(id==='demo'&&!options.daily&&options.demoLevels!==false)options={...options,demoLevels:true};if(id==='skyhop'&&!options.daily&&Forkade.showSkyHopStart)Forkade.showSkyHopStart(()=>openGame(id,options));else openGame(id,options); }
     function openGame(id, options = {}) { Place.enter(id, () => runGame(id, options)); }
     function runGame(id, options = {}) {
+      Forkade.closeDemoLevels?.();
       stage.classList.remove("d3", "t-tap", "t-lr", "rumble-stage");
       const meta = (Forkade.registry.find(g => g.id === id) || {}).meta || {};
       if (meta.touch) stage.classList.add("t-" + meta.touch);
       Forkade.stats.send("play", id);
       // Preserve portrait orientation for the three adaptive games.
-      if (!["skyhop","swarm","striker","breaker"].includes(id)) phoneFullscreen();
+      if (!["skyhop","swarm","striker","breaker"].includes(id)&&!(id==='demo'&&options.demoLevels)) phoneFullscreen();
       gframe.src = "about:blank";
       stage.classList.add("on"); document.body.classList.add("playing");
       canvas.focus();
@@ -845,6 +870,7 @@
       window.ForkadeRumbleFriend=id==="rumble"?new URLSearchParams(location.search).get("friend"):null;
       window.ForkadeForgeConfig=window.ForkadeForgeNext||null;window.ForkadeForgeNext=null; if (typeof id !== "string") id = "echo3d"; Place.enter(id, () => run3D(id)); }
     async function run3D(id) {
+      Forkade.closeDemoLevels?.();
       if (Forkade.current()) Forkade.stop(true);
       // A fresh frame avoids Safari racing a previous about:blank navigation.
       const fresh = gframe.cloneNode(false); fresh.removeAttribute('srcdoc'); fresh.removeAttribute('src');
@@ -861,6 +887,7 @@
       gframe.focus();
     }
     function closeStage() {
+      Forkade.closeDemoLevels?.();
       if (!stage.classList.contains("on")) return;
       Place.leave(() => {
         stage.classList.remove("on", "d3", "portrait-game", "rumble-stage"); document.body.classList.remove("playing"); leaveFullscreen();

@@ -42,7 +42,8 @@ jobs:
       - run: python tools/build_previews.py
   rewards-and-ux:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    # Fresh browser dependencies took 12m; the complete expanded suite needs >33m.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
