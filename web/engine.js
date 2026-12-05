@@ -239,7 +239,9 @@
     applyVolume() { if (this._master) this._master.gain.value = this.muted ? 0 : settings.volume; },
     _load() { try { this.muted = localStorage.getItem("neon-muted") === "1"; } catch (_) {} },
     ensure() {
-      if (!this._unlocked) return null;
+      // A trusted tap inside a same-origin game iframe activates its ancestors.
+      if (!this._unlocked && !navigator.userActivation?.hasBeenActive) return null;
+      this._unlocked = true;
       if (!this._ac) { try { this._ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) {} }
       if (this._ac && this._ac.state === "suspended") this._ac.resume();
       if (this._ac && !this._master) { this._master = this._ac.createGain(); this._master.connect(this._ac.destination); }
