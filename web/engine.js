@@ -220,6 +220,7 @@
       canvas.addEventListener("touchstart", e => e.preventDefault(), { passive: false });
       canvas.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
     },
+    release() { this.keys=Object.create(null);this.pressed=Object.create(null);this.mouse.down=false;this.tapped=false; },
     // virtual button helpers for on-screen touch controls
     hold(code, on) { if (on && !this.keys[code]) this.pressed[code] = true; this.keys[code] = on; },
     tap(code) { this.pressed[code] = true; this.keys[code] = true; setTimeout(() => { this.keys[code] = false; }, 90); },
@@ -234,10 +235,13 @@
   /* ------------------------------------------------------------- sound ---- */
   // Tiny Web Audio synth - no files, everything generated. Mute persists.
   const sfx = {
-    _ac: null, _master: null, muted: !!settings.mute,
+    _unlocked: false, _ac: null, _master: null, muted: !!settings.mute,
     applyVolume() { if (this._master) this._master.gain.value = this.muted ? 0 : settings.volume; },
     _load() { try { this.muted = localStorage.getItem("neon-muted") === "1"; } catch (_) {} },
     ensure() {
+      // A trusted tap inside a same-origin game iframe activates its ancestors.
+      if (!this._unlocked && !navigator.userActivation?.hasBeenActive) return null;
+      this._unlocked = true;
       if (!this._ac) { try { this._ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) {} }
       if (this._ac && this._ac.state === "suspended") this._ac.resume();
       if (this._ac && !this._master) { this._master = this._ac.createGain(); this._master.connect(this._ac.destination); }
@@ -282,7 +286,7 @@
   };
   sfx.muted = !!settings.mute;
   // Safari requires AudioContext creation/resume directly in a trusted gesture.
-  const unlockAudio = () => { sfx.ensure(); };
+  const unlockAudio = e => { if(e.isTrusted){sfx._unlocked=true;sfx.ensure();} };
   global.addEventListener('pointerdown', unlockAudio, { passive: true });
   global.addEventListener('touchstart', unlockAudio, { passive: true });
   global.addEventListener('keydown', unlockAudio);
@@ -752,6 +756,7 @@
     palette, ECHO_COLOR, rand, rng, seed, settings, symbol, TAU, policy: global.ForkadePolicy,
     glowRect, glowCircle, glowLine, drawEcho, fillBg, text, bar, banner,
     World, Juice, Particles, Shake, Stars, Rewind, Input, GameBase, sfx, scores, rewards, board, stats, gifts, machine, assist, assistMode, bonus, experiment,
+    getRngState:()=>rngState,setRngState:value=>{rngState=value>>>0;},
     register, boot, play, stop, registry,
     current: () => current,          // the running game (handy for tests and the Playground)
   };

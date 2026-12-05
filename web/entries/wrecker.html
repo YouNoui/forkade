@@ -498,6 +498,45 @@
   body:not(.hero-out) #gift-open{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none;position:static;width:auto}body:not(.hero-out) .card.start .play,body:not(.hero-out) .card.daily .dplay{background:var(--panel2);color:var(--text);box-shadow:none}#update-bar{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:16px;right:16px;z-index:250;background:var(--panel);color:var(--text);border:2px solid var(--brand);min-height:44px;border-radius:var(--r-md);font:inherit;padding:var(--s3)}.head .promise,.head #rewindtip{display:none}.head{padding-top:0}.head .title{font-size:var(--t-xl);margin:var(--s3) 0}.head .sub{font-size:var(--t-xs)}.head .proof{margin-top:var(--s3)}
   @media(min-width:800px){.rumble-hero video{height:240px}.rumble-hero{max-width:720px;margin-left:auto;margin-right:auto}.hero-cta{max-width:720px;margin-left:auto;margin-right:auto}}
 #forge-editor label{display:flex;align-items:center;gap:var(--s2);margin:var(--s3) 0;min-height:44px;font-size:var(--t-xs)}#forge-editor select{min-height:44px;max-width:100%;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s1)}#forge-editor input[type=range]{flex:1;min-width:60px;min-height:44px}#forge-editor summary{min-height:44px;padding:var(--s3) 0;cursor:pointer}#forge-editor .sheet{max-height:90dvh;overflow:auto}#forge-test{position:sticky;bottom:0;width:100%;z-index:1}#forge-share a{overflow-wrap:anywhere;display:block;padding:var(--s3) 0}.forge-row{display:flex;gap:var(--s2);margin:var(--s2) 0}#forge-close{min-height:44px;min-width:44px}
+  /* Play first: one clear action, with the full arcade a step away. */
+  #pf-home[hidden],#pf-home [hidden],#skyhop-route [hidden],#pf-toast[hidden]{display:none!important}
+  body.play-first .wrap>.head,body.play-first #finder,body.play-first .closing,body.play-first .funnel,body.play-first .closing-band,body.play-first #installbar{display:none!important}
+  body.play-first:not(.pf-gallery) .wrap{display:none}
+  body.play-first .wrap{padding-top:var(--s3)}
+  body.play-first .gallery-title{font-size:var(--t-md)}
+  body.play-first .card .play,body.play-first .card .dplay{position:static!important;width:auto!important;box-shadow:none!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+  body.play-first .rumble-hero{margin:0;width:auto;max-width:none;grid-column:auto;display:block;cursor:pointer}
+  body.play-first .rumble-hero video{display:none}body.play-first .rumble-hero h3{font-size:var(--t-md)}
+  #pf-home{max-width:920px;margin:auto;padding:var(--s4);text-align:left}
+  .pf-top{display:flex;align-items:center;gap:var(--s2);min-height:52px;margin-bottom:var(--s3)}
+  .pf-top strong{flex:1;font-size:var(--t-md)}
+  #pf-home h1{font-size:var(--t-xl);line-height:1.15;margin:var(--s2) 0}
+  #pf-home h2{font-size:var(--t-md);margin:0 0 var(--s2)}
+  #pf-home p{font-size:var(--t-sm);line-height:1.45;margin:var(--s2) 0 var(--s3)}
+  #pf-position{color:var(--brand)}
+  .pf-feature{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);padding:var(--s4);overflow:hidden}
+  #pf-preview{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:var(--r-md)}
+  #pf-continue{width:100%;min-height:56px;font-size:var(--t-md)}
+  .pf-daily{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) 0}
+  #pf-today{flex-shrink:0}.pf-daily p{color:var(--muted)}
+  #pf-more-items{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:var(--s4) 0}
+  #pf-more-items button{position:static!important;min-height:44px;margin:0}
+  #pf-toast{position:fixed;bottom:max(var(--s4),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:var(--s3) var(--s4);border:1px solid var(--brand);border-radius:var(--r-md);background:var(--panel);color:var(--text);z-index:300;font-size:var(--t-sm)}
+  body.playing #pf-home,body.playing #pf-toast{display:none}
+  #pf-recap{padding:var(--s5);background:var(--panel);border-radius:var(--r-lg)}#pf-recap li{padding:var(--s3) 0}
+  .skyhop-route>:not(#skyhop-route){visibility:hidden}
+  #skyhop-route{position:absolute;inset:0;z-index:110;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:var(--s2);padding:var(--s3);box-sizing:border-box;background:var(--bg);color:var(--text);text-align:left}
+  #skyhop-route .pf-top{margin:0;min-height:44px}#skyhop-route .pf-top strong{text-align:center}
+  .sr-hud{display:flex;align-items:center;justify-content:center;gap:var(--s2);flex-wrap:wrap;font-size:var(--t-sm)}#sr-progress{width:100%;text-align:center;font-size:var(--t-xs);color:var(--muted)}
+  .sr-field{min-height:0;display:flex;justify-content:center;overflow:hidden}#sr-board{width:100%;height:100%;object-fit:contain;touch-action:none}
+  #sr-hint{font-size:var(--t-sm);line-height:1.45;min-height:24px;text-align:center;margin:0}
+  .sr-controls,.sr-footer{display:flex;gap:var(--s2);justify-content:center;align-items:center}.sr-controls .btn{min-width:52px;min-height:48px;touch-action:none}
+  #sr-result{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));box-sizing:border-box;border:2px solid var(--brand);border-radius:var(--r-lg);padding:var(--s4);background:var(--panel);text-align:center}
+  #sr-result h2{font-size:var(--t-lg);margin:0 0 var(--s3)}#sr-result p{font-size:var(--t-sm);line-height:1.45}#sr-result .btn{margin:var(--s1)}
+  body:has(#skyhop-route) .toasts{visibility:hidden}
+  @media(max-width:600px){.pf-daily{align-items:stretch;flex-direction:column}#pf-preview{max-height:240px}#pf-home{padding:var(--s3)}}
+  @media(max-height:500px) and (orientation:landscape){#pf-home .pf-feature{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s4);padding:var(--s3);align-items:center}#pf-preview{grid-column:1;grid-row:1/5;height:200px;max-height:200px}#pf-position,#pf-title,#pf-goal,#pf-continue{grid-column:2}#pf-position{grid-row:1}#pf-title{grid-row:2}#pf-goal{grid-row:3}#pf-continue{grid-row:4}}
+  @media(max-height:500px) and (orientation:landscape){#skyhop-route{grid-template-columns:minmax(0,1fr) minmax(240px,320px);grid-template-rows:auto auto 1fr auto auto}.sr-field{grid-column:1;grid-row:1/6}#skyhop-route .pf-top,.sr-hud,#sr-hint,.sr-controls,.sr-footer{grid-column:2}#skyhop-route .pf-top{grid-row:1}.sr-hud{grid-row:2}#sr-hint{grid-row:3;align-self:center}.sr-controls{grid-row:4}.sr-footer{grid-row:5}#sr-skip{background:var(--panel)}}
 </style>
 <meta name="description" content="Echo Rumble 2 beta and thirteen classic browser games, rewind controls and a Playground game builder.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://iamynoui.com/#organization","name":"IAMYNOUI","url":"https://iamynoui.com/","address":{"@type":"PostalAddress","addressCountry":"SG"}},{"@type":"SoftwareApplication","@id":"https://playforkade.com/#website","name":"Forkade","url":"https://playforkade.com/","description":"Echo Rumble 2 beta and thirteen classic browser games, rewind controls and a Playground game builder.","publisher":{"@id":"https://iamynoui.com/#organization"},"applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
@@ -889,15 +928,20 @@
     function leaveFullscreen() { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
     function requestGame(id, options = {}) { if(id==='demo'&&!options.daily&&options.demoLevels!==false)options={...options,demoLevels:true};if(id==='breaker'&&!options.daily&&options.breakerLevels!==false)options={...options,breakerLevels:true};if(id==='skyhop'&&!options.daily&&Forkade.showSkyHopStart)Forkade.showSkyHopStart(()=>openGame(id,options));else openGame(id,options); }
     function openGame(id, options = {}) { Place.enter(id, () => runGame(id, options)); }
+    function clearGameFrame() {
+      if (!gframe.hasAttribute('srcdoc') && (!gframe.getAttribute('src') || gframe.getAttribute('src') === 'about:blank')) return;
+      // Replacing an active frame clears its document without blank entries in WebKit's joint history.
+      const fresh=gframe.cloneNode(false);fresh.removeAttribute('srcdoc');fresh.removeAttribute('src');gframe.replaceWith(fresh);gframe=fresh;
+    }
     function runGame(id, options = {}) {
-      Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
+      Forkade.closeSkyHopRoute?.(); Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
       stage.classList.remove("d3", "t-tap", "t-lr", "rumble-stage");
       const meta = (Forkade.registry.find(g => g.id === id) || {}).meta || {};
       if (meta.touch) stage.classList.add("t-" + meta.touch);
-      Forkade.stats.send("play", id);
+      if(!options.playFirst)Forkade.stats.send("play", id);
       // Preserve portrait orientation for the three adaptive games.
       if (!["skyhop","swarm","striker","breaker"].includes(id)&&!(id==='demo'&&options.demoLevels)) phoneFullscreen();
-      gframe.src = "about:blank";
+      clearGameFrame();
       stage.classList.add("on"); document.body.classList.add("playing");
       canvas.focus();
       Forkade.play(id, options);
@@ -906,7 +950,7 @@
       window.ForkadeRumbleFriend=id==="rumble"?new URLSearchParams(location.search).get("friend"):null;
       window.ForkadeForgeConfig=window.ForkadeForgeNext||null;window.ForkadeForgeNext=null; if (typeof id !== "string") id = "echo3d"; Place.enter(id, () => run3D(id)); }
     async function run3D(id) {
-      Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
+      Forkade.closeSkyHopRoute?.(); Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
       if (Forkade.current()) Forkade.stop(true);
       // A fresh frame avoids Safari racing a previous about:blank navigation.
       const fresh = gframe.cloneNode(false); fresh.removeAttribute('srcdoc'); fresh.removeAttribute('src');
@@ -916,18 +960,18 @@
       stage.classList.add("on", "d3"); document.body.classList.add("playing");
       // If the 3D page was inlined (single-file build), run it from srcdoc so it
       // works with no separate file. Otherwise load the file (folder version).
-      if(id!=='rumble'){const frameAtStart=gframe,run=await Forkade.board.run;if(gframe!==frameAtStart||!stage.classList.contains('on'))return;Forkade.board.seed=run?.seed;}
+      if(id!=='rumble'){const frameAtStart=gframe,run=await Forkade.board.run;if(gframe!==frameAtStart||!stage.classList.contains('on')||!stage.classList.contains('d3'))return;Forkade.board.seed=run?.seed;}
       const inline = id === "rumble" ? window.__RUMBLE_HTML__ : id === "rampage" ? window.__RAMPAGE_HTML__ : window.__ECHO3D_HTML__;
       if (inline) { gframe.removeAttribute("src"); gframe.srcdoc = inline; }
       else { gframe.removeAttribute("srcdoc"); gframe.src = "games3d/" + (["rumble","rampage"].includes(id) ? id : "echo3d") + ".html"; }
       gframe.focus();
     }
     function closeStage() {
-      Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
+      Forkade.closeSkyHopRoute?.(); Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
       if (!stage.classList.contains("on")) return;
       Place.leave(() => {
         stage.classList.remove("on", "d3", "portrait-game", "rumble-stage"); document.body.classList.remove("playing"); leaveFullscreen();
-        const gf = document.getElementById("gframe"); if (gf) { gf.removeAttribute("srcdoc"); gf.src = "about:blank"; }
+        clearGameFrame();
         refreshBest();
       });
     }
@@ -1363,5 +1407,8 @@
   <script src="rumble-rules.js"></script>
   <script src="forge.js"></script>
 <script src="dialogs.js"></script>
+<script src="play-first-model.js"></script>
+<script src="skyhop-route.js"></script>
+<script src="play-first.js"></script>
 </body>
 </html>

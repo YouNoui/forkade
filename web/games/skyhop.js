@@ -28,7 +28,10 @@
         return snap;
       };
     }
+    frame(ctx,dt){if(this.routeOptions){if(!this.route)this.route=new NE.SkyHopRoute(this,this.routeOptions);this.route.frame(dt);return;}super.frame(ctx,dt);}
     configureRound(options){
+      this.routeOptions=options.skyhopRoute?{...options.skyhopRoute,seed:options.seed}:null;
+      if(this.routeOptions){this.W=560;this.H=900;this.timeGaps=true;this.unranked=true;this.roundModeClass="skyhop-route";this.roundLabel="Sky trail";return;}
       this.timeGaps=!options.daily&&NE.skyhopTimeGaps.preference();
       if(this.timeGaps&&!options.seed)NE.seed(Date.now()); // No ranked token: keep local generation rewindable.
       this.unranked=this.timeGaps;this.scoreId=this.timeGaps?'skyhop-time-gaps':this.id;
@@ -212,6 +215,7 @@
       ctx.save();ctx.translate(this.px,this.py);const stretch=Forkade.settings.reduceMotion?0:Math.max(-.18,Math.min(.18,-this.vy/4000))-(this.land>0?.15:0);ctx.scale(1-stretch,1+stretch);NE.drawEcho(ctx,0,0,20,P.cyan,this.vx>=0?1:-1,this.elapsed);ctx.restore();
       if(this.shield){ctx.strokeStyle=ART.cyan;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(this.px-26,this.py-22);ctx.lineTo(this.px+26,this.py-22);ctx.lineTo(this.px+24,this.py+12);ctx.lineTo(this.px,this.py+32);ctx.lineTo(this.px-24,this.py+12);ctx.closePath();ctx.stroke();}
       // A rewound apex can be near y=110 in landscape; keep its landing surface uncovered.
+      if(this.routeOptions)return; // The route has its own accessible goal, controls and result outside the canvas.
       ctx.fillStyle='rgba(11,10,16,.92)';ctx.fillRect(0,0,this.W,gateView?44:132);
       NE.text(ctx,this.score+' score',16,12,{size:32,glow:false});
       if(compact||gateView){
