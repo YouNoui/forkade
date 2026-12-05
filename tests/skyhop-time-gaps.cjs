@@ -92,7 +92,7 @@ async function browserChecks(){
     await page.addInitScript(()=>{requestAnimationFrame=()=>0;cancelAnimationFrame=()=>{};});
     // A Sky Hop Daily fixture regardless of today's rotating game; server Daily rules are unchanged.
     await page.route('**/api/leaderboard',r=>{const body=r.request().postDataJSON();return body?.daily?r.fulfill({contentType:'application/json',body:JSON.stringify({token:'isolated-skyhop-daily',seed:'time-gaps-daily-test'})}):r.continue();});
-    await page.goto(base+(bundle==='web'?'/':'/download/forkade.html'));await page.waitForFunction(()=>window.Forkade?.skyhopTimeGaps,null,{polling:50});
+    await page.goto(base+(bundle==='web'?'/':'/download/forkade.html')+'?games=1');await page.waitForFunction(()=>window.Forkade?.skyhopTimeGaps,null,{polling:50});
     const card=page.locator('.card[data-game=skyhop]');if(!await card.isVisible())await page.locator('#more-games').click();await card.click();
     const start=page.locator('#skyhop-start-time-gaps');assert.equal(await start.isChecked(),false);assert.equal(await page.evaluate(()=>Forkade.current()),null);assert.equal(requests.length,0,'opening start screen does not start a ranked round');
     const target=await start.boundingBox();assert.ok(target.width>=44&&target.height>=44);await start.check();await page.keyboard.press('Escape');assert.equal(await page.locator('#skyhop-start').isVisible(),false);
