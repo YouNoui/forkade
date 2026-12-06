@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const F = (()=>{try{return parent.Forkade;}catch{return null;}})();
+  F?.sfx.bindGestures?.(window);
   const scene = new THREE.Scene(); scene.background=new THREE.Color('#101d2c');scene.fog=new THREE.Fog('#101d2c',55,135);
   const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
   let renderer;

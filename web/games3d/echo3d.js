@@ -1,6 +1,7 @@
 
 (function () {
   const F=(()=>{try{return parent.Forkade;}catch{return null;}})();
+  F?.sfx.bindGestures?.(window);
   const reduce=()=>!!F?.settings.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seed=F?.board.seed||Number(new URLSearchParams(location.search).get('seed'))||Math.floor(Date.now()/86400000);let rng=seed>>>0;
   const rand=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296;};

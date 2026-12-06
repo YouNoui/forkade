@@ -239,9 +239,7 @@
     applyVolume() { if (this._master) this._master.gain.value = this.muted ? 0 : settings.volume; },
     _load() { try { this.muted = localStorage.getItem("neon-muted") === "1"; } catch (_) {} },
     ensure() {
-      // A trusted tap inside a same-origin game iframe activates its ancestors.
-      if (!this._unlocked && !navigator.userActivation?.hasBeenActive) return null;
-      this._unlocked = true;
+      if (!this._unlocked) return null;
       if (!this._ac) { try { this._ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) {} }
       if (this._ac && this._ac.state === "suspended") this._ac.resume();
       if (this._ac && !this._master) { this._master = this._ac.createGain(); this._master.connect(this._ac.destination); }
@@ -285,11 +283,13 @@
     ui()     { this._tone(600, 0.05, "sine", 0.08); },
   };
   sfx.muted = !!settings.mute;
-  // Safari requires AudioContext creation/resume directly in a trusted gesture.
+  // Sticky browser activation is not evidence of input in this document.
+  // Capture real gestures in the launcher and each same-origin game iframe.
+  // Safari requires context creation/resume synchronously inside that gesture.
   const unlockAudio = e => { if(e.isTrusted){sfx._unlocked=true;sfx.ensure();} };
-  global.addEventListener('pointerdown', unlockAudio, { passive: true });
-  global.addEventListener('touchstart', unlockAudio, { passive: true });
-  global.addEventListener('keydown', unlockAudio);
+  const audioDocuments = new WeakSet();
+  sfx.bindGestures = win => { const doc=win.document;if(audioDocuments.has(doc))return;audioDocuments.add(doc);for(const type of ['pointerdown','touchstart','click','keydown'])win.addEventListener(type,unlockAudio,{capture:true,passive:true}); };
+  sfx.bindGestures(global);
 
 
   /* ----------------------------------------------------------- scores ----- */

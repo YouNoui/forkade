@@ -1,6 +1,7 @@
 /* Original toy-world renderer + local-only controls. THREE r128, MIT notice retained. */
 (()=>{'use strict';
   const $=id=>document.getElementById(id),F=(()=>{try{return parent.Forkade;}catch{return null;}})();
+  F?.sfx.bindGestures?.(window);
   let reducedEffects=false;const motionReduced=()=>!!F?.settings?.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches,reduce=()=>reducedEffects||motionReduced();
   const COLORS={climb:[0x94d9dc,0x398d94,0xffd65a],brawl:[0xffb198,0xa44860,0x5df1d3],smash:[0xaddd91,0x4c8b70,0xff9363],boss:[0x525e8d,0x25314d,0xffd65a],glass:[0xb4e7f5,0x267c9d,0x91ffe0],tower:[0xf3ca9b,0x875c43,0xffbd48],snake:[0xa4dbca,0x286b64,0xffcd5a],match:[0xdfbcec,0x745785,0xffca79]};
   const names={climb:'Sky garden',brawl:'Candy reactor',smash:'Toy town',boss:'King wobbleton',glass:'Glass parade',tower:'Wobble towers',snake:'Neon tail chase',match:'Triple spark room'};
