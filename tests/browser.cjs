@@ -9,9 +9,9 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    console.log('Matrix',bundle,size.width);
    const context=await browser.newContext({viewport:size,hasTouch:size.width!==1280,isMobile:size.width!==1280,serviceWorkers:'block'}),page=await context.newPage(),errors=[],sent=[];
    page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('request',r=>{if(r.url().includes('/api/'))sent.push({url:r.url(),body:r.postData()||''});});
-   const url=base+(bundle==='web'?'/':'/download/forkade.html');await page.goto(url);await page.waitForFunction(()=>window.Forkade&&document.querySelector('#daily-challenge'));
+   const url=base+(bundle==='web'?'/':'/download/forkade.html')+'?games=1';await page.goto(url);await page.waitForFunction(()=>window.Forkade&&document.querySelector('#daily-challenge'));
    assert.equal(sent.length,0,'default play must not send telemetry or tokens');
-   await page.locator('.title').click();if(await page.evaluate(()=>!!(window.AudioContext||window.webkitAudioContext)))assert.equal(await page.evaluate(()=>Forkade.sfx._ac?.state),'running','audio unlocked on first tap');
+   await page.locator('#pf-gallery-more').click();if(await page.evaluate(()=>!!(window.AudioContext||window.webkitAudioContext)))assert.equal(await page.evaluate(()=>Forkade.sfx._ac?.state),'running','audio unlocked on first tap');
    const ids=await page.evaluate(()=>Forkade.registry.map(g=>g.id));
    for(const id of ids){
     await page.goto(url);await page.waitForFunction(()=>window.Forkade);
@@ -28,7 +28,7 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    // casual rounds only fetch an anonymous round token: game (+ daily flag), never a player id, name or score
    for(const r of sent){assert.ok(r.url.includes('/api/leaderboard'),'only round tokens: '+r.url);const b=JSON.parse(r.body||'{}');
     assert.equal(b.action,'start');assert.ok(!('pid' in b)&&!('name' in b)&&!('score' in b),'round token is anonymous: '+r.body);}
-   await page.getByRole('button',{name:'Settings',exact:true}).first().click();
+   await require('./navigation.cjs').more(page);await page.getByRole('button',{name:'Settings',exact:true}).first().click();
    await page.locator('[data-setting=colourBlind]').check();await page.locator('[data-setting=reduceMotion]').check();await page.locator('[data-setting=mute]').check();
    await page.locator('[data-setting=volume]').fill('0.25');await page.getByRole('button',{name:'Close settings'}).click();await page.reload();
    assert.deepEqual(await page.evaluate(()=>[Forkade.settings.colourBlind,Forkade.settings.reduceMotion,Forkade.settings.mute,Forkade.settings.volume]),[true,true,true,0.25]);
@@ -111,15 +111,15 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    const pops=()=>pg.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>40&&r.height>20&&r.top>=0&&r.bottom<=innerHeight&&getComputedStyle(e).backgroundColor==='rgb(255, 216, 77)';}).length);
    const small=()=>pg.evaluate(()=>[...document.querySelectorAll('button,a,input')].filter(e=>e.getClientRects().length&&!e.closest('[hidden]')&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().height<44).map(e=>e.id||e.textContent.trim().slice(0,20)));
    await pg.goto(base);await pg.waitForFunction(()=>window.Forkade);await pg.waitForTimeout(400);
-   assert.equal(await pops(),1,'new player: one main action on the first screen');assert.deepEqual(await small(),[],'44px taps on home');
+   assert.ok(await pg.locator('#sr-board').isVisible(),'new player immediately plays');assert.deepEqual(await small(),[],'44px taps on home');
    await pg.evaluate(()=>{Forkade.scores.submit('glass',10);});await pg.reload();await pg.waitForFunction(()=>window.Forkade);await pg.waitForTimeout(400);
-   assert.equal(await pops(),1,'returning player: one main action (Daily)');
+   assert.equal(await pops(),1,'returning player: one Continue action');
    const bottom=async id=>{await pg.waitForFunction(i=>Math.abs(innerHeight-document.querySelector('#'+i+' .sheet').getBoundingClientRect().bottom)<=2,id,{timeout:3000});const r=await pg.evaluate(i=>{const s=document.querySelector('#'+i+' .sheet').getBoundingClientRect();return Math.round(innerHeight-s.bottom);},id);assert.ok(Math.abs(r)<=2,id+' is a bottom sheet; gap='+r);};
    await pg.evaluate(()=>document.getElementById('open-locker').click());await pg.waitForTimeout(350);await bottom('locker');
    await pg.keyboard.press('Escape');await pg.locator('#locker').waitFor({state:'hidden',timeout:1500});
    await pg.evaluate(()=>document.getElementById('open-ranks').click());await pg.waitForTimeout(350);await bottom('ranks');
    await pg.mouse.click(195,20);await pg.locator('#ranks').waitFor({state:'hidden',timeout:1500});
-   await pg.evaluate(()=>document.querySelector('.wbtns .settings-button').click());await pg.waitForTimeout(350);
+   await pg.evaluate(()=>document.querySelector('.settings-button').click());await pg.waitForTimeout(350);
    await pg.evaluate(()=>{const s=document.querySelector('#settings .sheet'),t=(type,y)=>{const e=new Event(type,{bubbles:true});Object.defineProperty(e,'touches',{value:type==='touchend'?[]:[{identifier:1,target:s,clientX:200,clientY:y}]});s.dispatchEvent(e);};
      s.scrollTop=0;t('touchstart',300);t('touchmove',420);t('touchend',0);});await pg.waitForTimeout(150);
    await pg.locator('#settings').waitFor({state:'hidden',timeout:1500});
@@ -135,7 +135,7 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    const f=await pg.evaluate(()=>({rows:document.querySelectorAll('#badges tbody tr').length,goals:Object.keys(Forkade.rewards.GOALS).length,skins:document.querySelectorAll('#skins tbody tr').length,
      skinN:Forkade.rewards.SKINS.length,sky:document.querySelector('#badges').innerText.includes('Sky Hop'),gold:document.querySelector('#badges tbody tr').innerText.includes(Forkade.rewards.GOALS[Object.keys(Forkade.rewards.GOALS)[0]][2].toLocaleString('en'))}));
    assert.deepEqual([f.rows,f.skins,f.sky,f.gold],[f.goals,f.skinN,true,true],'fair page matches the code');
-   await pg.goto(base);await pg.waitForFunction(()=>window.Forkade);assert.equal(await pg.locator('.privacy-line a[href="fair.html"]').count(),1);
+   await pg.goto(base+'/?games=1');await pg.waitForFunction(()=>window.Forkade);assert.equal(await pg.locator('.privacy-line a[href="fair.html"]').count(),1);
    const r=await pg.evaluate(()=>{const R=Forkade.rewards,got=R.roundEnd('trail',R.GOALS.trail[1],true,null);return {got,sum:R.breakdown.reduce((a,p)=>a+p[1],0),names:R.breakdown.map(p=>p[0])};});
    assert.equal(r.sum,r.got,'breakdown adds up');assert.ok(r.names.includes('round')&&r.names.includes('new best')&&r.names.includes('silver'),'breakdown names each part');
    await pg.close(); }
@@ -146,7 +146,7 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    // Exercise the supported reduced-motion navigation fallback; Chromium covers animated morphs.
    if(process.env.WEBKIT)await ctx.addInitScript(()=>localStorage.setItem('forkade-settings',JSON.stringify({reduceMotion:true})));
    const pg=await ctx.newPage();await pg.goto(base);await pg.waitForFunction(()=>window.Forkade);
-   const card=pg.locator('.card[data-game="glass"]');await card.scrollIntoViewIfNeeded();const y=await pg.evaluate(()=>scrollY);
+   await require('./navigation.cjs').gallery(pg);const card=pg.locator('.card[data-game="glass"]');await card.scrollIntoViewIfNeeded();const y=await pg.evaluate(()=>scrollY);
    const st=()=>pg.evaluate(()=>({on:document.getElementById('stage').classList.contains('on'),path:location.pathname+location.search,y:scrollY}));
    console.log("Tap game card");await card.click();await pg.waitForTimeout(500);console.log("Card opened");let s1=await st();assert.ok(s1.on&&s1.path==='/glass','game has its own URL');
    assert.match(await pg.locator('#where').innerText(),/Arcade.*Glass City/s,'header says where you are');
@@ -156,28 +156,11 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    await card.click();await pg.waitForTimeout(400);await pg.locator('#back').click();await pg.waitForTimeout(600);s1=await st();assert.ok(!s1.on&&s1.path==='/','on-screen Back goes back the same way');
    await pg.goto(base+'/?game=prism');await pg.waitForFunction(()=>document.getElementById('stage').classList.contains('on'));console.log("Back navigation");await pg.goBack({waitUntil:"commit",timeout:5000});console.log("Back committed");await pg.waitForTimeout(600);
    s1=await st();assert.ok(!s1.on&&s1.path==='/','a deep link still has the arcade behind it');
-   await pg.locator('#open-locker').click();await pg.waitForTimeout(300);
+   await require('./navigation.cjs').more(pg);await pg.locator('#open-locker').click();await pg.waitForTimeout(300);
    assert.ok(await pg.evaluate(()=>!!document.querySelector('#locker .sheet').style.getPropertyValue('--ox')),'sheet grows from its button');
    await ctx.close(); }
-  console.log('landing anatomy (playbook 18)');
-  // landing anatomy (playbook 18): real numbers only, a finder that ends on a game, no invented ratings
-  { const pg=await browser.newPage({viewport:{width:390,height:844}});await pg.goto(base);await pg.waitForFunction(()=>window.Forkade);
-   const proof=await pg.evaluate(()=>[...document.querySelectorAll('#proof b')].map(b=>+b.textContent));
-   assert.deepEqual(proof,[await pg.evaluate(()=>Forkade.registry.length+3),3,0,0],'proof numbers come from the code');
-   assert.doesNotMatch(await pg.locator('.head').innerText(),/★|review|rating/i,'no rating until there are real reviews');
-   await pg.locator('#f-q button[data-k=think]').click();assert.match(await pg.locator('#f-step').innerText(),/Step 2 of 2/);
-   await pg.locator('#f-q button[data-k=long]').click();assert.match(await pg.locator('#f-play').innerText(),/Demolition Chain/);
-   await pg.locator('#f-done button[data-step="1"]').click();assert.match(await pg.locator('#f-step').innerText(),/Step 1 of 2/,'tap an answer chip to change it');
-   await pg.locator('#f-q button[data-k=jump]').click();await pg.locator('#f-q button[data-k=quick]').click();await pg.locator('#f-play').click();
-   await pg.locator('#skyhop-start-play').click();await pg.waitForFunction(()=>Forkade.current()&&Forkade.current().id==='skyhop');await pg.evaluate(()=>closeStage());await pg.close(); }
-  console.log('first visit');
-  // first visit: one 'Start here' card; settings say Saved
-  { const pg=await browser.newPage({viewport:{width:390,height:844}});await pg.goto(base);await pg.waitForFunction(()=>window.Forkade);
-   assert.equal(await pg.locator('.card.start').count(),1,'one start card for new players');assert.match(await pg.locator('.card.start').innerText(),/START HERE/);assert.equal(await pg.locator('.card.start .name').innerText(),await pg.evaluate(()=>GAME_NAMES()[Forkade.experiment.start()]));
-   await pg.evaluate(()=>document.querySelector('.settings-button').click());await pg.locator('[data-setting=colourBlind]').click();
-   assert.match(await pg.locator('#settings .saved.on').innerText(),/Saved/);await pg.keyboard.press('Escape');
-   await pg.evaluate(()=>{Forkade.scores.submit('glass',10);});await pg.reload();await pg.waitForFunction(()=>window.Forkade);
-   assert.equal(await pg.locator('.card.start').count(),0,'gone once they have played');await pg.close(); }
+  console.log('play-first entry and saved settings');
+  {const pg=await browser.newPage({viewport:{width:390,height:844}});await pg.goto(base);await pg.locator('#sr-board').waitFor();assert.equal(await pg.locator('#finder').isVisible(),false);assert.equal(await pg.locator('#proof').isVisible(),false);await pg.locator('#sr-exit').click();await require('./navigation.cjs').more(pg);await pg.getByRole('button',{name:'Settings',exact:true}).first().click();await pg.locator('[data-setting=colourBlind]').click();assert.match(await pg.locator('#settings .saved.on').innerText(),/Saved/);await pg.keyboard.press('Escape');await pg.reload();assert.ok(await pg.locator('#pf-continue').isVisible());await pg.close();}
   console.log('install bar (playbook section 11)');
   // install bar (playbook section 11): iPhone Safari sheet, Chrome prompt, 3-day snooze, hidden in games and when installed
   for(const [name,ua,size] of [['iphone','Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',{width:390,height:844}],['chrome','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',{width:1280,height:900}]]){
@@ -185,18 +168,10 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    const shown=()=>pg.evaluate(()=>{const b=document.getElementById('installbar');return !b.hidden&&b.getBoundingClientRect().height>0;});
    if(name==='chrome'){assert.equal(await shown(),false,'no bar before beforeinstallprompt');
     await pg.evaluate(()=>{const e=new Event('beforeinstallprompt');window.__p=0;e.prompt=()=>{window.__p++;};e.userChoice=Promise.resolve({outcome:'dismissed'});dispatchEvent(e);});}
-   assert.equal(await shown(),true,name+': install bar shows');
-   const r=await pg.evaluate(()=>{const b=document.getElementById('installbar').getBoundingClientRect(),w=document.querySelector('.wrap').getBoundingClientRect();return {h:b.height,below:w.top>=b.bottom-1};});
-   assert.ok(r.h<=56&&r.below,name+': slim and pushes content down');
-   await pg.locator('#ib-go').click();
-   if(name==='iphone'){assert.ok(await pg.locator('#ios-install').isVisible(),'Share -> Add to Home Screen sheet');await pg.locator('#ios-install-close').click();}
-   else {assert.equal(await pg.evaluate(()=>window.__p),1,'Install calls prompt()');
-    // a dismissed prompt can't be reused, so the bar hides until the browser offers a new one (next visit)
-    assert.equal(await shown(),false,'no dead Install button after a dismissed prompt');
-    await pg.evaluate(()=>{const e=new Event('beforeinstallprompt');e.prompt=()=>{};e.userChoice=Promise.resolve({outcome:'dismissed'});dispatchEvent(e);});}
-   await pg.evaluate(()=>openGame('skyhop'));await pg.waitForTimeout(250);assert.equal(await shown(),false,'never inside a game');await pg.keyboard.press('Escape');await pg.waitForTimeout(300);
-   await pg.locator('#ib-x').click();assert.equal(await shown(),false,'x hides it');
-   assert.ok(await pg.evaluate(()=>Number(localStorage.getItem('forkade-install-snooze'))-Date.now()>2.9*864e5),'snoozed for 3 days');
+   assert.equal(await shown(),false,'install is behind More, never a first-play interruption');
+   await require('./navigation.cjs').more(pg);await pg.locator('#install').click();
+   if(name==='iphone'){assert.ok(await pg.locator('#dlbox').isVisible(),'install instructions stay visible in More');assert.match(await pg.locator('#dlmsg').innerText(),/Add to Home Screen/);}
+   else assert.equal(await pg.evaluate(()=>window.__p),1,'Install calls prompt()');
    await ctx.close();
   }
   { const ctx=await browser.newContext({viewport:{width:390,height:844},userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',serviceWorkers:'block'});

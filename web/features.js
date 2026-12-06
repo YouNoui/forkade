@@ -4,20 +4,12 @@
   const bonusLeft=document.createElement('p');bonusLeft.id='bonus-left';bonusLeft.className='hint';document.querySelector('.wallet').appendChild(bonusLeft);
   function paintBonus(){const left=F.bonus.left();bonusLeft.hidden=left>=10;bonusLeft.textContent='Full-bonus rounds left today: '+left;}
   F.rewards.listeners.push(paintBonus);paintBonus();setInterval(paintBonus,1000);
-  const gift=document.createElement('section');gift.id='free-gift';gift.className='gift-card';
-  gift.innerHTML='<h2>Free gift</h2><p id="gift-hint"></p><button id="gift-open" class="btn btn-dark">Open gift</button><p id="gift-time" role="status"></p><a href="fair.html#chances">Chances and timers</a>';
-  document.querySelector('.wallet').after(gift);
-  const giftButton=gift.querySelector('button');
-  function paintGift(){const st=F.gifts.state(),ready=F.gifts.ready(),n=Math.max(0,Math.ceil((st.next-Date.now())/1000));
-    document.body.classList.toggle('gift-ready',ready);giftButton.hidden=!ready;
-    gift.querySelector('#gift-hint').textContent=st.count<3?'Welcome gifts: 3 bigger ones ('+(3-st.count)+' left)':'25 cores (80%), 35 (15%), or 50 (5%).';
-    gift.querySelector('#gift-time').textContent=ready?'Ready when you are.':'Next gift in '+Math.floor(n/3600)+':'+String(Math.floor(n/60)%60).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-  }
-  giftButton.onclick=async()=>{UI.busy(giftButton,'Opening…');try{
-    const claim=()=>F.gifts.claim();const result=navigator.locks?await navigator.locks.request('forkade-gift',claim):claim();
-    if(result){UI.burst(giftButton);toast('Gift opened! +'+result.amount+' cores');refreshRewards();}
-  }finally{UI.reset(giftButton);paintGift();}};
-  paintGift();setInterval(paintGift,1000);addEventListener('storage',paintGift);
+  let gifting=false,giftNext=0;
+  async function autoGift(){if(gifting||document.hidden||Date.now()<giftNext||!F.gifts.ready())return;try{localStorage.getItem('forkade-gifts');}catch(_){return;}gifting=true;try{
+    const claim=()=>F.gifts.claim(),result=navigator.locks?await navigator.locks.request('forkade-gift',claim):claim();
+    if(result){giftNext=result.next;if(F.gifts.state().count!==result.count)return;F.playFirst?.notify('Gift added · +'+result.amount+' cores');refreshRewards();}
+  }finally{gifting=false;}}
+  setTimeout(autoGift,0);setInterval(autoGift,1000);addEventListener('storage',autoGift);document.addEventListener('visibilitychange',autoGift);
   const machine=document.createElement('section');machine.id='prize-machine';machine.className='gift-card';
   machine.innerHTML='<h3>Prize machine</h3><p id="machine-odds"></p><button class="btn btn-pop" id="machine-spin">Spin — 100 cores</button><button class="btn" id="machine-reroll" hidden>Re-roll — 60 cores</button><p id="machine-hint"></p><p id="machine-result" role="status"></p><a href="fair.html#chances">All chances and rules</a>';
   document.getElementById('skins').before(machine);
@@ -53,7 +45,7 @@
   const settingHelp={vibration:'Only this device — brief feedback on supported phones; off in Reduce motion.',mute:'Only this device — turns all game sounds off.',volume:'Only this device — adjusts every game sound.',reduceMotion:'Only this device — removes shake, flashes and UI animation.',colourBlind:'Only this device — adds distinct symbols to Match and Prism.',analytics:'Anonymous counts leave this device while enabled; turn off to stop future counts.'};
   for(const el of settings.querySelectorAll('[data-setting]')){const help=document.createElement('small');help.className='setting-help';help.textContent=settingHelp[el.dataset.setting];el.closest('label').after(help);}
   const nickHelp=document.createElement('p');nickHelp.className='hint';nickHelp.textContent='Nickname stays here until you tap Post; then it is public on rankings.';settings.querySelector('.nick').after(nickHelp);
-  const resetSettings=document.createElement('button');resetSettings.className='btn';resetSettings.textContent='Reset settings';resetSettings.onclick=()=>{Object.assign(S,{mute:false,volume:.6,reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,colourBlind:false,vibration:true,analytics:true});S.save();showSettings();toast('Settings reset on this device. Anonymous counts are on.');};settings.querySelector('.sheet').appendChild(resetSettings);
+  const resetSettings=document.createElement('button');resetSettings.className='btn';resetSettings.textContent='Reset settings';resetSettings.onclick=()=>{S.motionOverride=false;Object.assign(S,{mute:false,volume:.6,reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,colourBlind:false,vibration:true,analytics:true});S.save();showSettings();toast('Settings reset on this device. Anonymous counts are on.');};settings.querySelector('.sheet').appendChild(resetSettings);
   const defaults={mute:false,volume:.6,reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,colourBlind:false,vibration:true,analytics:true};
   function markSettings(){for(const el of settings.querySelectorAll('[data-setting]')){const label=el.closest('label');label.dataset.changed=String(S[el.dataset.setting]!==defaults[el.dataset.setting]);}}
   addEventListener('forkade-settings',markSettings);markSettings();
@@ -117,7 +109,7 @@
       else if (!e.shiftKey && document.activeElement===last) { e.preventDefault(); first.focus(); } }
   });
   settings.addEventListener('input', e => { const key = e.target.dataset.setting; if (!key) return;
-    S[key] = e.target.type === 'range' ? +e.target.value : e.target.checked; S.save(); F.sfx.ensure(); paintMute();
+    S[key] = e.target.type === 'range' ? +e.target.value : e.target.checked;if(key==='reduceMotion')S.motionOverride=true; S.save(); F.sfx.ensure(); paintMute();
     // say it's saved, right where the change happened
     const label = e.target.closest('label'); let tick = label.querySelector('.saved');
     if (!tick) { tick = document.createElement('span'); tick.className = 'saved'; tick.setAttribute('role', 'status'); label.appendChild(tick); }
@@ -174,15 +166,15 @@
   rumble.innerHTML='<span class="genre">Echo Rumble 2 (beta)</span><h3 class="name">Your squad. Supercharged.</h3><video id="rumble-loop" muted loop playsinline preload="none" poster="media/rumble-poster.jpg" aria-label="Real Echo Rumble gameplay"></video><p class="desc">Four heroes. Huge supers. Earn your next unlock.</p><span class="rumble-look"><b aria-hidden="true">••</b>Four free heroes · local progression</span>';
   rumble.onclick=()=>open3D('rumble');document.getElementById('hero-sub').after(rumble);
   const loop=rumble.querySelector('video');let visible=true;
-  function previewMotion(){if(location.protocol==='file:'||S.reduceMotion||navigator.connection?.saveData||document.hidden||!visible){loop.pause();return;}if(!loop.src)loop.src='media/rumble-loop.mp4';loop.play().catch(()=>{});}
+  function previewMotion(){loop.pause();} // The All games card uses its static preview; no home promo download.
   if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;previewMotion();}).observe(loop);
   addEventListener('forkade-settings',previewMotion);document.addEventListener('visibilitychange',previewMotion);previewMotion();
-  // Delay until the distribution has installed its inline 3D pages.
-  setTimeout(() => {
+  // Parsing must finish before a deep link reads the distribution's inline 3D pages.
+  addEventListener('DOMContentLoaded', () => {
     const query = new URLSearchParams(location.search), path = location.pathname.replace(/^\/+|\/+$/g,'');
     const coop=path.match(/^r\/coop\/([A-HJ-NP-Z2-9]{6})$/);if(coop){window.ForkadeCoopCode=coop[1];open3D('rumble');return;}
     const id = query.get('game') || query.get('g') || (query.size===1 && ['echo3d','rampage','rumble',...F.registry.map(g=>g.id)].includes([...query.keys()][0]) ? [...query.keys()][0] : '') || path;
     if (query.has('daily')) { dailyCard.click(); return; }
     if (['echo3d','rampage','rumble'].includes(id)) open3D(id); else if (F.registry.some(g=>g.id===id)) requestGame(id);
-  }, 0);
+  }, {once:true});
 })();
