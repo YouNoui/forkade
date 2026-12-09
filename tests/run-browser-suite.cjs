@@ -2,7 +2,7 @@
 const { spawn } = require('node:child_process');
 const serve = require('./server.cjs');
 const scripts = [
-  'style', 'play-first-browser', 'audio-gesture-browser', 'finder-browser', 'security', 'growth', 'promo-browser', 'assist', 'bonus', 'experiment', 'fair', 'ux',
+  'style', 'play-first-browser', 'game-time-browser', 'audio-gesture-browser', 'finder-browser', 'security', 'growth', 'promo-browser', 'assist', 'bonus', 'experiment', 'fair', 'ux',
   'update-browser', 'social-browser', 'game-upgrades', 'skyhop-time-gaps', 'skyhop-feel', 'prism-upgrade',
   'drift-upgrade', 'trail-upgrade', 'glass-upgrade', 'wrecker-upgrade',
   'demo-upgrade', 'demo-campaign-browser', 'breaker-campaign-browser', 'match-upgrade', 'rampage-upgrade', 'rampage-browser',
@@ -26,6 +26,7 @@ function run(name, extra = {}) {
   await run('skyhop-time-gaps', { WEBKIT: '1' });
   await run('finder-browser', { WEBKIT: '1' });
   await run('play-first-browser', { WEBKIT: '1' });
+  await run('game-time-browser', { WEBKIT: '1' });
   await run('audio-gesture-browser', { WEBKIT: '1' });
   await run('demo-campaign-browser', { WEBKIT: '1' });
   await run('breaker-campaign-browser', { WEBKIT: '1' });

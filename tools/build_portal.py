@@ -55,6 +55,7 @@ def build(output):
     html = script(html, 'features.js', features)
     html = script(html, 'promo.js', '/* Portal: no remote redemption. Local gifts remain. */')
     html = script(html, 'updates.js', '/* Portal: no service worker or install prompts. */')
+    html = script(html, 'game-time.js', '/* Portal: no Marblepot game time; all games stay open. */')
     forge = read(WEB / 'forge.js')
     forge = section(forge, 'async function api(', 'function close()', "async function api(){throw Error('This challenge stays on your device.');}\n")
     forge = section(forge, 'async function trending()', 'trigger.onclick=', 'function trending(){}\n')
