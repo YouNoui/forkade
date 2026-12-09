@@ -498,6 +498,19 @@
   body:not(.hero-out) #gift-open{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none;position:static;width:auto}body:not(.hero-out) .card.start .play,body:not(.hero-out) .card.daily .dplay{background:var(--panel2);color:var(--text);box-shadow:none}#update-bar{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:16px;right:16px;z-index:250;background:var(--panel);color:var(--text);border:2px solid var(--brand);min-height:44px;border-radius:var(--r-md);font:inherit;padding:var(--s3)}.head .promise,.head #rewindtip{display:none}.head{padding-top:0}.head .title{font-size:var(--t-xl);margin:var(--s3) 0}.head .sub{font-size:var(--t-xs)}.head .proof{margin-top:var(--s3)}
   @media(min-width:800px){.rumble-hero video{height:240px}.rumble-hero{max-width:720px;margin-left:auto;margin-right:auto}.hero-cta{max-width:720px;margin-left:auto;margin-right:auto}}
 #forge-editor label{display:flex;align-items:center;gap:var(--s2);margin:var(--s3) 0;min-height:44px;font-size:var(--t-xs)}#forge-editor select{min-height:44px;max-width:100%;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s1)}#forge-editor input[type=range]{flex:1;min-width:60px;min-height:44px}#forge-editor summary{min-height:44px;padding:var(--s3) 0;cursor:pointer}#forge-editor .sheet{max-height:90dvh;overflow:auto}#forge-test{position:sticky;bottom:0;width:100%;z-index:1}#forge-share a{overflow-wrap:anywhere;display:block;padding:var(--s3) 0}.forge-row{display:flex;gap:var(--s2);margin:var(--s2) 0}#forge-close{min-height:44px;min-width:44px}
+  /* Marblepot game time: Sky Hop free, other games during a live Marblepot timer. */
+  .gt-screen{position:fixed;inset:0;z-index:300;background:rgba(11,10,16,.96);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:var(--s7) var(--s4) var(--s5)}.gt-screen[hidden],#gt-pill[hidden],#gt-warn[hidden]{display:none!important}
+  .gt-panel{width:min(420px,100%);display:flex;flex-direction:column;gap:var(--s4);text-align:center}.gt-panel .btn{min-height:48px;width:100%;justify-content:center;font-size:var(--t-md);text-decoration:none;display:flex;align-items:center}
+  .gt-brand{margin:0;font:900 var(--t-lg) ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--text)}
+  .gt-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4);text-align:left;display:flex;flex-direction:column;gap:var(--s1)}.gt-card p{margin:0}.gt-center{text-align:center;align-items:center;gap:var(--s3)}
+  .gt-ok{color:var(--ok);font-size:var(--t-xs);text-transform:uppercase;letter-spacing:1px}.gt-big{font:900 var(--t-2xl) ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--text)}
+  .gt-muted{color:var(--muted);font-size:var(--t-sm);line-height:1.45;margin:0}.gt-strong{font-weight:700;font-size:var(--t-md);color:var(--text)}.gt-foot{margin-top:var(--s3)}
+  .gt-title{margin:0;font-size:var(--t-2xl);line-height:1.2;color:var(--text)}.gt-lead{margin:0;color:var(--text);font-size:var(--t-md);line-height:1.45}
+  .gt-clock{width:96px;height:96px;margin:var(--s6) auto 0;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--brand)}
+  #gt-pill{position:fixed;bottom:max(var(--s1),env(safe-area-inset-bottom));right:var(--s2);z-index:250;min-height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--pop);color:var(--pop-ink);display:flex;align-items:center;font:700 var(--t-sm) ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  #gt-warn{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s4);z-index:250;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--pop);border-radius:var(--r-lg);padding:var(--s4)}#gt-warn p{margin:0}
+  body.gt-locked .card[data-game]:not([data-game="skyhop"]){opacity:.72}body.gt-locked .card[data-game]:not([data-game="skyhop"])::after{content:"Locked \00B7 Marblepot game time";display:block;margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
+  body.mp-session #pb-name,body.mp-session #pb-post,body.mp-session #pb-share,body.mp-session #open-ranks,body.mp-session #settings .nick{display:none!important}
   /* Play first: one clear action, with the full arcade a step away. */
   #pf-home[hidden],#pf-home [hidden],#skyhop-route [hidden],#pf-toast[hidden]{display:none!important}
   body.play-first .wrap>.head,body.play-first #finder,body.play-first .closing,body.play-first .funnel,body.play-first .closing-band,body.play-first #installbar{display:none!important}
@@ -518,6 +531,7 @@
   #pf-preview{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:var(--r-md)}
   #pf-continue{width:100%;min-height:56px;font-size:var(--t-md)}
   .pf-daily{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) 0}
+  .pf-locked{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4);margin-top:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}.pf-locked h2{margin:0;font-size:var(--t-md)}.pf-locked p{margin:0;color:var(--muted);font-size:var(--t-sm);line-height:1.45}.pf-locked .btn{min-height:48px;justify-content:center;text-decoration:none;display:flex;align-items:center}
   #pf-today{flex-shrink:0}.pf-daily p{color:var(--muted)}
   #pf-more-items{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:var(--s4) 0}
   #pf-more-items button{position:static!important;min-height:44px;margin:0}
@@ -919,13 +933,14 @@
     }
     function leaveFullscreen() { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
     function requestGame(id, options = {}) { if(id==='demo'&&!options.daily&&options.demoLevels!==false)options={...options,demoLevels:true};if(id==='breaker'&&!options.daily&&options.breakerLevels!==false)options={...options,breakerLevels:true};if(id==='skyhop'&&!options.daily&&Forkade.showSkyHopStart)Forkade.showSkyHopStart(()=>openGame(id,options));else openGame(id,options); }
-    function openGame(id, options = {}) { Place.enter(id, () => runGame(id, options)); }
+    function openGame(id, options = {}) { if(window.ForkadeGameTime&&!ForkadeGameTime.allow(id))return; Place.enter(id, () => runGame(id, options)); }
     function clearGameFrame() {
       if (!gframe.hasAttribute('srcdoc') && (!gframe.getAttribute('src') || gframe.getAttribute('src') === 'about:blank')) return;
       // Replacing an active frame clears its document without blank entries in WebKit's joint history.
       const fresh=gframe.cloneNode(false);fresh.removeAttribute('srcdoc');fresh.removeAttribute('src');gframe.replaceWith(fresh);gframe=fresh;
     }
     function runGame(id, options = {}) {
+      if(window.ForkadeGameTime&&!ForkadeGameTime.allow(id))return;
       Forkade.closeSkyHopRoute?.(); Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
       stage.classList.remove("d3", "t-tap", "t-lr", "rumble-stage");
       const meta = (Forkade.registry.find(g => g.id === id) || {}).meta || {};
@@ -940,7 +955,7 @@
     }
     function open3D(id = "echo3d") {
       window.ForkadeRumbleFriend=id==="rumble"?new URLSearchParams(location.search).get("friend"):null;
-      window.ForkadeForgeConfig=window.ForkadeForgeNext||null;window.ForkadeForgeNext=null; if (typeof id !== "string") id = "echo3d"; Place.enter(id, () => run3D(id)); }
+      window.ForkadeForgeConfig=window.ForkadeForgeNext||null;window.ForkadeForgeNext=null; if (typeof id !== "string") id = "echo3d"; if(window.ForkadeGameTime&&!ForkadeGameTime.allow(id))return; Place.enter(id, () => run3D(id)); }
     async function run3D(id) {
       Forkade.closeSkyHopRoute?.(); Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
       if (Forkade.current()) Forkade.stop(true);
@@ -958,6 +973,7 @@
       else { gframe.removeAttribute("srcdoc"); gframe.src = "games3d/" + (["rumble","rampage"].includes(id) ? id : "echo3d") + ".html"; }
       gframe.focus();
     }
+    window.ForkadeStage={close:()=>closeStage()};
     function closeStage() {
       Forkade.closeSkyHopRoute?.(); Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
       if (!stage.classList.contains("on")) return;
@@ -1401,6 +1417,7 @@
 <script src="dialogs.js"></script>
 <script src="play-first-model.js"></script>
 <script src="skyhop-route.js"></script>
+<script src="game-time.js"></script>
 <script src="play-first.js"></script>
 </body>
 </html>
