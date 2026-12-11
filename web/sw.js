@@ -1,6 +1,6 @@
 /* FORKADE service worker - caches everything so it runs offline once installed.
    Bump CACHE when you change files to push an update to installed users. */
-const CACHE = "forkade-v69";
+const CACHE = "forkade-v70";
 const ASSETS = [
   "./",
   "./index.html",
