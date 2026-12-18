@@ -325,7 +325,6 @@
   .promise b{white-space:nowrap; font-weight:900;} .promise .hl{color:var(--brand);}
   .hero-cta{display:flex; flex-wrap:wrap; gap:var(--s2) var(--s3); justify-content:center; align-items:center; margin:var(--s3) 0 var(--s1);}
   .hero-cta #hero-play{font-size:var(--t-md); padding:var(--s2) var(--s5); min-height:48px;}
-  body.gift-ready #f-play{background:var(--panel2); color:var(--text); border:1px solid var(--line); box-shadow:none;}
   body.gift-ready #hero-play{background:var(--panel2); color:var(--text); border:1px solid var(--line); box-shadow:none;}
   .proof{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s2); max-width:520px; margin:var(--s4) auto var(--s1);}
   .proof div{background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s2) var(--s1); text-align:center;}
@@ -379,27 +378,10 @@
   @media(max-width:699px) and (orientation:portrait){#bc-board{width:min(100%,264px)}#breaker-levels:has(#bc-lesson:not([hidden])) #bc-board{width:min(100%,216px)}.bc-head{margin-bottom:var(--s1)}.bc-head p{margin-bottom:var(--s1)!important}.bc-status{gap:0}.bc-panel{gap:var(--s1)}#bc-lesson{padding:var(--s2);font-size:var(--t-xs)}#bc-lesson p{margin:0}.bc-aim-label{font-size:var(--t-xs)}}
   #bc-aim{display:block;width:100%;height:44px;margin:0;accent-color:var(--brand);touch-action:none} .bc-aim-label{font-size:var(--t-xs)} .bc-pad .btn{flex:1}
   body:has(#demo-levels) .toasts,body:has(#breaker-levels) .toasts{visibility:hidden}
-  .finder{max-width:520px; margin:var(--s5) auto var(--s2); padding:var(--s4); background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg);}
-  .finder h2{margin:0 0 var(--s2); font-size:var(--t-md);}
-  .f-progress{display:flex; align-items:center; gap:var(--s2); font-size:var(--t-xs); color:var(--muted);}
-  .f-bar{flex:1; height:6px; border-radius:var(--r-sm); background:rgba(150,156,190,.18); overflow:hidden;}
-  .f-bar i{display:block; height:100%; width:34%; background:var(--brand); border-radius:var(--r-sm); transition:width .35s var(--ease-out);}
-  .f-pic{position:relative; margin:var(--s3) 0; aspect-ratio:1200/630; border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line);
-    background:repeating-linear-gradient(90deg, rgba(34,225,255,.06) 0 1px, transparent 1px 28px), repeating-linear-gradient(0deg, rgba(34,225,255,.06) 0 1px, transparent 1px 28px), var(--base);}
-  .f-pic img{width:100%; height:100%; object-fit:cover; display:block; transition:filter .45s var(--ease-out), opacity .45s var(--ease-out), transform .45s var(--ease-out);}
-  .f-pic.half img{filter:blur(8px) saturate(.6); opacity:.55; transform:scale(1.04);}
-  .f-q h3{margin:0 0 var(--s2); font-size:var(--t-md);}
-  .f-chips{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2);}
-  .f-chips button{min-height:56px; text-align:left; flex-direction:column; align-items:flex-start; justify-content:center; gap:var(--s1); font-size:var(--t-sm);}
-  .f-chips button small{display:block; font-weight:400; font-size:var(--t-xs); color:var(--muted);}
-  .f-done{display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center;}
-  .f-done .chips{flex:1 0 100%; display:flex; gap:var(--s1); flex-wrap:wrap; margin-bottom:var(--s1);}
-  .f-done .chips button{min-height:36px; padding:var(--s1) var(--s2); font-size:var(--t-xs); font-weight:700;}
   .gallery-title{max-width:1100px; margin:var(--s6) auto var(--s3); font-size:var(--t-md); text-align:left;} .gallery-title span{color:var(--muted); font-weight:400; font-size:var(--t-xs);}
   .closing{max-width:520px; margin:var(--s6) auto 0; text-align:center; padding:var(--s5) var(--s4); border-radius:var(--r-lg); border:1px solid var(--line);
     background:radial-gradient(400px 160px at 50% 0%, rgba(34,225,255,.12), transparent 70%), var(--panel);}
   .closing-line{font-size:var(--t-md); font-weight:900; color:var(--text); margin:0 0 var(--s3);} .closing-line span{display:block; color:var(--brand);}
-  html.reduce-motion .f-pic img, html.reduce-motion .f-bar i{transition:none;}
   [hidden]{display:none !important;}
   /* ---- shared buttons (UX playbook §4): one look, every state ---- */
   .btn{display:inline-flex; align-items:center; justify-content:center; gap:var(--s2); min-height:44px; padding:var(--s2) var(--s4); border-radius:var(--r-md);
@@ -513,7 +495,7 @@
   body.mp-session #pb-name,body.mp-session #pb-post,body.mp-session #pb-share,body.mp-session #open-ranks,body.mp-session #settings .nick{display:none!important}
   /* Play first: one clear action, with the full arcade a step away. */
   #pf-home[hidden],#pf-home [hidden],#skyhop-route [hidden],#pf-toast[hidden]{display:none!important}
-  body.play-first .wrap>.head,body.play-first #finder,body.play-first .closing,body.play-first .funnel,body.play-first .closing-band,body.play-first #installbar{display:none!important}
+  body.play-first .wrap>.head,body.play-first .closing,body.play-first .closing-band,body.play-first #installbar{display:none!important}
   body.play-first:not(.pf-gallery) .wrap{display:none}
   body.play-first .wrap{padding-top:var(--s3)}
   body.play-first .gallery-title{font-size:var(--t-md)}
@@ -604,12 +586,9 @@
   .head .wallet{gap:var(--s3);margin-top:var(--s5)}
   .wbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);width:100%}
   .wallet .wbtns button{width:100%;min-height:48px;font-size:var(--t-sm);font-weight:900;padding:var(--s2);border-radius:var(--r-md);margin:0;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-  .gift-card,.funnel,.closing-band{padding:var(--s4);border-radius:var(--r-lg);margin:var(--s5) 0}
+  .gift-card,.closing-band{padding:var(--s4);border-radius:var(--r-lg);margin:var(--s5) 0}
   .head .rumble-hero,.head .hero-cta,.head .privacy-line,.head .proof,.head .wallet,.head .gift-card{width:100%;max-width:none;margin-left:0;margin-right:0}
   .rumble-hero{padding:var(--s4)}.rumble-hero h2{font-size:var(--t-xl)}
-  .f-chips{align-items:stretch;grid-auto-rows:1fr}.f-chips button{height:100%;text-align:left}
-  .f-chips .card-btn{font-family:inherit;font-size:var(--t-md);font-weight:400;min-height:44px;border-radius:var(--r-lg);padding:var(--s4)}
-  .f-chips small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:calc(2 * 1.45em)}
   .sheet,.box,.modal,dialog{border-radius:var(--r-lg)}
   .postbar{gap:var(--s2);padding:var(--s3) var(--s4)}.postbar button{font-size:var(--t-sm);min-height:44px;padding:var(--s2) var(--s3)}
   .stagebar{gap:var(--s2);padding:var(--s2) var(--s4)}.stagebar button{font-size:var(--t-sm);min-height:44px;padding:var(--s2) var(--s3)}
@@ -679,13 +658,6 @@
       </div>
       <div class="goal" id="goal" hidden><div class="g-t"><span id="g-name"></span><span id="g-num"></span></div><div class="g-bar" role="progressbar" aria-labelledby="g-name" id="g-bar"><i id="g-fill"></i></div><div id="g-hint" style="margin-top:var(--s1)"></div></div>
     </div>
-    <section class="finder" id="finder" aria-labelledby="finder-title">
-      <h2 id="finder-title">Find your game in 10 seconds</h2>
-      <div class="f-progress"><span id="f-step">Step 1 of 2</span><div class="f-bar"><i id="f-fill"></i></div></div>
-      <div class="f-pic" id="f-pic" aria-hidden="true"><img id="f-img" alt="" width="1200" height="630" hidden></div>
-      <div class="f-q" id="f-q"></div>
-      <div class="f-done" id="f-done" hidden></div>
-    </section>
     <h2 class="gallery-title">Classic arcade <span>&middot; tap one to play</span></h2>
     <div class="grid" id="grid"></div>
     <section class="closing" aria-label="Start playing">
@@ -1373,9 +1345,9 @@
       show();
     })();
 
-    // ---- Landing anatomy (playbook §18): hero, real numbers, game finder, closing band. Real data only. ----
+    // ---- Landing anatomy (playbook §18): hero, real numbers, closing band. Real data only. ----
     (function landing() {
-      const N3D = 3, total = Forkade.registry.length + N3D, names = GAME_NAMES();
+      const N3D = 3, total = Forkade.registry.length + N3D;
       document.getElementById("hero-sub").innerHTML = `${total} free arcade games in your browser &middot; no sign-ups`;
       // proof: only numbers that are true for everyone, right now (no ratings or reviews exist yet, so none are shown)
       document.getElementById("proof").innerHTML = [[total, "GAMES"], [N3D, "IN 3D"], [0, "SIGN-UPS"], [0, "ADS"]]
@@ -1388,34 +1360,6 @@
       if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => document.body.classList.toggle("hero-out", !e.isIntersecting))
         .observe(document.getElementById("hero-play"));
       else document.body.classList.add("hero-out");
-      // finder: one question per step, tap to answer, the picture sharpens as you answer
-      const KINDS = [
-        { k: "jump", t: "Jump & climb", d: "platforms and timing", quick: "skyhop", long: "echo3d" },
-        { k: "shoot", t: "Shoot", d: "waves of enemies", quick: "swarm", long: "striker" },
-        { k: "smash", t: "Smash things", d: "physics and debris", quick: "glass", long: "rampage" },
-        { k: "think", t: "Think", d: "puzzles and combos", quick: "match", long: "demo" }];
-      const LENS = [{ k: "quick", t: "Short rounds", d: "quick restarts" }, { k: "long", t: "Longer runs", d: "a course or a level" }];
-      const $ = id => document.getElementById(id), ans = {};
-      const pic = (id, half) => { const img = $("f-img"); img.hidden = false; img.src = "og/" + id + ".png"; $("f-pic").classList.toggle("half", half); };
-      const chips = (list, onPick) => `<div class="f-chips">${list.map(o => `<button class="btn card-btn" type="button" data-k="${o.k}"><strong>${o.t}</strong><small>${o.d}</small></button>`).join("")}</div>`;
-      function step(n) {
-        $("f-done").hidden = true; $("f-q").hidden = false;
-        $("f-step").textContent = `Step ${n} of 2`; $("f-fill").style.width = (n === 1 ? 34 : 67) + "%";
-        if (n === 1) { $("f-q").innerHTML = `<h3>What do you feel like?</h3>` + chips(KINDS);
-          $("f-q").onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; ans.kind = KINDS.find(o => o.k === b.dataset.k); pic(ans.kind.quick, true); step(2); }; }
-        else { $("f-q").innerHTML = `<h3>How long do you want to play?</h3>` + chips(LENS);
-          $("f-q").onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; ans.len = LENS.find(o => o.k === b.dataset.k); done(); }; }
-      }
-      function done() {
-        const id = ans.kind[ans.len.k]; pic(id, false);
-        $("f-step").textContent = "Your game"; $("f-fill").style.width = "100%"; $("f-q").hidden = true;
-        const d = $("f-done"); d.hidden = false;
-        d.innerHTML = `<div class="chips"><button class="btn" type="button" data-step="1">${ans.kind.t} &#10005;</button><button class="btn" type="button" data-step="2">${ans.len.t} &#10005;</button></div>` +
-          `<button class="btn btn-dark" type="button" id="f-play">▶ Play ${names[id]}</button>`;
-        d.onclick = e => { const c = e.target.closest("[data-step]"); if (c) return step(+c.dataset.step);
-          if (e.target.closest("#f-play")) (["echo3d", "rampage"].includes(id) ? open3D(id) : requestGame(id)); };
-      }
-      step(1);
     })();
   </script>
   <script src="features.js"></script>

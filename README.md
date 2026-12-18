@@ -102,6 +102,9 @@ build/test dependencies; production has no npm installation. See THIRD_PARTY_NOT
 
 ## How to run tests
 
+GitHub Actions has been off since 11 Dec 2026. Merging to `main` deploys immediately.
+Run the tests locally before merging. The former workflows are in [docs/archived-workflows](docs/archived-workflows/).
+
 ```sh
 npx playwright install chromium webkit
 npm test
@@ -120,7 +123,7 @@ in `FORKADE_PREVIEW_URL`; it never accepts production. Coverage writes JS/CSS ev
 outside the checkout; unexecuted code alone is not proof that code is dead.
 
 `FORKADE_ARTIFACTS` overrides the output root. Locally it defaults to
-`~/Desktop/shared process/echo-rumble/archive/test-output`; CI uses its temporary folder.
+`~/Desktop/shared process/echo-rumble/archive/test-output`.
 Historical screenshots are archived outside git; written release evidence remains
 in `docs/` and is marked historical. See [cleanup evidence](docs/cleanup-2026-11-24.md).
 Recording tools are `tools/record_game.cjs` and `tools/record_rumble.cjs`.

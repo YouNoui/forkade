@@ -1,10 +1,10 @@
 {
-  "initialDownloadBytes": 10770871,
-  "totalBytes": 10770871,
+  "initialDownloadBytes": 10763799,
+  "totalBytes": 10763799,
   "files": 8,
-  "zipBytes": 2736296,
-  "indexBytes": 10557160,
+  "zipBytes": 2736039,
+  "indexBytes": 10550462,
   "sdk": false,
   "initialSizeRule": "Without SDK, CrazyGames counts the entire uncompressed package as initial download.",
-  "sha256": "92b4f9401589b5939f90a4a3eecafe20e5ebe9be37f05cebf845810643d208a6"
+  "sha256": "59bf22a9e368a09a1864c023ab3636315e80d62a6be1f226ae227fb67f1935c1"
 }

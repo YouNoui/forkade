@@ -27,4 +27,5 @@ python -m http.server --directory web 8080
 Open http://localhost:8080. To include your game in the arcade, add a `<script src="games/your-file.js"></script>`
 line in `web/index.html`, add the file to `ASSETS` in `web/sw.js` and bump `CACHE`, then run `python web/build_dist.py`.
 
-The owner reviews every pull request before it goes live.
+Run the [local tests](README.md#how-to-run-tests) and include the results in your pull request for review.
+GitHub Actions is off. Merging to `main` deploys immediately.

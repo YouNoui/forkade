@@ -1,3 +1,4 @@
+# Archived. GitHub Actions has been off for this repository since 11 Dec 2026.
 name: Notify search engines after production deploy
 on:
   push:
