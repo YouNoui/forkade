@@ -1,3 +1,19 @@
+# Must-pass basics — owner rule, 21 Dec 2026 (applies to every IAMYNOUI app, old and new)
+
+The owner should never have to repeat these. They come from the UX playbook (sections 10, 11 and 22) and breekit is the reference implementation. Check them before building or changing any screen, and prove them in the PR.
+
+1. Signed-in phone bar has at most five tabs, and the last one is **Me**.
+2. **Me** shows the user's name and email on top, then Account rows, with **Sign out** visible as its own row. No settings hidden anywhere else, no gear icons in page corners.
+3. **Home** after sign-in is a dashboard: what needs the user now comes first, in numbers, not paragraphs.
+4. Every tab, section and button label says what is inside or what happens. No "More", "Extras", "Misc" or similar.
+5. Any main job is at most two taps from Home.
+6. One main button per screen.
+7. Empty, loading and error states exist for every screen.
+8. Every PR that touches a screen includes 390px screenshots of the changed screen plus Home and Me, taken with sample data (never real user or child data). **No screenshots, no merge**: the reviewer rejects the PR.
+9. A new screen or a changed layout needs the owner's approved 390px mock-up before any code.
+
+Points 1, 2, 3 and 5 apply wherever the app has sign-in; the rest apply to every app, including apps with no accounts. If an older approved design conflicts with this list, this list wins: flag it and fix it, do not copy the old pattern. Keep cost low: no paid services, no CI minutes; screenshots come from a local run.
+
 # FORKADE — agent instructions
 
 - **Deploy (owner decision 11 Dec 2026):** merging to `main` goes live with no test gate. Vercel deploys `web/` + `api/`; Cloudflare Workers Builds redeploys the co-op worker (`forkade-coop`, root `workers/coop`, `npx --yes wrangler@4.167.0 deploy`; the root is set so Cloudflare does not try to pip-install the desktop launcher requirements). `main` has no required status checks and GitHub Actions is off for this repo (so `arcade-tests.yml` and `indexnow.yml` do not run). Run the local checks you need before merging. Owner GO still required for database/storage changes (Redis keys, Durable Object migrations) and anything touching payments.
