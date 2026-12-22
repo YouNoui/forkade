@@ -694,10 +694,20 @@
   }
   @media(prefers-reduced-motion:reduce){body button:active:not(:disabled){transform:none}}
 
-  /* Keep both live regions in flow on Continue. Other views use floating notices. */
-  body:not(.playing):has(#pf-home:not([hidden])) :is(#toasts,#pf-toast){
-    position:relative;inset:auto!important;transform:none;margin:auto;width:min(100% - 32px,560px);z-index:auto
+  /* Give the active launcher its own scroll area above the reward dock. */
+  body.play-first:not(.playing):has(#pf-toast:not([hidden])):not(:has(.modal:not([hidden]))) :is(#pf-home,.wrap){
+    max-height:calc(100dvh - 92px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain
   }
+  body:has(.modal:not([hidden])) #pf-toast,body.playing #pf-toast{display:none}
+  body #pf-toast{bottom:calc(12px + env(safe-area-inset-bottom));margin:0;min-height:56px;max-height:76px;overflow:auto;pointer-events:auto}
+  #ranks .rank-controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-block:var(--s3)}
+  #ranks .rank-choice{display:flex;align-items:center;min-width:0;flex:1 1 184px;position:relative}
+  #ranks .rank-choice span{position:absolute;left:14px;font-size:var(--t-xs);pointer-events:none;color:var(--muted)}
+  #ranks #rgames{font:inherit;font-weight:700;width:100%;min-width:0;padding-left:66px!important;text-overflow:ellipsis;cursor:pointer}
+  #ranks .rtabs.small{margin:0;flex:1 1 245px;flex-wrap:nowrap}
+  #ranks .rtabs.small button{flex:auto;min-width:0;white-space:nowrap}
+  #ranks .rtabs.small .btn.on{background:var(--cyan)!important;color:var(--base)!important}
+  @media(forced-colors:active){#ranks .rank-choice span{position:static}}
   #toasts:not(:empty),#pf-toast{max-width:calc(100% - 32px);overflow-wrap:anywhere}
   body .toast,body #pf-toast{
     display:flex;align-items:center;gap:var(--s1);padding:var(--s2) var(--s3);
@@ -831,8 +841,10 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     <div class="sheet">
       <button class="x btn" id="close-ranks" aria-label="Close">&times;</button>
       <h2>Rankings</h2>
-      <div class="rtabs" id="rgames"></div>
-      <div class="rtabs small"><button data-period="week" class="on btn">This week</button><button class="btn" data-period="all">All time</button></div>
+      <div class="rank-controls">
+        <label class="rank-choice"><span>Game:</span><select id="rgames"></select></label>
+        <div class="rtabs small"><button data-period="week" class="on btn">This week</button><button class="btn" data-period="all">All time</button></div>
+      </div>
       <ol class="rlist" id="rlist"></ol>
       <p class="hint" id="rme"></p>
       <p class="hint">No sign-up needed. Your device gets a random hidden ID and you pick a nickname.
@@ -1323,7 +1335,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         if (/BADGE|STARTER|TOP 10/i.test(text)) UI.burst(document.querySelector("#toasts .toast:last-child")); }
       if (!text) refreshRewards();                                         // cores changed: roll the wallet
     });
-    { const d = R.daily(); if (d && d.cores) setTimeout(() => toast(`Day ${d.streak} streak! +${d.cores} cores`), 600); }
+    { const d = R.daily(); if (d && d.cores) setTimeout(() => (Forkade.playFirst?.notify || toast)(`Day ${d.streak} streak! +${d.cores} cores`), 600); }
     refreshRewards();
     Forkade.stats.send("visit");
 
@@ -1335,9 +1347,14 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     async function loadRanks() {
       if (rPeriod === "daily" && !rGame.startsWith("rumble")) rGame = ForkadeDaily.challenge().game;
       const list = document.getElementById("rlist"), me = document.getElementById("rme");
-      document.getElementById("rgames").innerHTML = rankGames().map(g =>
-        `<button data-game="${g.id}" class="btn ${g.id === rGame ? "on" : ""}">${esc(g.t)}</button>`).join("");
-      document.querySelectorAll("#ranks [data-period]").forEach(b => b.classList.toggle("on", b.dataset.period === rPeriod));
+      const picker = document.getElementById("rgames");
+      if (!picker.options.length) rankGames().forEach(g => picker.add(new Option(g.t, g.id)));
+      picker.value = rGame;
+      document.querySelectorAll("#ranks [data-period]").forEach(b => {
+        const selected = b.dataset.period === rPeriod;
+        b.classList.toggle("on", selected);
+        b.setAttribute("aria-pressed", String(selected));
+      });
       // keep the list's final size while loading, so nothing jumps when the rows arrive
       list.innerHTML = '<li class="sk"></li>'.repeat(10); list.setAttribute("aria-busy", "true"); me.textContent = "Loading rankings\u2026";
       const seq = ++ranksSeq;
@@ -1358,6 +1375,12 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       }
     }
     let ranksSeq = 0;
+    document.getElementById("rgames").addEventListener("change", e => {
+      rGame = e.target.value;
+      // Only today's daily challenge and Rumble variants have daily boards.
+      if (rPeriod === "daily" && !rGame.startsWith("rumble") && rGame !== ForkadeDaily.challenge().game) rPeriod = "week";
+      loadRanks();
+    });
     document.getElementById("forget").addEventListener("click", async () => {
       const m = document.getElementById("forget-msg"), btn = document.getElementById("forget");
       const ok = await UI.confirm({ title: "Remove your scores?", ok: "Remove",
@@ -1371,7 +1394,6 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     document.getElementById("close-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = true; });
     document.getElementById("ranks").addEventListener("click", e => {
       if (e.target.id === "ranks") e.currentTarget.hidden = true;
-      if (e.target.dataset.game) { rGame = e.target.dataset.game; loadRanks(); }
       if (e.target.dataset.period) { rPeriod = e.target.dataset.period; loadRanks(); }
       if (e.target.id === "r-retry") loadRanks();
       const rb = e.target.closest && e.target.closest("button.rep");

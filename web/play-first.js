@@ -8,7 +8,19 @@
  const galleryNav=document.createElement('nav');galleryNav.className='pf-top pf-gallery-nav';galleryNav.innerHTML='<button class="btn btn-sm" id="pf-home-back">Continue</button><strong>All games</strong><button class="btn btn-sm" id="pf-gallery-more">Menu</button>';document.querySelector('.wrap').prepend(galleryNav);
  const notice=document.createElement('div');notice.id='pf-toast';notice.hidden=true;notice.setAttribute('role','status');home.before($('toasts'),notice);
  function notify(text){queued.push(text);flush();}
- function flush(){if(document.body.classList.contains('playing')||!queued.length||!notice.hidden)return;notice.textContent=queued.shift();notice.hidden=false;setTimeout(()=>{notice.hidden=true;flush();},2600);}
+ // Streaks and gifts share one live region. Preserve the scroll offset when the dock closes.
+ function flush(){
+   if(document.body.classList.contains('playing')||!queued.length||!notice.hidden)return;
+   const y=window.scrollY;
+   notice.textContent=queued.shift();notice.hidden=false;
+   if(y)(home.hidden?document.querySelector('.wrap'):home).scrollTop=y;
+   setTimeout(()=>{
+     const panel=home.hidden?document.querySelector('.wrap'):home,offset=panel.scrollTop;
+     notice.hidden=true;
+     flush();
+     if(notice.hidden&&offset&&!document.body.classList.contains('playing'))window.scrollTo(0,offset);
+   },2600);
+ }
  const seen=()=>{state.seen=true;state.version=1;write(KEY,state);};
  function preview(choice){const c=$('pf-preview').getContext('2d');c.fillStyle='#102d38';c.fillRect(0,0,560,400);c.strokeStyle='rgba(34,225,255,.15)';for(let y=0;y<400;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(560,y);c.stroke();}if(choice.game==='demo'){const s=ForkadeDemoLevels.create(choice.level);for(let i=0;i<s.grid.length;i++)if(s.grid[i]){c.fillStyle=s.grid[i]===2?'#f1f3ff':'#22e1ff';c.fillRect(120+i%8*40,20+(i/8|0)*40,36,36);}c.strokeStyle='#ffd84d';c.setLineDash([8,8]);c.beginPath();c.moveTo(80,260);c.lineTo(480,260);c.stroke();c.setLineDash([]);}else if(choice.game==='breaker'){const s=ForkadeBreakerLevels.create(choice.level);for(const b of s.bricks){c.fillStyle=b.blast?'#ffd84d':b.hp>1?'#f1f3ff':'#22e1ff';c.fillRect(b.x+40,b.y+24,b.w-2,b.h-2);}c.fillStyle='#22e1ff';c.fillRect(220,344,120,12);c.fillStyle='#fff';c.beginPath();c.arc(280,280,7,0,7);c.fill();}else{c.fillStyle='#22e1ff';c.fillRect(70,320,160,10);c.fillRect(340,100,150,10);c.strokeStyle='#f1f3ff';c.setLineDash([8,8]);c.beginPath();c.moveTo(220,220);c.lineTo(310,220);c.stroke();c.setLineDash([]);c.globalAlpha=.45;F.drawEcho(c,265,194,28,'#22e1ff',1,0);c.globalAlpha=1;F.drawEcho(c,140,290,28,'#22e1ff',1,0);}}
  function paint(){const G=window.ForkadeGameTime,locked=!!G?.locked();let choice=M.resume(state.last,saves());if(G&&!G.open(choice.game))choice=M.next('skyhop',saves());$('pf-locked').hidden=!locked;if(!session&&$('pf-recap').hidden)document.querySelector('.pf-daily').hidden=locked;$('pf-position').textContent=names[choice.game]+' · '+(locked?'Free for everyone':(choice.game==='breaker'?'Wall ':'Level ')+choice.level);$('pf-title').textContent=choice.game==='skyhop'?'Make a way up.':choice.game==='demo'?'Bring it below the line.':'Clear the marked wall.';$('pf-goal').textContent=choice.game==='skyhop'?'Jump, rewind, climb on your echo.':choice.game==='demo'?'Place a charge. Follow the chain. Rewind to try another way.':'Steer your return. Find a gap. Rewind a miss.';preview(choice);$('pf-continue').onclick=()=>start(choice);const p=M.playlist(D.date());$('pf-today-description').textContent=p.stages.map(x=>names[x.game]).join(' · ');}

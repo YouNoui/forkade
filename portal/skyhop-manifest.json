@@ -1,12 +1,12 @@
 {
   "title": "Sky Hop",
-  "initialDownloadBytes": 96895,
-  "totalBytes": 96895,
+  "initialDownloadBytes": 97907,
+  "totalBytes": 97907,
   "files": 2,
-  "zipBytes": 28762,
-  "indexBytes": 95818,
+  "zipBytes": 29001,
+  "indexBytes": 96830,
   "sdk": false,
   "initialSizeRule": "Without SDK, the entire uncompressed package counts as initial download.",
-  "sha256": "0c0a86c1af3a6082483d543c8c4ad04336156a39fa1b8ec13bd5aa5471e810a7",
+  "sha256": "cc90c9f6e48f043bf50f1be2aa240a994e0ce27787fdc229b1a6f2d2c14ac39a",
   "simulationSha256": "c6682d0e52d4949e301f2bb64d31f365cbe92f11dddbd43f6ed9d504dbc54965"
 }
