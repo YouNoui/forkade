@@ -55,8 +55,8 @@ Reference: `Desktop/shared process/Marblepot - marbles look.png`. Shared values 
 
 | Part | Spec |
 |---|---|
-| Colours | MAIN `linear-gradient(135deg,#8e6bff,#ff5c8a)`, white label, GLOW `#8e6bffb0`; ACCENT and LINK `#5a37cc`; page `#f6f4ff`; WASH1 `#ffe0f6`, WASH2 `#d9f6ea` |
-| Header | replaces the black bar: `linear-gradient(135deg,#6a45f0,#8e6bff)` with two soft blooms (`#ff5c8acc` top right, `#4c9bffcc` bottom left), bottom corners radius 38. Logo marble + "Marblepot", two 40px glass circles (bell, lock). On Home: greeting line and a headline with the count ("4 things need you"). First card overlaps the header by about 58px. |
+| Colours | MAIN `linear-gradient(135deg,#7a52f4,#d6336c)` (corrected 22 Dec so white text keeps 4.5:1), white label, GLOW `#7a52f4a0`; ACCENT and LINK `#5a37cc`; page `#f6f4ff`; WASH1 `#ffe0f6`, WASH2 `#d9f6ea` |
+| Header | replaces the black bar: `linear-gradient(135deg,#6a45f0,#7d58f7)` with two soft blooms (`#ff5c8acc` top right, `#4c9bffcc` bottom left), bottom corners radius 38. Logo marble + "Marblepot", two 40px glass circles (bell, lock). On Home: greeting line and a headline with the count ("4 things need you"). First card overlaps the header by about 58px. |
 | Marble | a circle with `radial-gradient(circle at 35% 30%, LIGHT, MID 55%, DEEP)`, `inset -5px -7px 12px #0000002e, inset 4px 5px 9px #ffffff70`, a soft white highlight top left, and a coloured drop shadow. Used for: the logo, each child's avatar (their colour, initial in white), the parent avatar on Me (grape), and task progress. |
 | Child colours | from the existing kid palette: sun `#ffe9a3/#ffc93c/#e09a00`, sky `#bfdcff/#4c9bff/#1d5fc0`, grass, berry, grape in the same pattern. A child keeps one colour everywhere. |
 | Task progress | one 20px marble per task today: filled in the child's colour when done, empty (`#17131c0f`, inset shadow) when not. Above 8 tasks show "5 of 12" text with a single bar instead. Always keep the text line ("1 of 5 tasks · 15 min earned") for screen readers and clarity. |
