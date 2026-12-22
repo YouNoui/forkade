@@ -223,6 +223,8 @@
     box-shadow:0 0 50px -10px var(--cyan); background:var(--base); display:none;}
   .stage.d3 #game{display:none;} .stage.d3 .stagebar{display:none;}
   .stage.d3 #gframe{display:block;}
+  #frame-state{display:none}
+  .stage.d3 #frame-state:not([hidden]){display:grid;gap:12px;position:absolute;inset:0;z-index:5;place-content:center;text-align:center;background:var(--base)}
   .stage.rumble-stage{padding:0;background:var(--base)}.stage.rumble-stage #gframe{width:100vw;height:100dvh;max-width:none;border-radius:0}.rumble-hero{width:100%;margin:var(--s4) 0;text-align:left;min-height:170px}.rumble-hero .play{color:var(--pop)}
   body.touch .stage.on.d3 .touchctl{display:none;}
   .pname{margin-top:var(--s3);}
@@ -608,6 +610,69 @@
   body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .side{flex-direction:row;right:var(--s4);bottom:max(var(--s2),env(safe-area-inset-bottom))}
   body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .tbtn{position:static;width:52px;height:52px;color:var(--text);background:var(--panel2)}
   body.touch .stage:is([data-mode="time-gaps"],[data-mode="skyhop"]) .touchctl .ps{width:44px}
+
+  /* Glass kit. Game artwork and touch hit regions keep their own geometry. */
+  :root{--glass-card:#20202b;--glass-glow:#22e1ff90}
+  @supports(backdrop-filter:blur(24px)){
+    :root{--glass-card:#ffffff12}
+  }
+  body :is(button,.btn):not(.card-btn,.card,.tb,.joystick,.menu-row,.btn-link){
+    border:0!important;background:#ffffff14!important;color:var(--text)!important;
+    box-shadow:inset 0 0 0 1px #ffffff1f!important;border-radius:25px!important;font-weight:700!important;
+  }
+  body .btn:not(.btn-sm,.x,.card-btn,.menu-row,.tb){min-height:50px!important}
+  body .btn.btn-sm:not(.card-btn){border-radius:19px!important}
+  body :is(.btn.btn-pop,button.primary,#pf-return,.sr-controls button[data-key="Space"]):not(:disabled){
+    background:linear-gradient(160deg,#6cf0ff,#22cfee)!important;color:#06202a!important;
+    box-shadow:inset 0 1px 0 #ffffff90,inset 0 -6px 12px -6px #009dbb,0 10px 22px -8px var(--glass-glow)!important;
+  }
+  body button:active:not(:disabled){--glass-glow:#22e1ff48;transform:scale(.97)}
+  body button:disabled:not(.card-btn){color:var(--muted)!important;box-shadow:none!important}
+  body :is(.sheet,.pf-feature,.pf-daily,.pf-locked,.card-btn,#sr-result){
+    border-radius:26px!important;background:var(--glass-card)!important;border:1px solid #ffffff26!important;
+    box-shadow:inset 0 1px 0 #ffffff30!important;backdrop-filter:blur(24px)
+  }
+  body .sheet h2{color:var(--text);letter-spacing:normal;font-size:var(--t-lg)}
+  body .modal{background:#07091299}
+  .pf-top .btn svg,.sr-controls svg,.menu-row svg{flex:none;pointer-events:none}
+  #skyhop-route{background:#0b0a10;padding:12px 16px}
+  #skyhop-route .pf-top .btn{padding:8px 12px!important}
+  .sr-field{border-radius:26px;background:#0c2535;border:1px solid #22e1ff44}
+  #sr-hint{color:#bcc2df}
+  #skyhop-route .sr-controls .btn{padding:8px!important;min-width:44px;gap:4px;min-height:50px!important}
+  #skyhop-route .sr-controls [data-key="Space"]{height:58px;flex:1;border-radius:29px!important}
+  #skyhop-route .sr-controls [data-key="KeyR"]{flex:.85;font-size:var(--t-sm)!important}
+  #skyhop-route .sr-footer .btn{background:none!important;box-shadow:none!important;color:#b8c0e5!important}
+  #skyhop-route #sr-goal{flex:1;text-align:start}
+  #skyhop-route .sr-hud .btn{padding:4px 8px!important}
+  #skyhop-route .sr-hud{gap:4px}
+  #sr-ghost:empty{display:none}
+  #pf-more-menu{align-items:flex-end;justify-content:center;padding:12px}
+  #pf-more-menu .sheet{width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:16px}
+  #pf-more-items{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  #pf-more-items .menu-row{
+    width:100%;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:62px!important;
+    background:none;border:0;border-bottom:1px solid #ffffff18;border-radius:0!important;box-shadow:none;
+    color:var(--text);text-align:start;padding:4px 0!important;font-size:15.5px!important;font-weight:700!important
+  }
+  .menu-row small{display:block;margin-top:4px;color:#b1b9d9;font-weight:400;font-size:var(--t-xs)}
+  .menu-row svg:first-child{box-sizing:border-box;width:40px;height:40px;padding:8px;border-radius:50%;color:var(--tint,#22e1ff);background:color-mix(in srgb,currentColor 14%,transparent)}
+  #open-ranks{--tint:#ffd84d}#daily-challenge{--tint:#ff8996}#open-locker{--tint:#5fffb0}
+  .menu-row svg:last-child{margin-inline-start:auto;color:var(--muted)}
+  [dir=rtl] .menu-row svg:last-child{transform:scaleX(-1)}
+  #pf-more-items .btn:not(.menu-row){min-height:44px!important;font-size:var(--t-sm)!important;padding:8px 12px!important}
+  #pf-return{width:100%;margin-top:12px}
+  @media(max-width:350px),(max-height:500px){
+    #skyhop-route{padding:4px;gap:4px}
+    #skyhop-route .btn svg:not(.lucide-arrow-left,.lucide-arrow-right){display:none}
+    #skyhop-route .pf-top .btn{padding:4px 8px!important}
+    .sr-controls{gap:4px}
+  }
+  @media(prefers-reduced-transparency:reduce){
+    :root{--glass-card:#20202b}
+    body .sheet{backdrop-filter:none}
+  }
+  @media(prefers-reduced-motion:reduce){body button:active:not(:disabled){transform:none}}
 </style>
 <link rel="canonical" href="https://playforkade.com/glass">
 <meta property="og:type" content="website"><meta property="og:title" content="Glass City - FORKADE">
@@ -711,6 +776,10 @@
 
   <div class="stage" id="stage">
     <canvas id="game" width="900" height="560" tabindex="0"></canvas>
+    <div id="frame-state" hidden>
+      <span role="status"></span>
+      <button class="btn" type="button">Back to arcade</button>
+    </div>
     <iframe id="gframe" title="Echo 3D" allow="fullscreen; autoplay"></iframe>
     <div class="rotate">&#8635; Turn your phone sideways for a bigger screen</div>
     <div class="touchctl" id="touchctl">
@@ -937,6 +1006,8 @@
     function open3D(id = "echo3d") {
       window.ForkadeRumbleFriend=id==="rumble"?new URLSearchParams(location.search).get("friend"):null;
       window.ForkadeForgeConfig=window.ForkadeForgeNext||null;window.ForkadeForgeNext=null; if (typeof id !== "string") id = "echo3d"; if(window.ForkadeGameTime&&!ForkadeGameTime.allow(id))return; Place.enter(id, () => run3D(id)); }
+    const frameState = document.getElementById('frame-state');
+    frameState.querySelector('button').onclick = () => closeStage();
     async function run3D(id) {
       Forkade.closeSkyHopRoute?.(); Forkade.closeDemoLevels?.(); Forkade.closeBreakerLevels?.();
       if (Forkade.current()) Forkade.stop(true);
@@ -945,6 +1016,17 @@
       gframe.replaceWith(fresh); gframe = fresh;
       Forkade.sfx.ensure(); if(id!=="rumble")phoneFullscreen(); if(id!=="rumble"){Forkade.board.begin(id); Forkade.stats.send("play", id);}
       stage.classList.toggle("rumble-stage",id==="rumble");gframe.title=GAME_NAMES()[id]||"3D game";
+      const status = frameState.querySelector('span');
+      status.textContent = 'Loading ' + gframe.title + '…';
+      frameState.hidden = false;
+      fresh.onload = () => {
+        if (fresh !== gframe) return;
+        // A failed navigation may still fire load with a browser error document.
+        if (fresh.contentDocument?.URL === 'about:blank') return;
+        const marker = {rumble:'#intro', rampage:'#notice', echo3d:'#banner'}[id];
+        if (fresh.contentDocument?.querySelector(marker)) frameState.hidden = true;
+        else status.textContent = 'Could not load ' + fresh.title + '. Return to the arcade to try again.';
+      };
       stage.classList.add("on", "d3"); document.body.classList.add("playing");
       // If the 3D page was inlined (single-file build), run it from srcdoc so it
       // works with no separate file. Otherwise load the file (folder version).

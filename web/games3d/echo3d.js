@@ -10,7 +10,11 @@
   let music=0,musicNote=0,flash=0,freeze=0;
   const THREEOK = typeof THREE !== "undefined";
   const bannerEl = document.getElementById("banner");
-  if (!THREEOK) {
+  let renderer;
+  try {
+    if (THREEOK) renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias:true });
+  } catch (_) { /* Display the same recovery path as missing THREE. */ }
+  if (!renderer) {
     bannerEl.style.display = "flex";
     document.getElementById("bt").textContent = "3D could not start";
     document.getElementById("bs").textContent = "Return to the arcade and try a 2D game.";
@@ -19,7 +23,6 @@
 
   const C = { cyan:0x22e4ff, mag:0xff3ea5, violet:0xa07bff, amber:0xffb23f, dim:0x1a1d33 };
   const canvas = document.getElementById("c");
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x142a48);

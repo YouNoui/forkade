@@ -104,11 +104,11 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    assert.match(await pg.locator('#goal').innerText(),/Next badge/);assert.equal(await pg.locator('#w-cores').textContent(),String(await pg.evaluate(()=>Forkade.rewards.cores())),'counter settles on the real total');
    await pg.close(); }
   console.log('UX playbook at 390');
-  // UX playbook at 390: one yellow main action on screen, 44px taps, bottom sheets, CSP clean (headers come from vercel.json)
+  // UX playbook at 390: one Glass main action on screen, 44px taps, bottom sheets, CSP clean (headers come from vercel.json)
   { const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const pg=await ctx.newPage();const csp=[];
    await pg.exposeFunction('__csp',v=>csp.push(v));await pg.addInitScript(()=>{document.addEventListener('securitypolicyviolation',e=>window.__csp(e.violatedDirective+' '+e.blockedURI));
      try{localStorage.setItem('forkade-install-snooze',String(Date.now()+9e9))}catch(_){}});
-   const pops=()=>pg.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>40&&r.height>20&&r.top>=0&&r.bottom<=innerHeight&&getComputedStyle(e).backgroundColor==='rgb(255, 216, 77)';}).length);
+   const pops=()=>pg.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>40&&r.height>20&&r.top>=0&&r.bottom<=innerHeight&&getComputedStyle(e).backgroundImage==='linear-gradient(160deg, rgb(108, 240, 255), rgb(34, 207, 238))';}).length);
    const small=()=>pg.evaluate(()=>[...document.querySelectorAll('button,a,input')].filter(e=>e.getClientRects().length&&!e.closest('[hidden]')&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().height<44).map(e=>e.id||e.textContent.trim().slice(0,20)));
    await pg.goto(base);await pg.waitForFunction(()=>window.Forkade);await pg.waitForTimeout(400);
    assert.ok(await pg.locator('#sr-board').isVisible(),'new player immediately plays');assert.deepEqual(await small(),[],'44px taps on home');
@@ -168,7 +168,7 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    const shown=()=>pg.evaluate(()=>{const b=document.getElementById('installbar');return !b.hidden&&b.getBoundingClientRect().height>0;});
    if(name==='chrome'){assert.equal(await shown(),false,'no bar before beforeinstallprompt');
     await pg.evaluate(()=>{const e=new Event('beforeinstallprompt');window.__p=0;e.prompt=()=>{window.__p++;};e.userChoice=Promise.resolve({outcome:'dismissed'});dispatchEvent(e);});}
-   assert.equal(await shown(),false,'install is behind More, never a first-play interruption');
+   assert.equal(await shown(),false,'install is behind Menu, never a first-play interruption');
    await require('./navigation.cjs').more(pg);await pg.locator('#install').click();
    if(name==='iphone'){assert.ok(await pg.locator('#dlbox').isVisible(),'install instructions stay visible in More');assert.match(await pg.locator('#dlmsg').innerText(),/Add to Home Screen/);}
    else assert.equal(await pg.evaluate(()=>window.__p),1,'Install calls prompt()');
