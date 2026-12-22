@@ -25,7 +25,17 @@
  function preview(choice){const c=$('pf-preview').getContext('2d');c.fillStyle='#102d38';c.fillRect(0,0,560,400);c.strokeStyle='rgba(34,225,255,.15)';for(let y=0;y<400;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(560,y);c.stroke();}if(choice.game==='demo'){const s=ForkadeDemoLevels.create(choice.level);for(let i=0;i<s.grid.length;i++)if(s.grid[i]){c.fillStyle=s.grid[i]===2?'#f1f3ff':'#22e1ff';c.fillRect(120+i%8*40,20+(i/8|0)*40,36,36);}c.strokeStyle='#ffd84d';c.setLineDash([8,8]);c.beginPath();c.moveTo(80,260);c.lineTo(480,260);c.stroke();c.setLineDash([]);}else if(choice.game==='breaker'){const s=ForkadeBreakerLevels.create(choice.level);for(const b of s.bricks){c.fillStyle=b.blast?'#ffd84d':b.hp>1?'#f1f3ff':'#22e1ff';c.fillRect(b.x+40,b.y+24,b.w-2,b.h-2);}c.fillStyle='#22e1ff';c.fillRect(220,344,120,12);c.fillStyle='#fff';c.beginPath();c.arc(280,280,7,0,7);c.fill();}else{c.fillStyle='#22e1ff';c.fillRect(70,320,160,10);c.fillRect(340,100,150,10);c.strokeStyle='#f1f3ff';c.setLineDash([8,8]);c.beginPath();c.moveTo(220,220);c.lineTo(310,220);c.stroke();c.setLineDash([]);c.globalAlpha=.45;F.drawEcho(c,265,194,28,'#22e1ff',1,0);c.globalAlpha=1;F.drawEcho(c,140,290,28,'#22e1ff',1,0);}}
  function paint(){const G=window.ForkadeGameTime,locked=!!G?.locked();let choice=M.resume(state.last,saves());if(G&&!G.open(choice.game))choice=M.next('skyhop',saves());$('pf-locked').hidden=!locked;if(!session&&$('pf-recap').hidden)document.querySelector('.pf-daily').hidden=locked;$('pf-position').textContent=names[choice.game]+' · '+(locked?'Free for everyone':(choice.game==='breaker'?'Wall ':'Level ')+choice.level);$('pf-title').textContent=choice.game==='skyhop'?'Make a way up.':choice.game==='demo'?'Bring it below the line.':'Clear the marked wall.';$('pf-goal').textContent=choice.game==='skyhop'?'Jump, rewind, climb on your echo.':choice.game==='demo'?'Place a charge. Follow the chain. Rewind to try another way.':'Steer your return. Find a gap. Rewind a miss.';preview(choice);$('pf-continue').onclick=()=>start(choice);const p=M.playlist(D.date());$('pf-today-description').textContent=p.stages.map(x=>names[x.game]).join(' · ');}
  function showHome(){if(changing)return;session=null;$('pf-recap').hidden=true;document.querySelector('.pf-feature').hidden=false;document.querySelector('.pf-daily').hidden=false;document.body.classList.remove('pf-gallery');home.hidden=false;paint();flush();}
- function allGames(){session=null;seen();if(F.current())F.stop();document.body.classList.add('pf-gallery');home.hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);$('pf-home-back').focus();flush();}
+ function allGames(){session=null;seen();if(F.current())F.stop();document.body.classList.add('pf-gallery');home.hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);$('pf-home-back').focus();F.showLauncherCores($('w-cores'),'');flush();}
+ // Read the old tab before the Rankings click handler updates aria-pressed.
+ const periods=$('ranks')?.querySelector('.rtabs');
+ periods?.addEventListener('click',event=>{
+   const next=event.target.closest('[data-period]'),old=periods.querySelector('.on');
+   if(!next||!old||old===next)return;
+   old.classList.remove('travel');
+   if(F.settings.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   next.style.setProperty('--travel',old.offsetLeft-next.offsetLeft+'px');
+   next.classList.add('travel');
+ },true);
  const icon=F.glassIcon;
  $('pf-more-close').innerHTML=icon('X');
  for(const id of ['pf-more','pf-gallery-more','pf-all'])$(id).insertAdjacentHTML('afterbegin',icon(id==='pf-all'?'LayoutGrid':'Menu'));
@@ -45,7 +55,7 @@
    row.innerHTML=icon(glyph)+'<span>'+label+(detail?'<small>'+detail+'</small>':'')+'</span>'+icon('ChevronRight');
   }
   $('pf-return').innerHTML=icon('Play')+(document.querySelector('#skyhop-route')?'Back to game':'Back');
- more.hidden=false;$('pf-cores').textContent=F.rewards.cores()+' cores · stored on this device';}
+ more.hidden=false;F.showLauncherCores($('pf-cores'),' cores · stored on this device');}
  $('pf-all').onclick=allGames;$('pf-more').onclick=$('pf-gallery-more').onclick=openMore;$('pf-home-back').onclick=showHome;$('pf-more-close').onclick=()=>more.hidden=true;more.onclick=e=>{if(e.target===more)more.hidden=true;};more.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();more.hidden=true;}});
  for(const el of [document.querySelector('.wallet .settings-button'),$('open-ranks'),$('daily-challenge'),$('open-locker'),$('open-forge'),$('daily-claim'),$('install')])if(el){$('pf-more-items').append(el);if(el.id!=='install')el.addEventListener('click',()=>more.hidden=true);}
  $('open-locker').insertAdjacentHTML('afterend','<h3>Game options and rewards</h3>');

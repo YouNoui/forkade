@@ -754,6 +754,59 @@ body :is(.panel .help,.steps li)::before {content:"";display:inline-block;vertic
 body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::before {content:"";display:inline-block;vertical-align:middle;flex:none;width:40px;height:40px;border-radius:50%;background:#ffe2ec url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2221%22%20height%3D%2221%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a21c53%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%3E%3C%2Fcircle%3E%3Cline%20x1%3D%2212%22%20x2%3D%2212%22%20y1%3D%228%22%20y2%3D%2212%22%3E%3C%2Fline%3E%3Cline%20x1%3D%2212%22%20x2%3D%2212.01%22%20y1%3D%2216%22%20y2%3D%2216%22%3E%3C%2Fline%3E%3C%2Fsvg%3E") center/21px no-repeat;margin-inline-end:10px;}
   body :is(#out .cards .card,.panel:has(#code),.panel:has(.stagewrap)){background:var(--glass-card);border:1px solid #ffffff24;border-radius:22px;box-shadow:inset 0 1px #ffffff28}
 </style>
+<style id="launcher-motion">
+  :root{--spring: linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
+  /* Reserve the toast's own space. Keep launcher controls and scroll positions reachable. */
+  body.play-first:not(.playing):has(#pf-toast:not([hidden])):not(:has(.modal:not([hidden]))) :is(#pf-home,.wrap){
+    margin-top:calc(92px + env(safe-area-inset-top));max-height:calc(100dvh - 92px - env(safe-area-inset-top))
+  }
+  body.play-first:not(.playing) #pf-toast{top:calc(8px + env(safe-area-inset-top));bottom:auto}
+  body.play-first:not(.playing) #toasts{top:calc(16px + var(--ibh,0px) + env(safe-area-inset-top))!important;bottom:auto!important}
+  #pf-cores{font-variant-numeric:tabular-nums}
+  body.play-first:not(.playing) .btn.busy{position:relative;overflow:hidden}
+  body.play-first:not(.playing) .btn.done{background:#147446;color:#fff}
+  @media(prefers-reduced-motion:no-preference){
+    html:not(.reduce-motion) body.play-first:not(.playing) .btn.busy:after{
+      content:"";position:absolute;inset:0;background:currentColor;opacity:.16;pointer-events:none;
+      animation:launcher-fill 1050ms ease-in-out infinite
+    }
+    html:not(.reduce-motion) body.play-first:not(.playing) .btn.retry{animation:launcher-shake 350ms ease-out}
+    @keyframes launcher-fill{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+    @keyframes launcher-shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    html:not(.reduce-motion) body.play-first:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card){
+      transition:transform 550ms var(--spring)
+    }
+    html:not(.reduce-motion) body.play-first:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card):active:not(:disabled){
+      transform:scale(.94);transition:transform 90ms ease-out
+    }
+    html:not(.reduce-motion) body.play-first:not(.playing) .modal:not([hidden]) .sheet{
+      transition:transform 750ms var(--spring),opacity 200ms ease-out
+    }
+    html:not(.reduce-motion) body.play-first:not(.playing) :is(#pf-toast,.toast){animation:launcher-notice 700ms var(--spring)}
+    html:not(.reduce-motion) body.play-first:not(.playing) :is(.pf-top,.pf-daily,.pf-gallery-nav,#pf-more-items>.menu-row,#pf-recap):not([hidden]){
+      animation:launcher-enter 700ms var(--spring) backwards
+    }
+    #pf-more-items>.menu-row:nth-child(2){animation-delay:55ms!important}
+    #pf-more-items>.menu-row:nth-child(3){animation-delay:110ms!important}
+    #pf-more-items>.menu-row:nth-child(n+4),.pf-daily{animation-delay:165ms!important}
+    html:not(.reduce-motion) body:not(.playing) #ranks .rtabs.small .btn.on.travel{
+      position:relative;isolation:isolate;background:transparent!important;animation:launcher-hop 550ms var(--spring)
+    }
+    html:not(.reduce-motion) body:not(.playing) #ranks .travel.on::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--cyan);border-radius:inherit;animation:launcher-tab 600ms var(--spring)}
+    html:not(.reduce-motion) body:not(.playing) #rlist li:not(.sk){animation:launcher-row 700ms var(--spring)}
+    @keyframes launcher-tab{from{transform:translateX(var(--travel))}}
+    @keyframes launcher-enter{from{opacity:0;transform:translateY(22px)}}
+    @keyframes launcher-notice{from{opacity:0;translate:0 -145%}}
+    @keyframes launcher-hop{from{transform:scale(.92) translateY(3px)}}
+    @keyframes launcher-row{from{opacity:0;transform:translateY(-14px);background-color:#22e1ff22}}
+  }
+  html.reduce-motion body:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card):active{transform:none}
+  @media(prefers-reduced-motion:reduce){
+    body:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card):active{transform:none}
+  }
+</style>
 <link rel="canonical" href="https://playforkade.com/wrecker">
 <meta property="og:type" content="website"><meta property="og:title" content="Tower Wrecker - FORKADE">
 <meta property="og:description" content="Play it, rewind it, fork it. Free neon arcade starring ECHO.">
@@ -922,7 +975,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   <script>
     // ---- UI kit (UX playbook §3–§5): button states, confirm sheet, success burst ----
     window.UI = {
-      busy(b, label) { if (!b.dataset.label) b.dataset.label = b.innerHTML; b.classList.remove("done"); b.classList.add("busy"); b.disabled = true; b.textContent = label; },
+      busy(b, label) { if (!b.dataset.label) b.dataset.label = b.innerHTML; b.classList.remove("done","retry"); b.classList.add("busy"); b.disabled = true; b.textContent = label; },
       done(b, label) { b.classList.remove("busy"); b.classList.add("done"); b.disabled = true; b.textContent = "\u2713 " + label; },
       reset(b) { b.classList.remove("busy", "done"); if (b.dataset.label) b.innerHTML = b.dataset.label; delete b.dataset.label; b.disabled = false; },
       confirm({ title, text, ok, danger = true }) {
@@ -965,15 +1018,22 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     const R = Forkade.rewards;
     const GAME_NAMES = () => Object.fromEntries([...Forkade.registry.map(g => [g.id, g.meta.title]), ["echo3d", "Echo 3D"], ["rampage", "Rampage 3D"], ["rumble", "Echo Rumble 2 beta"]]);
     // numbers roll to their new value instead of jumping
-    function roll(el, to) {
-      const from = +el.dataset.v || 0; el.dataset.v = to;
-      if (from === to || Forkade.settings.reduceMotion || !el.dataset.seen) { el.dataset.seen = 1; el.textContent = to; return; }
-      const t0 = performance.now(), dur = Math.min(900, 300 + Math.abs(to - from) * 8);
+    function roll(el, to, suffix = "", opening = false) {
+      const from = opening ? 0 : +el.dataset.v || 0; el.dataset.v = to;
       cancelAnimationFrame(+el.dataset.raf || 0);
-      const tick = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(from + (to - from) * e); if (k < 1) el.dataset.raf = requestAnimationFrame(tick); };
-      el.dataset.raf = requestAnimationFrame(tick);
+      const still = () => Forkade.settings.reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.body.classList.contains("playing") || !el.getClientRects().length;
+      const show = n => { el.textContent = n + suffix; };
+      if (from === to || still()) { show(to); return; }
+      const start = performance.now();
+      function tick(now) {
+        const k = still() ? 1 : Math.min(1, Math.max(0, (now - start) / 700));
+        show(Math.round(from + (to - from) * (1 - (1 - k) ** 3)));
+        if (k < 1) el.dataset.raf = requestAnimationFrame(tick);
+      }
+      tick(start);
     }
+    Forkade.showLauncherCores = (el, suffix) => roll(el, R.cores(), suffix, true);
     function refreshGoal() {
       const box = document.getElementById("goal"), names = GAME_NAMES();
       let name, num, frac, hint = "";
@@ -1040,6 +1100,9 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       document.getElementById("badge-count").textContent = `${total} / ${Object.keys(names).length * 3}`;
     }
     function toast(text) {
+      if (Forkade.playFirst?.notify && !document.body.classList.contains("playing") && !document.querySelector(".modal:not([hidden])")) {
+        Forkade.playFirst.notify(text); return;
+      }
       const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
       document.getElementById("toasts").appendChild(t); setTimeout(() => t.remove(), 3200);
     }
@@ -1332,7 +1395,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     R.listeners.push((text) => {
       const st = document.getElementById("stage").classList;
       if (text && (!st.contains("on") || st.contains("d3"))) { toast(text);   // 2D games draw their own toasts
-        if (/BADGE|STARTER|TOP 10/i.test(text)) UI.burst(document.querySelector("#toasts .toast:last-child")); }
+        if (/BADGE|STARTER|TOP 10/i.test(text)) UI.burst(document.querySelector("#toasts .toast:last-child, #pf-toast:not([hidden])")); }
       if (!text) refreshRewards();                                         // cores changed: roll the wallet
     });
     { const d = R.daily(); if (d && d.cores) setTimeout(() => (Forkade.playFirst?.notify || toast)(`Day ${d.streak} streak! +${d.cores} cores`), 600); }
@@ -1388,7 +1451,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       if (!ok) return;
       m.textContent = ""; UI.busy(btn, "Removing\u2026");
       try { await B.forget(); UI.done(btn, "Removed"); m.textContent = "Your nickname and scores are gone from the rankings."; loadRanks(); }
-      catch (err) { UI.reset(btn); m.textContent = err.message; }
+      catch (err) { UI.reset(btn); btn.classList.add("retry"); m.textContent = err.message; }
     });
     document.getElementById("open-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = false; loadRanks(); });
     document.getElementById("close-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = true; });

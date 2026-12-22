@@ -754,6 +754,59 @@ body :is(.panel .help,.steps li)::before {content:"";display:inline-block;vertic
 body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::before {content:"";display:inline-block;vertical-align:middle;flex:none;width:40px;height:40px;border-radius:50%;background:#ffe2ec url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2221%22%20height%3D%2221%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a21c53%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%3E%3C%2Fcircle%3E%3Cline%20x1%3D%2212%22%20x2%3D%2212%22%20y1%3D%228%22%20y2%3D%2212%22%3E%3C%2Fline%3E%3Cline%20x1%3D%2212%22%20x2%3D%2212.01%22%20y1%3D%2216%22%20y2%3D%2216%22%3E%3C%2Fline%3E%3C%2Fsvg%3E") center/21px no-repeat;margin-inline-end:10px;}
   body :is(#out .cards .card,.panel:has(#code),.panel:has(.stagewrap)){background:var(--glass-card);border:1px solid #ffffff24;border-radius:22px;box-shadow:inset 0 1px #ffffff28}
 </style>
+<style id="launcher-motion">
+  :root{--spring: linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
+  /* Reserve the toast's own space. Keep launcher controls and scroll positions reachable. */
+  body.play-first:not(.playing):has(#pf-toast:not([hidden])):not(:has(.modal:not([hidden]))) :is(#pf-home,.wrap){
+    margin-top:calc(92px + env(safe-area-inset-top));max-height:calc(100dvh - 92px - env(safe-area-inset-top))
+  }
+  body.play-first:not(.playing) #pf-toast{top:calc(8px + env(safe-area-inset-top));bottom:auto}
+  body.play-first:not(.playing) #toasts{top:calc(16px + var(--ibh,0px) + env(safe-area-inset-top))!important;bottom:auto!important}
+  #pf-cores{font-variant-numeric:tabular-nums}
+  body.play-first:not(.playing) .btn.busy{position:relative;overflow:hidden}
+  body.play-first:not(.playing) .btn.done{background:#147446;color:#fff}
+  @media(prefers-reduced-motion:no-preference){
+    html:not(.reduce-motion) body.play-first:not(.playing) .btn.busy:after{
+      content:"";position:absolute;inset:0;background:currentColor;opacity:.16;pointer-events:none;
+      animation:launcher-fill 1050ms ease-in-out infinite
+    }
+    html:not(.reduce-motion) body.play-first:not(.playing) .btn.retry{animation:launcher-shake 350ms ease-out}
+    @keyframes launcher-fill{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+    @keyframes launcher-shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    html:not(.reduce-motion) body.play-first:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card){
+      transition:transform 550ms var(--spring)
+    }
+    html:not(.reduce-motion) body.play-first:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card):active:not(:disabled){
+      transform:scale(.94);transition:transform 90ms ease-out
+    }
+    html:not(.reduce-motion) body.play-first:not(.playing) .modal:not([hidden]) .sheet{
+      transition:transform 750ms var(--spring),opacity 200ms ease-out
+    }
+    html:not(.reduce-motion) body.play-first:not(.playing) :is(#pf-toast,.toast){animation:launcher-notice 700ms var(--spring)}
+    html:not(.reduce-motion) body.play-first:not(.playing) :is(.pf-top,.pf-daily,.pf-gallery-nav,#pf-more-items>.menu-row,#pf-recap):not([hidden]){
+      animation:launcher-enter 700ms var(--spring) backwards
+    }
+    #pf-more-items>.menu-row:nth-child(2){animation-delay:55ms!important}
+    #pf-more-items>.menu-row:nth-child(3){animation-delay:110ms!important}
+    #pf-more-items>.menu-row:nth-child(n+4),.pf-daily{animation-delay:165ms!important}
+    html:not(.reduce-motion) body:not(.playing) #ranks .rtabs.small .btn.on.travel{
+      position:relative;isolation:isolate;background:transparent!important;animation:launcher-hop 550ms var(--spring)
+    }
+    html:not(.reduce-motion) body:not(.playing) #ranks .travel.on::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--cyan);border-radius:inherit;animation:launcher-tab 600ms var(--spring)}
+    html:not(.reduce-motion) body:not(.playing) #rlist li:not(.sk){animation:launcher-row 700ms var(--spring)}
+    @keyframes launcher-tab{from{transform:translateX(var(--travel))}}
+    @keyframes launcher-enter{from{opacity:0;transform:translateY(22px)}}
+    @keyframes launcher-notice{from{opacity:0;translate:0 -145%}}
+    @keyframes launcher-hop{from{transform:scale(.92) translateY(3px)}}
+    @keyframes launcher-row{from{opacity:0;transform:translateY(-14px);background-color:#22e1ff22}}
+  }
+  html.reduce-motion body:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card):active{transform:none}
+  @media(prefers-reduced-motion:reduce){
+    body:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card):active{transform:none}
+  }
+</style>
 <link rel="icon" href="data:image/png;base64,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"></head>
 <body>
   <!-- install bar (playbook section 11): slim, pushes the page down, menu only -->
@@ -3709,7 +3762,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
   <script>
     // ---- UI kit (UX playbook §3–§5): button states, confirm sheet, success burst ----
     window.UI = {
-      busy(b, label) { if (!b.dataset.label) b.dataset.label = b.innerHTML; b.classList.remove("done"); b.classList.add("busy"); b.disabled = true; b.textContent = label; },
+      busy(b, label) { if (!b.dataset.label) b.dataset.label = b.innerHTML; b.classList.remove("done","retry"); b.classList.add("busy"); b.disabled = true; b.textContent = label; },
       done(b, label) { b.classList.remove("busy"); b.classList.add("done"); b.disabled = true; b.textContent = "\u2713 " + label; },
       reset(b) { b.classList.remove("busy", "done"); if (b.dataset.label) b.innerHTML = b.dataset.label; delete b.dataset.label; b.disabled = false; },
       confirm({ title, text, ok, danger = true }) {
@@ -3752,15 +3805,22 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
     const R = Forkade.rewards;
     const GAME_NAMES = () => Object.fromEntries([...Forkade.registry.map(g => [g.id, g.meta.title]), ["echo3d", "Echo 3D"], ["rampage", "Rampage 3D"], ["rumble", "Echo Rumble 2 beta"]]);
     // numbers roll to their new value instead of jumping
-    function roll(el, to) {
-      const from = +el.dataset.v || 0; el.dataset.v = to;
-      if (from === to || Forkade.settings.reduceMotion || !el.dataset.seen) { el.dataset.seen = 1; el.textContent = to; return; }
-      const t0 = performance.now(), dur = Math.min(900, 300 + Math.abs(to - from) * 8);
+    function roll(el, to, suffix = "", opening = false) {
+      const from = opening ? 0 : +el.dataset.v || 0; el.dataset.v = to;
       cancelAnimationFrame(+el.dataset.raf || 0);
-      const tick = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(from + (to - from) * e); if (k < 1) el.dataset.raf = requestAnimationFrame(tick); };
-      el.dataset.raf = requestAnimationFrame(tick);
+      const still = () => Forkade.settings.reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.body.classList.contains("playing") || !el.getClientRects().length;
+      const show = n => { el.textContent = n + suffix; };
+      if (from === to || still()) { show(to); return; }
+      const start = performance.now();
+      function tick(now) {
+        const k = still() ? 1 : Math.min(1, Math.max(0, (now - start) / 700));
+        show(Math.round(from + (to - from) * (1 - (1 - k) ** 3)));
+        if (k < 1) el.dataset.raf = requestAnimationFrame(tick);
+      }
+      tick(start);
     }
+    Forkade.showLauncherCores = (el, suffix) => roll(el, R.cores(), suffix, true);
     function refreshGoal() {
       const box = document.getElementById("goal"), names = GAME_NAMES();
       let name, num, frac, hint = "";
@@ -3827,6 +3887,9 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       document.getElementById("badge-count").textContent = `${total} / ${Object.keys(names).length * 3}`;
     }
     function toast(text) {
+      if (Forkade.playFirst?.notify && !document.body.classList.contains("playing") && !document.querySelector(".modal:not([hidden])")) {
+        Forkade.playFirst.notify(text); return;
+      }
       const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
       document.getElementById("toasts").appendChild(t); setTimeout(() => t.remove(), 3200);
     }
@@ -4119,7 +4182,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
     R.listeners.push((text) => {
       const st = document.getElementById("stage").classList;
       if (text && (!st.contains("on") || st.contains("d3"))) { toast(text);   // 2D games draw their own toasts
-        if (/BADGE|STARTER|TOP 10/i.test(text)) UI.burst(document.querySelector("#toasts .toast:last-child")); }
+        if (/BADGE|STARTER|TOP 10/i.test(text)) UI.burst(document.querySelector("#toasts .toast:last-child, #pf-toast:not([hidden])")); }
       if (!text) refreshRewards();                                         // cores changed: roll the wallet
     });
     { const d = R.daily(); if (d && d.cores) setTimeout(() => (Forkade.playFirst?.notify || toast)(`Day ${d.streak} streak! +${d.cores} cores`), 600); }
@@ -4175,7 +4238,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       if (!ok) return;
       m.textContent = ""; UI.busy(btn, "Removing\u2026");
       try { await B.forget(); UI.done(btn, "Removed"); m.textContent = "Your nickname and scores are gone from the rankings."; loadRanks(); }
-      catch (err) { UI.reset(btn); m.textContent = err.message; }
+      catch (err) { UI.reset(btn); btn.classList.add("retry"); m.textContent = err.message; }
     });
     document.getElementById("open-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = false; loadRanks(); });
     document.getElementById("close-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = true; });
@@ -4541,7 +4604,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
   <script>
 /* Version-aware update recovery. No cookies, no telemetry. */
 (()=>{'use strict';
- const version='v76',updated='18 Dec';window.ForkadeVersion={version,updated};
+ const version='v77',updated='18 Dec';window.ForkadeVersion={version,updated};
  const label=document.createElement('p');label.id='app-version';label.className='hint';label.textContent='Version '+version+' · updated '+updated;document.querySelector('#settings .sheet')?.append(label);
  if(location.protocol==='file:'||!('serviceWorker'in navigator))return;
  let reg,pending=false,reloading=false;const hadController=!!navigator.serviceWorker.controller;
@@ -4781,7 +4844,17 @@ document.addEventListener('keydown',e=>{if(!active||e.key!=='Tab')return;const c
  function preview(choice){const c=$('pf-preview').getContext('2d');c.fillStyle='#102d38';c.fillRect(0,0,560,400);c.strokeStyle='rgba(34,225,255,.15)';for(let y=0;y<400;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(560,y);c.stroke();}if(choice.game==='demo'){const s=ForkadeDemoLevels.create(choice.level);for(let i=0;i<s.grid.length;i++)if(s.grid[i]){c.fillStyle=s.grid[i]===2?'#f1f3ff':'#22e1ff';c.fillRect(120+i%8*40,20+(i/8|0)*40,36,36);}c.strokeStyle='#ffd84d';c.setLineDash([8,8]);c.beginPath();c.moveTo(80,260);c.lineTo(480,260);c.stroke();c.setLineDash([]);}else if(choice.game==='breaker'){const s=ForkadeBreakerLevels.create(choice.level);for(const b of s.bricks){c.fillStyle=b.blast?'#ffd84d':b.hp>1?'#f1f3ff':'#22e1ff';c.fillRect(b.x+40,b.y+24,b.w-2,b.h-2);}c.fillStyle='#22e1ff';c.fillRect(220,344,120,12);c.fillStyle='#fff';c.beginPath();c.arc(280,280,7,0,7);c.fill();}else{c.fillStyle='#22e1ff';c.fillRect(70,320,160,10);c.fillRect(340,100,150,10);c.strokeStyle='#f1f3ff';c.setLineDash([8,8]);c.beginPath();c.moveTo(220,220);c.lineTo(310,220);c.stroke();c.setLineDash([]);c.globalAlpha=.45;F.drawEcho(c,265,194,28,'#22e1ff',1,0);c.globalAlpha=1;F.drawEcho(c,140,290,28,'#22e1ff',1,0);}}
  function paint(){const G=window.ForkadeGameTime,locked=!!G?.locked();let choice=M.resume(state.last,saves());if(G&&!G.open(choice.game))choice=M.next('skyhop',saves());$('pf-locked').hidden=!locked;if(!session&&$('pf-recap').hidden)document.querySelector('.pf-daily').hidden=locked;$('pf-position').textContent=names[choice.game]+' · '+(locked?'Free for everyone':(choice.game==='breaker'?'Wall ':'Level ')+choice.level);$('pf-title').textContent=choice.game==='skyhop'?'Make a way up.':choice.game==='demo'?'Bring it below the line.':'Clear the marked wall.';$('pf-goal').textContent=choice.game==='skyhop'?'Jump, rewind, climb on your echo.':choice.game==='demo'?'Place a charge. Follow the chain. Rewind to try another way.':'Steer your return. Find a gap. Rewind a miss.';preview(choice);$('pf-continue').onclick=()=>start(choice);const p=M.playlist(D.date());$('pf-today-description').textContent=p.stages.map(x=>names[x.game]).join(' · ');}
  function showHome(){if(changing)return;session=null;$('pf-recap').hidden=true;document.querySelector('.pf-feature').hidden=false;document.querySelector('.pf-daily').hidden=false;document.body.classList.remove('pf-gallery');home.hidden=false;paint();flush();}
- function allGames(){session=null;seen();if(F.current())F.stop();document.body.classList.add('pf-gallery');home.hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);$('pf-home-back').focus();flush();}
+ function allGames(){session=null;seen();if(F.current())F.stop();document.body.classList.add('pf-gallery');home.hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);$('pf-home-back').focus();F.showLauncherCores($('w-cores'),'');flush();}
+ // Read the old tab before the Rankings click handler updates aria-pressed.
+ const periods=$('ranks')?.querySelector('.rtabs');
+ periods?.addEventListener('click',event=>{
+   const next=event.target.closest('[data-period]'),old=periods.querySelector('.on');
+   if(!next||!old||old===next)return;
+   old.classList.remove('travel');
+   if(F.settings.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   next.style.setProperty('--travel',old.offsetLeft-next.offsetLeft+'px');
+   next.classList.add('travel');
+ },true);
  const icon=F.glassIcon;
  $('pf-more-close').innerHTML=icon('X');
  for(const id of ['pf-more','pf-gallery-more','pf-all'])$(id).insertAdjacentHTML('afterbegin',icon(id==='pf-all'?'LayoutGrid':'Menu'));
@@ -4801,7 +4874,7 @@ document.addEventListener('keydown',e=>{if(!active||e.key!=='Tab')return;const c
    row.innerHTML=icon(glyph)+'<span>'+label+(detail?'<small>'+detail+'</small>':'')+'</span>'+icon('ChevronRight');
   }
   $('pf-return').innerHTML=icon('Play')+(document.querySelector('#skyhop-route')?'Back to game':'Back');
- more.hidden=false;$('pf-cores').textContent=F.rewards.cores()+' cores · stored on this device';}
+ more.hidden=false;F.showLauncherCores($('pf-cores'),' cores · stored on this device');}
  $('pf-all').onclick=allGames;$('pf-more').onclick=$('pf-gallery-more').onclick=openMore;$('pf-home-back').onclick=showHome;$('pf-more-close').onclick=()=>more.hidden=true;more.onclick=e=>{if(e.target===more)more.hidden=true;};more.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();more.hidden=true;}});
  for(const el of [document.querySelector('.wallet .settings-button'),$('open-ranks'),$('daily-challenge'),$('open-locker'),$('open-forge'),$('daily-claim'),$('install')])if(el){$('pf-more-items').append(el);if(el.id!=='install')el.addEventListener('click',()=>more.hidden=true);}
  $('open-locker').insertAdjacentHTML('afterend','<h3>Game options and rewards</h3>');
