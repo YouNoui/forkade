@@ -28,7 +28,7 @@
   }
   async function list(){const epoch=adminEpoch;el('promo-list').setAttribute('aria-busy','true');status('Loading codes (up to 7 seconds)…');try{const j=await call({action:'list'});if(epoch!==adminEpoch)return;rows=j.items;paint();status('');}catch(e){if(epoch===adminEpoch)status(e.message);}finally{el('promo-list').removeAttribute('aria-busy');}}
   for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{for(const t of document.querySelectorAll('[data-tab]')){const active=t===b;t.setAttribute('aria-pressed',String(active));el('tab-'+t.dataset.tab).hidden=!active;}if(b.dataset.tab==='promo')list();};
-  el('lock').onclick=()=>{adminEpoch++;el('key').value='';checkKey();el('key').type='password';visibility.textContent='Show key';visibility.setAttribute('aria-pressed','false');try{sessionStorage.removeItem('forkade-stats-key');}catch{}el('coop-admin-status').textContent='';el('coop-toggle').hidden=true;el('out').hidden=true;el('lock').hidden=true;el('go').textContent='Unlock';el('go').classList.add('btn-pop');rows=[];paint();el('promo-create').reset();for(const id of ['pending','mod','mod-history','forge-reports','chart','bars','tbody','ab-report'])el(id).replaceChildren();dialog.close();el('msg').textContent='Locked. Key removed from this tab.';el('key').focus();};
+  el('lock').onclick=()=>{adminEpoch++;el('key').value='';checkKey();el('key').type='password';visibility.textContent='Show key';visibility.setAttribute('aria-pressed','false');try{sessionStorage.removeItem('forkade-stats-key');}catch{}el('coop-admin-status').textContent='';el('coop-toggle').hidden=true;el('out').hidden=true;el('lock').hidden=true;el('go').textContent='Unlock';el('go').classList.add('btn-pop');rows=[];paint();el('promo-create').reset();for(const id of ['count-time','best-counts','period-counts','pending','mod','mod-history','forge-reports','chart','bars','tbody','ab-report'])el(id).replaceChildren();dialog.close();el('msg').textContent='Locked. Key removed from this tab.';el('key').focus();};
   el('generate-code').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Generating…';status('Generating (up to 7 seconds)…');try{el('new-code').value=(await call({action:'generate'})).code;status('Code generated. Save it to activate.');}catch(e){status(e.message);}finally{b.disabled=false;b.textContent='Generate';}};
   el('new-code').oninput=()=>{el('new-code').value=el('new-code').value.toUpperCase();};
   el('promo-create').onsubmit=async e=>{e.preventDefault();const b=el('promo-save');b.disabled=true;b.textContent='Saving…';status('Saving (up to 7 seconds)…');const chosen=name=>[...panel.querySelectorAll('input[name="'+name+'"]:checked')].map(i=>i.value);
@@ -44,3 +44,31 @@
   // Sticky action leaves space for the on-screen keyboard.
   visualViewport?.addEventListener('resize',()=>{const keyboard=innerHeight-visualViewport.height>150;el('promo-save').parentElement.style.position=keyboard?'static':'';});
 })();
+
+function showOwnerCounts(counts) {
+  const byId=id=>document.getElementById(id);
+  byId('count-time').textContent='As of '+counts.asOf+' SGT · Usage counts enabled only (on by default)';
+  function tile(icon,label,value,detail) {
+    const card=document.createElement('div');
+    card.className='card';
+    for(const [tag,text] of [['i',icon],['b',value],['span',label],['small',detail]]){
+      const field=document.createElement(tag);
+      field.textContent=text;
+      card.append(field);
+      if(tag==='b'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const start=performance.now();
+        requestAnimationFrame(function tick(now){
+          const t=Math.max(0,Math.min(1,(now-start)/360));
+          field.textContent=Math.round(t*value);
+          if(t<1)requestAnimationFrame(tick);
+        });
+      }
+    }
+    return card;
+  }
+  byId('period-counts').replaceChildren(
+    ...counts.visits.map((value,i)=>tile(['📅','🗓️','📈'][i],'Visits · '+['today','7 days','30 days'][i],value,'Anonymous visits including today, SGT.')),
+    tile('🚩','Reports waiting',counts.reports,'One per reported nickname awaiting review.')
+  );
+  byId('best-counts').replaceChildren(...counts.games.map(g=>tile('🏆',g.game,g.bests,'Retained bests · all time')));
+}

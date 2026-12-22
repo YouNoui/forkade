@@ -33,6 +33,7 @@ class Redis {
       case 'ZRANGE':{let rows=[...(v||[])].sort((x,y)=>a.includes('REV')?y[1]-x[1]:x[1]-y[1]);rows=rows.slice(Number(a[0]),Number(a[1])<0?undefined:Number(a[1])+1);return a.includes('WITHSCORES')?rows.flatMap(([id,n])=>[id,String(n)]):rows.map(x=>x[0]);}
       case 'ZREMRANGEBYSCORE':if(v)for(const [id,n]of v)if(n<=Number(a[1]))v.delete(id);return 1;
       case 'EVAL':{
+        if(k.startsWith('-- forkade-count-devices'))return new Set(a.slice(1).flatMap(key=>[...(this.get(key)?.keys()||[])])).size;
         if(k.startsWith('-- forkade-security-rate-v1')){const key=a[1],n=this.run(['INCR',key]);if(n===1)this.run(['EXPIRE',key,a[2]]);return n;}
         if(k.startsWith('-- forkade-promo-rate-v1')){const key=a[1],n=this.run(['INCR',key]);if(n===1)this.run(['EXPIRE',key,'60']);return n;}
         if(k.startsWith('-- forkade-promo-v1')){
