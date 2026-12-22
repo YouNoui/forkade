@@ -266,7 +266,27 @@
   .r{grid-column:3; grid-row:2;} .dn{grid-column:2; grid-row:3;}
 
   #settings label{display:flex;align-items:center;gap:var(--s3);margin:var(--s2) 0;min-height:44px;font-size:var(--t-sm);cursor:pointer;}
-  #settings input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand);}
+  /* Keep native semantics and a full 44px touch area. */
+  #settings input[type=checkbox]{
+    appearance:none;display:grid;align-content:center;width:48px;height:44px;
+    border:0;padding:0;background:none;cursor:pointer;--switch-knob:14px;
+  }
+  #settings input[type=checkbox]::before{
+    content:"";width:48px;height:28px;border-radius:16px;
+    background:radial-gradient(circle at var(--switch-knob) center,#fff 9px,transparent 10px),#ffffff14;
+    box-shadow:inset 0 0 0 1px #ffffff26,inset 0 1px 0 #ffffff30;
+  }
+  #settings input[type=checkbox]:checked{--switch-knob:34px}
+  #settings input[type=checkbox]:checked::before{
+    background:radial-gradient(circle at var(--switch-knob) center,#06202a 9px,transparent 10px),linear-gradient(160deg,#6cf0ff,#22cfee);
+  }
+  #settings input[type=checkbox]:dir(rtl){transform:scaleX(-1)}
+  @media(forced-colors:active){
+    #settings input[type=checkbox]{appearance:auto}
+    #settings input[type=checkbox]::before{display:none}
+  }
+  #pf-more-items h3{flex-basis:100%;margin:8px 0 0;font-size:var(--t-md);letter-spacing:normal}
+  .card .starttag{text-transform:none}
   #settings input[type=range]{accent-color:var(--brand); min-height:44px;}
   .settings-button{min-height:36px}.daily{grid-column:1/-1;color:var(--ink);font-family:inherit;text-align:left;}
   #daily-claim{grid-column:1/-1;justify-self:start;}
@@ -3940,7 +3960,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         <div class="best" data-id="${g.id}">BEST <b>${Forkade.scores.get(g.id)}</b></div>
         <div class="stars" data-id="${g.id}"></div>`;
       card.dataset.game = g.id;
-      if (isNew && g.id === START_ID) { card.classList.add("start"); card.insertAdjacentHTML("afterbegin", '<span class="starttag">START HERE &middot; TRY THIS FIRST</span>'); }
+      if (isNew && g.id === START_ID) { card.classList.add("start"); card.insertAdjacentHTML("afterbegin", '<span class="starttag">Try this first</span>'); }
       card.addEventListener("click", () => requestGame(g.id));
       grid.appendChild(card);
     });
@@ -4443,7 +4463,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
   <script>
 /* Version-aware update recovery. No cookies, no telemetry. */
 (()=>{'use strict';
- const version='v73',updated='18 Dec';window.ForkadeVersion={version,updated};
+ const version='v74',updated='18 Dec';window.ForkadeVersion={version,updated};
  const label=document.createElement('p');label.id='app-version';label.className='hint';label.textContent='Version '+version+' · updated '+updated;document.querySelector('#settings .sheet')?.append(label);
  if(location.protocol==='file:'||!('serviceWorker'in navigator))return;
  let reg,pending=false,reloading=false;const hadController=!!navigator.serviceWorker.controller;
@@ -4694,6 +4714,7 @@ document.addEventListener('keydown',e=>{if(!active||e.key!=='Tab')return;const c
  more.hidden=false;$('pf-cores').textContent=F.rewards.cores()+' cores · stored on this device';}
  $('pf-all').onclick=allGames;$('pf-more').onclick=$('pf-gallery-more').onclick=openMore;$('pf-home-back').onclick=showHome;$('pf-more-close').onclick=()=>more.hidden=true;more.onclick=e=>{if(e.target===more)more.hidden=true;};more.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();more.hidden=true;}});
  for(const el of [document.querySelector('.wallet .settings-button'),$('open-ranks'),$('daily-challenge'),$('open-locker'),$('open-forge'),$('daily-claim'),$('install')])if(el){$('pf-more-items').append(el);if(el.id!=='install')el.addEventListener('click',()=>more.hidden=true);}
+ $('open-locker').insertAdjacentHTML('afterend','<h3>Game options and rewards</h3>');
  for(const [label,id]of [['Prize machine','prize-machine'],['Badges','badges']]){const b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=()=>{more.hidden=true;$('open-locker').click();$(id).scrollIntoView({block:'start'});};$('pf-more-items').append(b);}
  more.querySelector('.sheet').append($('dlbox'));$('more-games').hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);const rumble=document.querySelector('.rumble-hero');if(rumble){$('grid').prepend(rumble);rumble.querySelector('h3').textContent='Echo Rumble';rumble.querySelector('.desc').textContent='Survive the arena. Your echoes fight beside you.';}
  function start(choice,playlist=false){changing=true;try{F.stop(true);home.hidden=true;document.body.classList.remove('pf-gallery');seen();if(!playlist){session=null;state.last=choice.game;write(KEY,state);}const seed='forkade-route-v1:'+choice.game+':'+choice.level;runGame(choice.game,{playFirst:true,seed,demoLevels:choice.game==='demo',breakerLevels:choice.game==='breaker',skyhopRoute:choice.game==='skyhop'?{level:choice.level,onComplete:playlist?advance:null}:undefined});const g=F.current();if(g.campaign){const c=g.campaign;if(playlist){c.commit=()=>{};c.map=()=>F.stop();c.root.addEventListener('click',e=>{const id=e.target.closest('button')?.id;if([choice.game==='demo'?'dc-fire':'bc-launch',choice.game==='demo'?'dc-map-back':'bc-map-back'].includes(id)&&c.sim.phase==='clear'){e.preventDefault();e.stopImmediatePropagation();advance();}},true);}c.start(choice.level);}}finally{changing=false;}}
