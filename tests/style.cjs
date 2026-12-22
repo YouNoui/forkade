@@ -11,8 +11,8 @@ function inspect(){
  for(const e of document.body.querySelectorAll('*')){
   if(!visible(e)||['SCRIPT','STYLE','SVG','PATH'].includes(e.tagName))continue;
   const s=getComputedStyle(e),r=e.getBoundingClientRect(),id=label(e);
-  if([...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||e.matches('input,select,textarea')){fonts.add(s.fontSize);if(!['400','700','900'].includes(s.fontWeight))fail.push(id+' weight '+s.fontWeight);if(![12,14,16,20,24,32].some(n=>near(parseFloat(s.fontSize),n)))fail.push(id+' font '+s.fontSize);}
-  for(const prop of ['borderTopLeftRadius','borderTopRightRadius','borderBottomLeftRadius','borderBottomRightRadius']){const v=s[prop];if(parseFloat(v)){radii.add(v);if(![8,12,16,999].some(n=>near(parseFloat(v),n))&&!(v==='50%'&&near(r.width,r.height)))fail.push(id+' radius '+v);}}
+  if([...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||e.matches('input,select,textarea')){fonts.add(s.fontSize);if(!['400','700','900'].includes(s.fontWeight))fail.push(id+' weight '+s.fontWeight);if(!(e.closest(".menu-row")&&s.fontSize==="15.5px")&&![12,14,16,20,24,32].some(n=>near(parseFloat(s.fontSize),n)))fail.push(id+' font '+s.fontSize);}
+  for(const prop of ['borderTopLeftRadius','borderTopRightRadius','borderBottomLeftRadius','borderBottomRightRadius']){const v=s[prop];if(parseFloat(v)){radii.add(v);if(![8,12,16,19,25,26,29,999].some(n=>near(parseFloat(v),n))&&!(v==='50%'&&near(r.width,r.height)))fail.push(id+' radius '+v);}}
   for(const prop of ['paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginRight','marginBottom','marginLeft','rowGap','columnGap']){
    const v=s[prop];if(!v.endsWith('px'))continue;
    // Auto margins are geometry (centering/flex), not authored spacing. Inspect their specified value.

@@ -140,6 +140,10 @@
   function dailyPaint() {
     const d = D.challenge(), seconds = Math.max(0, Math.floor((d.next-Date.now())/1000));
     const countdown = [Math.floor(seconds/3600), Math.floor(seconds/60)%60, seconds%60].map(x=>String(x).padStart(2,'0')).join(':');
+    if (dailyCard.classList.contains('menu-row')) {
+      dailyCard.querySelector('small').textContent = GAME_NAMES()[d.game]+' · Next in '+countdown;
+      return;
+    }
     dailyCard.innerHTML = `<h3 class="name">Daily challenge</h3><div>${GAME_NAMES()[d.game]}</div><p class="desc">Same seed. Same level. +25 local cores for finishing. Resets at midnight Singapore.</p><span class="play dplay">&#9654; Play today's challenge</span> <span class="dnext">Next in ${countdown}</span>`;
   }
   dailyPaint(); setInterval(dailyPaint,1000);
