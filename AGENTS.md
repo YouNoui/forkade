@@ -12,6 +12,7 @@ The owner should never have to repeat these. They come from the UX playbook (sec
 8. Every PR that touches a screen includes 390px screenshots of the changed screen plus Home and Me, taken with sample data (never real user or child data). **No screenshots, no merge**: the reviewer rejects the PR.
 9. A new screen or a changed layout needs the owner's approved 390px mock-up before any code.
 10. Buttons, cards, rows and the tab bar follow the owner-approved **Glass** button set (22 Dec 2026): `docs/design/IAMYNOUI-glass-button-set.md`. No dark outlines or hard offset shadows, no emoji or symbols as icons, one icon family per app. Mock-ups and PRs that do not use it are rejected before the owner sees them. Never put `[skip ci]` in a PR title or commit: it stops the production build.
+11. Every row, card, list item, tool and notification has its own icon or picture in a tinted tile that says what it is (owner rule, 22 Dec 2026; see "Icon tiles on every item" in `docs/design/IAMYNOUI-glass-button-set.md`). No bare text rows, no emoji, no letter-in-a-square stand-ins.
 
 Points 1, 2, 3 and 5 apply wherever the app has sign-in; the rest apply to every app, including apps with no accounts. If an older approved design conflicts with this list, this list wins: flag it and fix it, do not copy the old pattern. Keep cost low: no paid services, no CI minutes; screenshots come from a local run.
 
