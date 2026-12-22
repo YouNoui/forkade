@@ -159,6 +159,9 @@
   }
   function banner(ctx, w, h, title, sub) {
     ctx.save(); ctx.fillStyle = "rgba(4,6,14,0.72)"; ctx.fillRect(0, 0, w, h); ctx.restore();
+    const width = Math.min(w - 24, 560);
+    glowRect(ctx, "rgba(34,40,62,.86)", (w-width)/2, h/2-80, width, 188, 26);
+    glowRect(ctx, "rgba(255,255,255,.18)", (w-width)/2, h/2-80, width, 188, 26, 1);
     text(ctx, title, w / 2, h / 2 - 34, { size: 48, color: palette.cyan, align: "center" });
     if (sub) text(ctx, sub, w / 2, h / 2 + 22, { size: 18, color: palette.ink, align: "center" });
   }
@@ -692,9 +695,12 @@
       for (const q of rewards.toasts) {
         q.t += dt; const a = q.t < 0.25 ? q.t / 0.25 : q.t > 2.4 ? Math.max(0, (2.9 - q.t) / 0.5) : 1;
         ctx.save(); ctx.globalAlpha = a;
-        ctx.fillStyle = "rgba(6,5,26,0.8)"; const w = 30 + q.text.length * 10;
-        ctx.fillRect(this.W / 2 - w / 2, ty - 6, w, 32); ctx.restore();
-        ctx.save(); ctx.globalAlpha = a; text(ctx, q.text, this.W / 2, ty, { size: 17, color: q.color, align: "center" }); ctx.restore();
+        const w = 62 + q.text.length * 10, left = (this.W - w) / 2;
+        glowRect(ctx, "rgba(32,35,51,.94)", left, ty - 6, w, 32, 16);
+        glowCircle(ctx, q.color, left + 17, ty + 10, 9, 2);
+        glowCircle(ctx, q.color, left + 17, ty + 10, 4);
+        ctx.restore();
+        ctx.save(); ctx.globalAlpha = a; text(ctx, q.text, this.W / 2 + 12, ty, { size: 17, color: q.color, align: "center" }); ctx.restore();
         ty += 38;
       }
       rewards.toasts = rewards.toasts.filter(q => q.t < 2.9);
