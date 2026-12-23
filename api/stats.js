@@ -60,7 +60,8 @@ module.exports = async function handler(req, res) {
       const q = new URL(req.url, "http://x").searchParams;
       const auth=await Security.owner(req,R);if(auth!==200)return send(res,auth,{error:auth===429?'Too many wrong keys. Try again in ten minutes.':'Wrong key.'});
       const value=q.get('days')??'30';if(!/^[1-9][0-9]?$/.test(value)||Number(value)>90)return send(res,400,{error:'Choose 1–90 days.'});const n=Number(value);
-      const days = []; for (let i = n - 1; i >= 0; i--) { const t = new Date(); t.setUTCDate(t.getUTCDate() - i); days.push(day(t)); }
+      const overview = q.get('overview') === '1', now = Date.now();
+      const days = []; for (let i = (overview ? Math.max(n,30) : n) - 1; i >= 0; i--) { const t = new Date(now); t.setUTCDate(t.getUTCDate() - i); days.push(day(t)); }
       const out = await R(days.flatMap(d => [["GET", `st:${d}:visits`], ["PFCOUNT", `st:${d}:uv`], ["HGETALL", `st:${d}:plays`]]));
       const rows = days.map((d, i) => {
         const flat = out[i * 3 + 2] || [], plays = {};
@@ -69,6 +70,17 @@ module.exports = async function handler(req, res) {
       });
       const abData=await R(days.flatMap(d=>['A','B'].flatMap(b=>[['GET',`st:${d}:ab:${b}:visits`],['HGETALL',`st:${d}:ab:${b}:plays`],['PFCOUNT',`st:${d}:ab:${b}:first`],['PFCOUNT',`st:${d}:ab:${b}:returnDay1`]])));
       rows.forEach((row,i)=>{row.buckets={};['A','B'].forEach((b,j)=>{const k=i*8+j*4,flat=abData[k+1]||[],plays={};for(let n=0;n<flat.length;n+=2)plays[flat[n]]=Number(flat[n+1]);row.buckets[b]={visits:Number(abData[k]||0),plays,first:Number(abData[k+2]||0),returnDay1:Number(abData[k+3]||0)};});});
+      if (overview) {
+        const counts = await require('../lib/owner-counts').ownerCounts(R, require('./leaderboard').rankedGames, rows, now);
+        const selected = rows.slice(-n);
+        const period = selected.reduce((total, row) => {
+          total.visits += row.visits;
+          total.visitors += row.visitors;
+          total.starts += Object.values(row.plays).reduce((a,b)=>a+b,0);
+          return total;
+        }, {visits:0,visitors:0,starts:0});
+        return send(res, 200, { days: selected, rankedPlayers: counts.devices, counts, period });
+      }
       const [players] = await R([["HLEN", "lb:names"]]);
       return send(res, 200, { days: rows, rankedPlayers: players || 0 });
     }

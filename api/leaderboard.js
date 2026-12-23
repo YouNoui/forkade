@@ -247,3 +247,5 @@ async function saveReplay(R,pid,date,score,replay,name,game='rumble'){
  const friend=crypto.randomBytes(12).toString('hex');await R([['SET',key,JSON.stringify({score,...replay,name,friend}),'EX',String(ttl)],['SET','rumble:friend:'+friend,JSON.stringify({key,pid,date,game}),'EX',String(ttl)]]);return friend;
 }
 module.exports.redis=redis;module.exports.ownerOk=ownerOk;module.exports.auditModeration=auditModeration;
+
+module.exports.rankedGames = Object.keys(CAPS);

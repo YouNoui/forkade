@@ -34,7 +34,12 @@
 
 :root{--base:#0b0a10;--panel:#15131d;--panel2:#1d1a28;--text:#f1f3ff;--muted:#9a9fc4;--brand:#22e1ff;--pop:#ffd84d;--ink:#14121a;--line:rgba(150,156,190,.32);--danger:#ff5a6e;--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
 body{background:var(--base);color:var(--text)}*{box-sizing:border-box}a{color:var(--brand)}main{padding-bottom:calc(var(--s1) * 20)}button{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none;transition:transform 150ms var(--ease-out)}button:active{transform:scale(.97)}button.primary,#go{background:var(--pop);color:var(--ink);box-shadow:3px 3px 0 var(--brand)}button[aria-pressed=true]{border:2px solid var(--brand);color:var(--brand)}nav{display:flex;gap:var(--s2);margin:var(--s4) 0}nav button{flex:1;padding:var(--s2);min-width:0}label{display:block;margin:var(--s3) 0}input,select,textarea{display:block;width:100%;min-height:44px;color:var(--text);background:var(--panel2);border:1px solid var(--line);font:inherit;padding:var(--s2);border-radius:var(--r-md)}input[type=checkbox]{width:22px;min-height:22px;display:inline-block;vertical-align:middle}fieldset{border:1px solid var(--line);border-radius:var(--r-lg);margin:var(--s3) 0;padding:var(--s3)}summary{min-height:44px;cursor:pointer;padding:var(--s3) 0}.promo-row{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4);margin:var(--s3) 0;overflow-wrap:anywhere}.promo-row p{line-height:1.45}.actions{display:flex;flex-wrap:wrap;gap:var(--s2)}.danger{color:var(--danger)}#promo-list{min-height:180px}#admin-msg,#promo-admin-msg{min-height:44px;color:var(--pop)}dialog{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:var(--s5);width:min(100%,520px);max-height:90dvh;margin:auto auto 0;animation:sheet-in 250ms var(--ease-drawer)}dialog::backdrop{background:rgba(0,0,0,.7)}@keyframes sheet-in{from{transform:translateY(15px) scale(.95);opacity:0}}:focus-visible{outline:2px solid var(--brand);outline-offset:3px}[hidden]{display:none!important}.sub{line-height:1.45}.card{background:var(--panel);border-color:var(--line)}.row{margin-top:var(--s4)}.row input{flex:1;min-width:0}.row select{width:auto}#key{width:100%;min-width:min(100%,240px)}.sticky-save{position:sticky;bottom:0;background:var(--base);padding:var(--s3) 0}#promo-save{width:100%}@media(min-width:600px){.sticky-save{position:static}#promo-save{width:auto}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-shadow:none}</style><link rel="stylesheet" href="/ui.css">
+body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-shadow:none}#tab-stats .cards{grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr))}
+#tab-stats .card{background:linear-gradient(145deg,#302741,#191625);border:1px solid #ffffff24;box-shadow:inset 0 1px #ffffff18,0 5px 12px #0002;border-radius:16px;padding:14px}
+#tab-stats .card i{display:grid;place-items:center;font-style:normal;width:36px;height:36px;background:#ffffff15;border-radius:10px;margin-bottom:8px}
+#tab-stats .card small{display:block;color:#c5bed3;margin-top:6px;font-size:12px}
+#count-time{margin:14px 0;font-size:14px}
+</style><link rel="stylesheet" href="/ui.css">
 </head><body><main>
 <h1>FORKADE admin</h1>
 <div class="sub">Younes Noui · hello@iamynoui.com · Owner only</div><a href="/">← Arcade</a>
@@ -44,12 +49,18 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
   <button class="btn btn-pop" id="go">Unlock</button><button class="btn" id="lock" hidden>Lock</button> <span id="msg"></span>
 </div>
 <div id="out" hidden><nav aria-label="Admin sections"><button class="btn" data-tab="stats" aria-pressed="true">Stats</button><button class="btn" data-tab="moderation" aria-pressed="false">Moderation</button><button class="btn" data-tab="promo" aria-pressed="false">Promo codes</button></nav><section id="tab-stats">
+  <div id="count-time" role="status"></div>
+  <div class="cards" id="period-counts"></div>
   <div class="cards">
-    <div class="card"><b id="c-visits">0</b><span>visits</span></div>
-    <div class="card"><b id="c-visitors">0</b><span>visitors (sum of daily uniques)</span></div>
-    <div class="card"><b id="c-plays">0</b><span>games started</span></div>
-    <div class="card"><b id="c-players">0</b><span>players on the rankings</span></div>
+    <div class="card"><i aria-hidden="true">👀</i><b id="c-visits">0</b><span>visits · usage counts enabled</span></div>
+    <div class="card"><i aria-hidden="true">📊</i><b id="c-visitors">0</b><span>approximate daily visitors added together</span></div>
+    <div class="card"><i aria-hidden="true">🕹️</i><b id="c-plays">0</b><span>games started · usage counts enabled</span></div>
+    <div class="card"><i aria-hidden="true">🎮</i><b id="c-players">0</b><span>distinct ranked devices · all time</span></div>
   </div>
+  <details><summary>Ranked scores by game</summary>
+    <p>Only the best score per device is kept on each board. Daily, 7-day and 30-day submission totals are unavailable.</p>
+    <div class="cards" id="best-counts"></div>
+  </details>
   <h2>Visitors per day</h2><div class="chart" id="chart"></div>
   <h2>Layout experiment</h2><p class="note">Anonymous A/B groups only. Day-1 return is an approximate, device-reported share of first-counted visitors returning the next Singapore day. No persistent server identifier. Cleared storage, shared networks and missed events affect accuracy. Today’s cohort is not complete.</p><div id="ab-report"></div>
   <h2>Plays per game</h2><div class="bars" id="bars"></div>
@@ -73,15 +84,16 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
   async function bounded(url,options={}){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),7000);try{return await fetch(url,{...options,signal:ctl.signal});}catch(e){throw Error(e.name==='AbortError'?'Request timed out. Try again.':'Connection failed. Try again.');}finally{clearTimeout(timer);}}
   async function load() {
     const epoch=adminEpoch; const key = $("key").value.trim(); if (!key) { $("msg").textContent = "Enter your stats key."; return; }
-    $("msg").textContent = "Loading… (up to 7 seconds)";$("go").disabled=true;$("out").setAttribute("aria-busy","true");
+    $("msg").textContent = "Loading… (up to 7 seconds)";$("go").disabled=true;if(!$("out").hidden)$("go").textContent="Refreshing…";$("out").setAttribute("aria-busy","true");
     try {
-      const r = await bounded(`${api}?days=${$("days").value}`,{headers:{"X-Stats-Key":key}});
+      const r = await bounded(`${api}?days=${$("days").value}&overview=1`,{headers:{"X-Stats-Key":key}});
       const d = await r.json(); if(epoch!==adminEpoch)return; if (!r.ok) throw new Error(d.error || "Couldn't load stats.");
       try { sessionStorage.setItem("forkade-stats-key", key); } catch (_) {}
-      const sum = (f) => d.days.reduce((a, x) => a + f(x), 0), plays = {};
+      const plays = {};
+      if(d.counts) showOwnerCounts(d.counts);
       d.days.forEach(x => Object.entries(x.plays).forEach(([g, n]) => plays[g] = (plays[g] || 0) + n));
-      $("c-visits").textContent = sum(x => x.visits); $("c-visitors").textContent = sum(x => x.visitors);
-      $("c-plays").textContent = Object.values(plays).reduce((a, b) => a + b, 0); $("c-players").textContent = d.rankedPlayers;
+      $("c-visits").textContent = d.period.visits; $("c-visitors").textContent = d.period.visitors;
+      $("c-plays").textContent = d.period.starts; $("c-players").textContent = d.rankedPlayers;
       const max = Math.max(1, ...d.days.map(x => x.visitors));
       $("chart").innerHTML = d.days.map(x => `<div style="height:${x.visitors / max * 100}%" data-t="${x.day}: ${x.visitors}"></div>`).join("");
       const pmax = Math.max(1, ...Object.values(plays));
@@ -95,7 +107,7 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
         return '<p><b>Group '+b+'</b> · '+plays+' plays · Day-1 return: '+rate+' ('+returned+' returns / '+first+' first-counted visitors)</p>';}).join('');
       $("out").hidden = false; $("lock").hidden=false; $("go").textContent="Refresh"; $("go").classList.remove("btn-pop"); $("msg").textContent = "";
       loadReports(key);loadForges(key);
-    } catch (err) { $("out").hidden=true; $("go").classList.add("btn-pop"); $("msg").textContent = err.message; } finally {$("go").disabled=false;$("out").removeAttribute("aria-busy");}
+    } catch (err) { $("out").hidden=true; $("go").classList.add("btn-pop"); $("msg").textContent = err.message; } finally {$("go").textContent=$("out").hidden?"Unlock":"Refresh";$("go").disabled=false;$("out").removeAttribute("aria-busy");}
   }
   const lbApi = api.replace("/api/stats", "/api/leaderboard");
   const escH = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
