@@ -30,8 +30,8 @@
   F.rewards.listeners.push(paintMachine);paintMachine();addEventListener('storage',paintMachine);
   const settings = document.createElement('div'); settings.className = 'modal'; settings.id = 'settings'; settings.hidden = true;
   settings.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-    <button class="x btn" id="close-settings" aria-label="Close settings">×</button><h2 id="settings-title">Settings</h2>
-    <p class="hint">Your progress and settings stay on this device. No cookies, ads or third-party trackers. Only Post shares a nickname and score, plus a Rumble replay; only Publish shares Forge presets.</p>
+    <button class="x btn" id="close-settings" aria-label="Close settings">×</button><h2 id="settings-title">Settings</h2><div data-world-row=""></div>
+    <p class="hint">Your progress and settings stay on this device. No tracking cookies, ads or third-party trackers. Only Post shares a nickname and score, plus a Rumble replay; only Publish shares Forge presets.</p>
     <label class="nick">Nickname <input id="playername" maxlength="14" placeholder="ECHO" autocomplete="nickname" spellcheck="false"></label>
     <label><input type="checkbox" data-setting="vibration"> Vibration</label>
     <label><input type="checkbox" data-setting="mute"> Mute sound</label>

@@ -58,7 +58,7 @@ dialog{max-width:min(440px,calc(100vw - 28px));background:var(--panel);color:var
   @media (prefers-reduced-motion:reduce){ ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*){animation:none !important;} }
 </style>
 <link rel="stylesheet" href="/ui.css">
-</head>
+<link href="/world.css" rel="stylesheet"><script src="/world.js" defer></script></head>
 <body>
 <header>
   <h1>Playground</h1>
@@ -212,5 +212,5 @@ document.getElementById("download").addEventListener("click", () => {
   say("Downloaded " + name + ". Next: press ⇧ Submit to FORKADE to add it to the arcade.");
 });
 </script>
-</body>
+<footer><div data-world-row=""></div></footer></body>
 </html>
