@@ -2,12 +2,13 @@
 (() => {
   'use strict';
   const F = (()=>{try{return parent.Forkade;}catch{return null;}})();
+  const tr=(key,params)=>ArcadeText.t(key.includes('.')?key:'arena.'+key,params);
   F?.sfx.bindGestures?.(window);
   const scene = new THREE.Scene(); scene.background=new THREE.Color('#101d2c');scene.fog=new THREE.Fog('#101d2c',55,135);
   const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
   let renderer;
   try {renderer=new THREE.WebGLRenderer({antialias:true});} catch (_) {
-    document.getElementById('notice').textContent='3D needs WebGL. Try another browser or play a 2D game from the menu.';return;
+    document.getElementById('notice').textContent=tr('webgl');return;
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
   scene.add(new THREE.AmbientLight(0x8175bb,.65));const sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(12,30,15);scene.add(sun);
@@ -56,7 +57,7 @@
   function fx(){state.fxSeed=(Math.imul(state.fxSeed,1664525)+1013904223)>>>0;return state.fxSeed/4294967296;}
   function reset(){
     state={x:0,z:0,yaw:0,score:0,time:90,cool:0,pulse:0,hp:buildings.map(b=>b.floors),chunks:[],done:false,elapsed:0,destroyed:0,goal:false,power:0,reactorHp:0,reactorStarted:false,reactorWon:false,fxSeed:F?.board.seed||7919,combo:0,bestCombo:0,comboTime:0};
-    frames=[];energy=1;hitStop=0;music=0;note=0;paused=false;banner.hidden=true;notice.textContent='Move close to a building. Tap STOMP. Clear the city before time runs out!';
+    frames=[];energy=1;hitStop=0;music=0;note=0;paused=false;banner.hidden=true;notice.textContent=tr('city');
     if(started)parent.postMessage({t:'forkade-run-start',id:'rampage'},'*');started=true;sync();
   }
   function snapshot(){return JSON.parse(JSON.stringify(state));}
@@ -76,19 +77,19 @@
       }
     });
     if(state.reactorHp>0&&Math.hypot(state.x,state.z)<7){state.reactorHp--;hit++;state.score+=100;if(!state.reactorHp){state.reactorWon=true;state.score+=1200;state.power=8;sound('win');}}
-    state.chunks=state.chunks.slice(-144);sync();if(hit)notice.textContent=`${hit} target${hit===1?'':'s'} hit! +${state.score-before} points`;
-    else notice.textContent='Get closer — the cyan ring shows stomp range.';
+    state.chunks=state.chunks.slice(-144);sync();if(hit)notice.textContent=tr('hit',{n:hit,points:state.score-before});
+    else notice.textContent=tr('closer');
     if(state.hp.every(n=>n===0)){state.score+=Math.floor(state.time)*30;finish();}
   }
   function finish(){
     if(state.done)return;state.done=true;banner.hidden=false;
-    document.getElementById('result').textContent='City score '+state.score;document.getElementById('summary').textContent=state.destroyed+' buildings · best chain '+state.bestCombo+(state.reactorWon?' · reactor cracked':'');
+    document.getElementById('result').textContent=tr('score',{n:state.score});document.getElementById('summary').textContent=tr('summary',{n:state.destroyed,chain:state.bestCombo})+(state.reactorWon?' · '+tr('cracked'):'');
     const best=F?.scores.submit('rampage',state.score)||false;
     parent.postMessage({t:'forkade-score',id:'rampage',score:state.score,best},'*');sound('win');
   }
   function step(dt){
     if(state.done)return;state.elapsed+=dt;state.power=Math.max(0,state.power-dt);state.comboTime=Math.max(0,state.comboTime-dt);
-    if(state.elapsed>=30&&!state.reactorStarted){state.reactorStarted=true;state.reactorHp=6;notice.textContent='REACTOR ONLINE · six stomps at the crossroads!';sound('win');}
+    if(state.elapsed>=30&&!state.reactorStarted){state.reactorStarted=true;state.reactorHp=6;notice.textContent=tr('reactor');sound('win');}
     music-=dt;if(music<=0){music=.34;try{F?.sfx._tone(130.81*Math.pow(2,[0,3,7,12,7,10,3,7][note++%8]/12),.13,'triangle',.045)}catch{}}
 
     state.time=Math.max(0,state.time-dt);state.cool=Math.max(0,state.cool-dt);state.pulse=Math.max(0,state.pulse-dt*3);
@@ -109,8 +110,8 @@
     ring.position.set(state.x,.03,state.z);ring.material.opacity=F?.settings.reduceMotion ? .35 : .25+state.pulse*.3;
     chunkMeshes.forEach((m,i)=>{const c=state.chunks[i];m.visible=!!c&&!F?.settings.reduceMotion;if(c){m.position.set(c.x,c.y,c.z);m.rotation.set(c.rot,c.rot,0);m.scale.set(.45,.45,.45);m.material=mats[c.mat];}});
     camera.position.set(state.x+13,26,state.z+23);camera.lookAt(state.x,0,state.z);
-    hud.textContent=`${state.score} PTS · ${Math.ceil(state.time)}s${paused?' · PAUSED':''}`;
-    document.getElementById('goal').textContent=state.power>0?'Power stomp '+state.power.toFixed(1)+'s':state.reactorHp>0?'Reactor '+state.reactorHp+'/6 · CROSSROADS':state.goal?'5 BUILDINGS ✓ +600':'Goal '+Math.min(5,state.destroyed)+'/5 BUILDINGS · +600';
+    hud.textContent=tr('hud',{score:state.score,time:Math.ceil(state.time)})+(paused?' · '+tr('hud.pause'):'');
+    document.getElementById('goal').textContent=state.power>0?tr('power',{n:+state.power.toFixed(1)}):state.reactorHp>0?tr('cross',{n:state.reactorHp}):tr('buildings',{n:Math.min(5,state.destroyed)})+(state.goal?' ✓':'');
     document.getElementById('energy').style.width=energy*100+'%';renderer.render(scene,camera);
   }
   let last=performance.now(),acc=0;
@@ -127,7 +128,7 @@
   }
   const back=()=>parent!==window?parent.postMessage('neon-3d-back','*'):location.assign('../');
   document.getElementById('back').onclick=back;document.getElementById('retry').onclick=reset;
-  document.getElementById('pause').onclick=()=>{paused=!paused;};
+  document.getElementById('pause').onclick=e=>{paused=!paused;e.currentTarget.removeAttribute('aria-labelledby');e.currentTarget.setAttribute('aria-label',tr(paused?'sky.resume':'sky.pause'));};
   document.getElementById('settings').onclick=()=>parent.postMessage({t:'forkade-settings-open'},'*');
   addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape')back();if(e.code==='KeyP')paused=!paused;if(e.code==='Enter'&&state.done)reset();});
   addEventListener('keyup',e=>{keys[e.code]=false;});addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false);stick.id=null;stick.x=stick.y=0;buttons.stomp=buttons.rewind=false;});

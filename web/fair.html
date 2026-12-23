@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0a10">
-<title>Fair play - FORKADE</title>
+<title>Forkade</title>
 <meta name="description" content="Same rules for everyone. No hidden difficulty or ads. Disclosed gift and prize-machine chances. Every reward number in FORKADE, read straight from the game code.">
 <link rel="icon" href="icons/icon-192.png">
 <style>
@@ -44,53 +44,80 @@
   .scroll{overflow-x:auto;mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent);padding-inline:var(--s2);}
 </style>
 <link rel="stylesheet" href="/ui.css">
-</head>
+<style>
+  main {min-width:0;max-width:min(100%,50rem);margin-inline:auto}
+  main td,main th {text-align:start;letter-spacing:normal}
+  main .n {text-align:end;direction:ltr;unicode-bidi:isolate}
+  #daily {overflow-wrap:anywhere}
+  html[dir=rtl] ul.never li {padding-inline:var(--s6) 0}
+  html[dir=rtl] ul.never li::before {left:auto;right:4px}
+  ul.never li::before {content:"✓"}
+  @media(max-width:540px){
+    #skins th,#skins td,#earn th, #earn td, #badges th, #badges td {padding-inline:3px}
+    #earn tr {display:grid;grid-template-columns:1fr auto}
+    #earn td:nth-child(2),#earn th:nth-child(2){grid-column:1/-1;grid-row:2}
+    #earn td:first-child {font-weight:700}
+    #earn td:first-child,#earn td:last-child {border-bottom:0}
+    #badges {font-size:var(--t-xs)}
+    #badges td:not(:first-child){direction:ltr;text-align:end}
+    #badges th:not(:first-child){text-align:end}
+  }
+</style>
+<link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script><script>document.title=ArcadeText.t('menu.fair')+' · Forkade';</script></head>
 <body>
 <main>
-<a class="back" href="index.html">&larr; Back to the arcade</a>
-<div class="eyebrow">FAIR PLAY</div>
-<h1>Same rules for everyone.</h1>
-<p class="lead">Lots of free games quietly change the rules on you. FORKADE doesn't. Every number below is read live from the game's own code, so this page can't say one thing while the game does another. The code is open: <a href="https://github.com/YouNoui/forkade/blob/main/web/engine.js" target="_blank" rel="noopener noreferrer">check it yourself</a>.</p>
-
-<h2>What FORKADE never does</h2>
+<a class="back" href="index.html"><arcade-label msg="docs.back"></arcade-label></a>
+<div class="eyebrow"><arcade-label msg="menu.fair"></arcade-label></div>
+<h1><arcade-label msg="fair.title"></arcade-label></h1>
+<p class="lead"><arcade-label msg="fair.lead"></arcade-label> <a href="https://github.com/YouNoui/forkade/blob/main/web/engine.js" target="_blank" rel="noopener noreferrer"><arcade-label msg="fair.code"></arcade-label></a></p>
+<h2><arcade-label msg="fair.play"></arcade-label></h2>
 <ul class="never">
-  <li>Rampage 3D: five demolished buildings give +600 once; every third building grants six seconds of Power Stomp. The reactor opens after 30 seconds: six hits at +100, then +1,200 and eight seconds of power.</li>
-  <li>Tower Wrecker: every third shot is a Core Ball that pierces steel. Destroying 20 blocks in a level gives +200 once.</li>
-  <li>Glass City: every five smashed walls grant one non-stacking shield; eight walls award +300 once per run. A vault wall is scheduled every 120 seconds and gives +500 when smashed.</li>
-  <li>ECHO Trail: every fifth orb is a comet worth 30 points and four seconds of slower glide; ten orbs give +100 once per run. Edges wrap.</li>
-  <li>Driftstorm: six rock kills grant eight seconds of Twin Shot; twelve kills award +200 once. Every 120 seconds a twelve-hit guardian comet appears if none remains, worth +400 plus its normal 15 points. At most 96 rocks and 96 shots are active.</li>
-  <li>Prism Stacks: every fifth dropped shard pulses a 3×3 area for 15 points per orb. Clearing 24 orbs gives +200 once per run. Original 2–5-cell shards use a 12×16 well.</li>
-  <li><b>No hidden difficulty.</b> Levels don't quietly get easier or harder depending on how often you lose. Random levels use plain randomness, and Demolition Chain awards +150 for destroying 12 blocks at each site and only deals levels it has checked can be solved.</li>
-  <li><b>Disclosed prize machine.</b> Optional spins use local cores only. Chances are shown before spinning; duplicate refunds and the re-roll guarantee are listed below.</li>
-  <li><b>No ads and no paid boosts.</b> Cores can't be bought, and no game is easier for people who pay.</li>
+  <li><arcade-label msg="fair.difficulty"></arcade-label></li>
+  <li><arcade-label msg="fair.spins"></arcade-label></li>
+  <li><arcade-label msg="fair.ads"></arcade-label></li>
   <li id="ab-rule"></li>
-  <li><b>Daily round bonuses are limited.</b> The full, half and quarter rates below apply only to round cores, never to other rewards.</li>
-  <li><b>No made-up numbers.</b> The cores you see after a round are exactly what you earned, line by line.</li>
-  <li><b>No phone details.</b> FORKADE doesn't read your phone model, screen brightness, internet speed, photos or contacts. The only thing sent is an anonymous &ldquo;visit&rdquo; or &ldquo;play&rdquo; count (you can switch it off in Settings) and scores you choose to Post. <a href="privacy.html">Privacy</a></li>
+  <li class="online"><arcade-label msg="fair.privacy"></arcade-label> <a href="privacy.html"><arcade-label msg="gallery.data"></arcade-label></a></li>
 </ul>
-
-<h2>How you earn cores</h2>
-<div class="scroll"><table id="earn"><thead><tr><th>WHEN</th><th>RULE</th><th style="text-align:right">CORES</th></tr></thead><tbody></tbody></table></div>
-<p class="note" id="rankrule"></p>
-
-<h2>Badge goals</h2>
-<p>Reach the score once to earn the badge for that game.</p>
-<div class="scroll"><table id="badges"><thead><tr><th>GAME</th><th style="text-align:right" id="t0"></th><th style="text-align:right" id="t1"></th><th style="text-align:right" id="t2"></th></tr></thead><tbody></tbody></table></div>
-
-<h2>Skins</h2>
-<p>Seven fixed-price skins and six machine-only skins, paid with local cores only. Every skin looks the same for everyone and changes nothing in the games. Six skins are machine-only.</p>
-<div class="scroll"><table id="skins"><thead><tr><th>SKIN</th><th style="text-align:right">PRICE</th></tr></thead><tbody></tbody></table></div>
-
-<h2>Daily challenge</h2>
+<h2><arcade-label msg="fair.earn"></arcade-label></h2>
+<div class="scroll"><table id="earn"><thead><tr><th><arcade-label msg="fair.when"></arcade-label></th><th><arcade-label msg="fair.rule"></arcade-label></th><th><arcade-label msg="fair.cores"></arcade-label></th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="rankrule"><arcade-label msg="fair.rank"></arcade-label></p>
+<h2><arcade-label msg="fair.goals"></arcade-label></h2>
+<p><arcade-label msg="fair.reach"></arcade-label></p>
+<div class="scroll"><table id="badges"><thead><tr><th><arcade-label msg="settings.game"></arcade-label></th><th id="t0"></th><th id="t1"></th><th id="t2"></th></tr></thead><tbody></tbody></table></div>
+<h2><arcade-label msg="admin.skins"></arcade-label></h2>
+<p><arcade-label msg="fair.skins"></arcade-label></p>
+<div class="scroll"><table id="skins"><thead><tr><th><arcade-label msg="fair.skin"></arcade-label></th><th><arcade-label msg="fair.price"></arcade-label></th></tr></thead><tbody></tbody></table></div>
+<h2><arcade-label msg="daily.title"></arcade-label></h2>
 <p id="daily"></p>
-
-<h2 id="chances">Chances and timers</h2><div id="gift-rules"></div><div id="machine-rules"></div><div id="assist-rules"></div><div id="bonus-rules"></div><p id="percent-rule"></p>
-<h2>Rankings</h2>
-<p>Posting scores is optional: only Post sends your nickname and score. Online rounds start an anonymous timing token. Anonymous visit/play counts are on by default; switch them off in Settings. The server checks that each score came from a real round of the right length, holds impossible jumps for review, and hides a nickname as &ldquo;Player&rdquo; after 3 reports. Your local cores, badges and skins never depend on the rankings. <a href="guidelines.html">Community rules</a></p>
-
-<p style="margin-top:var(--s5)"><a class="cta" href="index.html">&#9654; Play</a></p>
-<section class="box"><h2>Echo 3D sky islands</h2><p>Each core is worth 10 points. Collecting five adds 30 points once per run; reaching the final island adds 100. Every fifth island grants a four-second jump boost. Island eight grants one fall rescue. Moving islands begin after island five. Rewind restores cores, bonuses, boosts and the rescue.</p></section><section class="box"><h2>Core Match crystal garden</h2><p>Four successful swaps charge an Echo Pulse: +2 moves and +100 points. A double cascade adds +120 once per level. Both bonuses rewind with the board. Invalid swaps cost no moves. Six distinct core symbols remain available in colour-blind mode.</p></section><section id="rumble-rules" class="box"><h2>Echo Rumble and Forge</h2><p>48 free avatar choices; three local replay allies; up to three real posted ghosts from today's board. Missing ghosts are never invented. Seven stage types and three bosses. Default runs last 90 seconds, with 20-second mutations and 600-tick chaos events. Three same-colour sparks add 150 points. A combo of 10 adds 100 points.</p><p>Ranked score cap: 100,000. Rate screening: 1,200 points/second, plus full input replay validation. Replay cap: 256 KiB and 18,000 operations for Rumble 2 (12,000 for legacy replays), stored for up to three days only after Post. Rumble badge goals: 500 / 1,500 / 3,000. Normal round-core and daily bonus rules apply; daily completion +25 and top-ten +75 remain once per date across the arcade.</p><p>Forge: five publishes per device/day, six-character codes, 90-day expiry. Three stage slots; gravity 0.6–1.4, speed/size 0.7–1.3, 4–16 enemies, four palettes, 15–30 seconds per mutation and a 30-second final boss. Forge practice gives no cores, badges or rankings. Weekly play counts require a start token and ten seconds before counting, once per token; they are not unique people. Up to 20 trending forges; counts expire after 14 days. Three different reports hide a Forge pending review; one report per 20 seconds. Sharing requests are limited to 60/minute per network hash.</p></section><section class="box"><h2>Echo Rumble 2 · Echo Road</h2><p>Four starter heroes are free. Each completed run earns floor((seconds played + 3 × enemies defeated + 60 for a win) × difficulty XP multiplier), at least 1 XP. Forge practice earns none. Every 120 XP grants a level reward; after the named rewards, each level grants 25 cores. Mastery gains one level per 300 hero XP. Progress is local, editable and not proof of ranked honesty.</p><div id="echo-road-rules"></div><p>Each hero has 2 gadget uses per stage, a hit-charged super and a dash. Echoes replay abilities. Choose one of three seeded upgrades after each stage. Insane unlocks locally by winning Hard. Assist is Normal only and cannot Post. Normal, Hard, Insane and weekly Nightmare rankings are separate. Weekly Nightmare changes at Singapore Monday midnight. Friend ghosts require explicit Post and expire after three days. Private live co-op is not enabled; no voice or free-text chat.</p></section><nav class="docs"><a href="fair.html">Fair play</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="guidelines.html">Community rules</a> &middot; <a href="delete.html">Delete my data</a></nav>
-<p>Promo codes: Younes gives some players codes for cores or cosmetics. They never change rankings or scores.</p><section><h2>Play with a friend</h2><p>Optional live ECHO RUMBLE rooms hold 2–4 friends. We send bounded game inputs, fixed emote IDs, a preset nickname and the room code through our Cloudflare service. Share links only with friends; anyone with the link can join. All room state is deleted after 30 minutes idle. No typed chat, voice, cookies or player IDs. Shared runs use Volt on Normal, select the first seeded upgrade, and earn no rankings, Road XP or cores. Fork and rewind remain solo controls. Limits: 500 rooms and 5 million messages per Singapore day; 20 inputs per second per player. If co-op rests, you can always play solo.</p></section></main>
+<h2 id="chances"><arcade-label msg="fair.odds"></arcade-label></h2>
+<div id="gift-rules"></div>
+<div id="machine-rules"><p id="machine-info"></p><table><thead><tr><th><arcade-label msg="fair.owned"></arcade-label></th><th><arcade-label msg="fair.chance"></arcade-label></th></tr></thead><tbody></tbody></table></div>
+<div id="assist-rules"><h3><arcade-label msg="settings.assist"></arcade-label></h3><p><arcade-label msg="fair.assist"></arcade-label></p><ul></ul></div>
+<div id="bonus-rules"><h3><arcade-label msg="fair.bonuses"></arcade-label></h3><p></p></div>
+<p id="percent-rule" class="online"></p>
+<section class="online"><h2><arcade-label msg="menu.ranks"></arcade-label></h2><p><arcade-label msg="fair.ranks"></arcade-label> <a href="guidelines.html"><arcade-label msg="gallery.rules"></arcade-label></a></p></section>
+<p style="margin-top:var(--s5)"><a class="cta" href="index.html">&#9654; <arcade-label msg="gallery.play"></arcade-label></a></p>
+<section class="box"><h2>Rampage 3D</h2><p><arcade-label msg="fair.rampage"></arcade-label></p></section>
+<section class="box"><h2>Tower Wrecker</h2><p><arcade-label msg="fair.wrecker"></arcade-label></p></section>
+<section class="box"><h2>Glass City</h2><p><arcade-label msg="fair.glass"></arcade-label></p></section>
+<section class="box"><h2>Echo Trail</h2><p><arcade-label msg="fair.trail"></arcade-label></p></section>
+<section class="box"><h2>Driftstorm</h2><p><arcade-label msg="fair.drift"></arcade-label></p></section>
+<section class="box"><h2>Prism Stacks</h2><p><arcade-label msg="fair.prism"></arcade-label></p></section>
+<section class="box"><h2>Echo 3D</h2><p><arcade-label msg="fair.islands"></arcade-label></p></section>
+<section class="box"><h2>Core Match</h2><p><arcade-label msg="fair.match"></arcade-label></p></section>
+<section id="rumble-rules" class="box">
+  <h2>Echo Rumble · Forge</h2>
+  <div class="online"><p><arcade-label msg="fair.rumble"></arcade-label></p><p><arcade-label msg="fair.cap"></arcade-label></p><p id="forge-rules"></p><p><arcade-label msg="fair.counts"></arcade-label></p></div>
+  <h2>Echo Rumble 2 · Echo Road</h2>
+  <p><arcade-label msg="fair.road"></arcade-label></p>
+  <div id="echo-road-rules"></div>
+  <p><arcade-label msg="fair.hero"></arcade-label></p>
+  <p class="online"><arcade-label msg="fair.boards"></arcade-label></p>
+</section>
+<nav class="docs"><a href="fair.html"><arcade-label msg="menu.fair"></arcade-label></a> · <a href="terms.html"><arcade-label msg="gallery.terms"></arcade-label></a> · <a href="privacy.html"><arcade-label msg="gallery.data"></arcade-label></a> · <a href="guidelines.html"><arcade-label msg="gallery.rules"></arcade-label></a> · <a href="delete.html"><arcade-label msg="gallery.delete"></arcade-label></a></nav>
+<p class="online"><arcade-label msg="fair.codes"></arcade-label></p>
+<section class="online"><h2><arcade-label msg="fair.friend"></arcade-label></h2><p><arcade-label msg="fair.room"></arcade-label></p><p><arcade-label msg="fair.coop"></arcade-label></p></section>
+</main>
 <script src="rumble-v2-rules.js"></script><script src="daily.js"></script>
 <script src="settings.js"></script>
 <script src="policy.js"></script>
@@ -107,40 +134,70 @@
 <script src="games/demo.js"></script>
 <script src="games/match.js"></script>
 <script>
-{const host=document.getElementById('echo-road-rules');for(const r of RumbleV2Rules.road){const p=document.createElement('p');p.textContent='Level '+r.level+' · '+r.xp+' XP: '+r.name;host.append(p);}for(const [id,d]of Object.entries(RumbleV2Rules.difficulties)){const p=document.createElement('p');p.textContent=d.name+': enemy health ×'+d.health+', movement ×'+d.speed+', hit damage '+d.damage+', XP ×'+d.xp;host.append(p);}}
-// Everything below comes from the same objects the games use (engine.js), not from copy written by hand.
-(function () {
-  const F = window.Forkade, R = F.rewards, $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const NAMES = Object.fromEntries(F.registry.map(g => [g.id, g.meta.title]));
-  NAMES.echo3d = "Echo 3D"; NAMES.rampage = "Rampage 3D";
-  const G=F.gifts.rules;
-  $('gift-rules').innerHTML='<p>First '+G.welcomeCount+' gifts: '+G.welcome.join(', ')+' cores, each equally likely. Then '+G.regular.map(x=>x.amount+' cores ('+x.weight+'%)').join(', ')+'.</p><p>Wait after each gift: '+G.waits.map(x=>x/60+' minutes').join(', ')+', then '+G.waits.at(-1)/60+' minutes forever. Gifts do not stack; the saved deadline survives reload.</p>';
-  const M=F.machine.rules;
-  $('machine-rules').innerHTML='<p>Spin: '+M.cost+' cores. Duplicate refund: '+M.refund+'. Re-roll: '+M.rerollCost+'. The '+M.guarantee+'nd consecutive re-roll after duplicates guarantees a new skin. Ordinary re-roll chances stay at the initial spin chance; there are no ads or time-based changes. All collected: spinning stops.</p><table><thead><tr><th>Owned skins</th><th>New skin chance</th></tr></thead><tbody>'+M.odds.map((n,i)=>'<tr><td>'+(i===6?'12+':i*2+'–'+(i*2+1))+'</td><td>'+n+'%</td></tr>').join('')+'</tbody></table>';
-  $('assist-rules').innerHTML='<h3>Assist is your choice</h3><p>Off unless you choose it. Offered after three consecutive losses; also available per game in Settings. Assisted rounds earn cores but no badges or ranking posts. Daily and 3D never use assist. Choices apply next round.</p><ul>'+Object.entries(F.assistMode.rules).map(([id,knob])=>'<li>'+esc(NAMES[id]||id)+': '+knob+'</li>').join('')+'</ul>';
-  const B=F.bonus.rules;
-  $('bonus-rules').innerHTML='<h3>Daily bonus rounds</h3><p>Singapore midnight resets the counter. First '+B.full+' finished rounds: full round cores. Rounds '+(B.full+1)+'–'+B.half+': '+B.halfRate*100+'%. Rounds '+(B.half+1)+' onward: '+B.quarterRate*100+'%. Round base and final payout round to the nearest whole core. New best, badges, daily rewards, gifts and starter goal are unaffected. The wallet shows remaining full-bonus rounds when fewer than 10 remain.</p>';
-  $('percent-rule').textContent="The 'beat' percentage uses your posted weekly best and real players with a strictly lower score, divided by everyone on that board, rounded down. Ties are not beaten. Hidden below "+F.policy.socialMinimum+" players; a local unposted score never becomes social proof.";
-  $('ab-rule').textContent='We test small layout choices (like which game says Start here) using the anonymous counts only. Rules, rewards, odds and levels are the same for everyone. '+(F.experiment.rules.enabled?'Current experiment: '+F.experiment.rules.name+'; A = '+NAMES[F.experiment.rules.startHere.A]+', B = '+NAMES[F.experiment.rules.startHere.B]+'.':'No layout experiment is active.');
-  const T = R.TIERS, row = (a, b, c) => `<tr><td>${a}</td><td>${b}</td><td class="n">${c}</td></tr>`;
-  const ex = s => Math.round(Math.max(1, Math.sqrt(s) * 0.6));
-  $("earn").tBodies[0].innerHTML = [
-    row("Every finished round", `<span class="formula">&radic;score &times; 0.6</span>, at least 1. A 100 score pays ${ex(100)}, a 2,500 score pays ${ex(2500)}.`, "1+"),
-    row("New personal best", "On top of the round's cores.", "+10"),
-    ...T.map(t => row(t.name.charAt(0) + t.name.slice(1).toLowerCase() + " badge", "Once per game, when you first reach its goal (table below).", "+" + t.cores)),
-    row("Starter goal", "Try 3 different games. Once.", "+" + R.STARTER),
-    row("Daily challenge", "First finished round of the day's challenge.", "+25"),
-    row("Daily top 10", "Finish in the top 10 of a daily board, then claim it the next day.", "+75"),
-    row("Daily streak", "Opening FORKADE on day N of a streak pays 10 &times; N, capped at day 7.", "10&ndash;70"),
-  ].join("");
-  $("rankrule").innerHTML = `Your rank is <span class="formula">1 + &lfloor;&radic;(lifetime cores &divide; 25)&rfloor;</span>. Spending cores on skins never lowers it.`;
-  T.forEach((t, i) => $("t" + i).textContent = t.name);
-  $("badges").tBodies[0].innerHTML = Object.keys(R.GOALS).map(id => `<tr><td>${esc(NAMES[id] || id)}</td>${R.GOALS[id].map(v => `<td class="n">${v.toLocaleString("en")}</td>`).join("")}</tr>`).join("");
-  $("skins").tBodies[0].innerHTML = R.SKINS.map(s => `<tr><td>${esc(s.name)}</td><td class="n">${s.machineOnly ? "Machine only" : s.cost ? "&#9670; " + s.cost.toLocaleString("en") : "Free"}</td></tr>`).join("");
-  const D = window.ForkadeDaily, c = D.challenge();
-  $("daily").innerHTML = `One game a day, the same game and the same level for everyone: the level is built from the date (today's seed is <span class="formula">${esc(c.seed)}</span>). It rotates through ${D.games.map(g => esc(NAMES[g] || g)).join(", ")} and resets at midnight Singapore time.`;
+(function(){
+  const {t,number:n,lang}=ArcadeText, F=Forkade, R=F.rewards;
+  const fair=(key,values)=>t('fair.'+key,values);
+  const local=document.documentElement.hasAttribute('data-local');
+  const byId=id=>document.getElementById(id);
+  const put=(id,value)=>{byId(id).textContent=value;};
+  const list=items=>new Intl.ListFormat(lang,{type:'unit'}).format(items);
+  const add=(parent,tag,value)=>{
+    const el=document.createElement(tag);
+    if(value!==undefined)el.textContent=value;
+    parent.append(el);
+    return el;
+  };
+  function row(id,...values){
+    const tr=add(byId(id).querySelector('tbody'),'tr');
+    values.forEach(value=>add(tr,'td',value));
+    tr.lastElementChild.className='n';
+  }
+  const games=Object.fromEntries(F.registry.map(g=>[g.id,g.meta.title]));
+  Object.assign(games,{echo3d:'Echo 3D',rampage:'Rampage 3D',rumble:'Echo Rumble'});
+  const game=id=>games[id]||id;
+  const G=F.gifts.rules, M=F.machine.rules, B=F.bonus.rules;
+  add(byId('gift-rules'),'p',fair('gift',{count:G.welcomeCount,values:list(G.welcome.map(n)),
+    regular:list(G.regular.map(x=>n(x.amount)+' ('+n(x.weight)+'%)'))}));
+  add(byId('gift-rules'),'p',fair('wait',{waits:list(G.waits.map(x=>n(x/60)))}));
+  put('machine-info',fair('machine',{cost:M.cost,refund:M.refund,retry:M.rerollCost,limit:M.guarantee}));
+  M.odds.forEach((value,i)=>row('machine-rules',i===M.odds.length-1?n(i*2)+'+':n(i*2)+'–'+n(i*2+1),n(value)+'%'));
+  for(const id of Object.keys(F.assistMode.rules)){
+    const effect=({skyhop:'short',match:'moves',demo:'charge'})[id]||'slow';
+    add(byId('assist-rules').querySelector('ul'),'li',game(id)+' · '+t('settings.'+effect));
+  }
+  byId('bonus-rules').querySelector('p').textContent=fair('bonus',{
+    full:B.full,next:B.full+1,half:B.half,rate:B.halfRate*100,later:B.half+1,low:B.quarterRate*100});
+  if(local){
+    put('ab-rule',fair('local'));
+  }else{
+    const test=F.experiment.rules;
+    put('ab-rule',fair('tests')+' '+(test.enabled ? fair('live',{test:test.name,a:game(test.startHere.A),b:game(test.startHere.B)}) : fair('none')));
+    put('percent-rule',fair('percent',{min:F.policy.socialMinimum}));
+    put('forge-rules',fair('forge',{gravity:n(0.6)+'–'+n(1.4),speed:n(0.7)+'–'+n(1.3)}));
+  }
+  const earn=(a,b,c)=>row('earn',a,b,c);
+  const example=score=>Math.round(Math.max(1,Math.sqrt(score)*0.6));
+  earn(fair('round'),fair('formula',{factor:0.6,small:100,a:example(100),large:2500,b:example(2500)}),'1+');
+  earn(fair('record'),fair('extra'),'+10');
+  R.TIERS.forEach((tier,i)=>{
+    const name=t('locker.'+tier.name.toLowerCase());
+    put('t'+i,name);
+    earn(t('goal.badge',{tier:name}),fair('once'),'+'+n(tier.cores));
+  });
+  earn(fair('starter'),fair('try'),'+'+n(R.STARTER));
+  earn(t('daily.title'),fair('daily'),'+25');
+  if(!local)earn(fair('top'),fair('claim'),'+75');
+  earn(fair('streak'),fair('days'),'10–70');
+  for(const [id,goals] of Object.entries(R.GOALS))row('badges',game(id),...goals.map(n));
+  for(const skin of R.SKINS)row('skins',t('locker.'+skin.id),
+    skin.machineOnly?t('locker.only'):skin.cost?'◆ '+n(skin.cost):t('locker.free'));
+  const daily=ForkadeDaily.challenge();
+  put('daily',fair('seed',{seed:daily.seed,games:list(ForkadeDaily.games.map(game))}));
+  const host=byId('echo-road-rules');
+  for(const r of RumbleV2Rules.road)add(host,'p',fair('level',{level:r.level,xp:r.xp,name:ArcadeText.cosmetic(r.id)}));
+  for(const [id,d] of Object.entries(RumbleV2Rules.difficulties))
+    add(host,'p',fair('multipliers',{...d,mode:t('ranks.'+id)}));
 })();
 </script>
-</body>
+<footer><div data-world-row=""></div></footer></body>
 </html>

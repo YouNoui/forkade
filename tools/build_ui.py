@@ -16,3 +16,21 @@ def inline_ui(doc):
 if __name__ == '__main__':
     (ROOT / 'web/ui.css').write_text(shared_css(), encoding='utf-8')
     print('Built shared UI tokens and kit from index.html')
+
+def game_ui(doc, *namespaces):
+    # Keep offline games self-contained without duplicating the full launcher.
+    import json
+    packs = {}
+    for path in sorted((ROOT / 'messages').glob('*.json')):
+        if path.stem == 'context':
+            continue
+        catalog = json.loads(path.read_text(encoding='utf-8'))
+        packs[path.stem] = {key: value for key, value in catalog.items()
+            if key.startswith(namespaces) or key in (
+                'sky.jump','sky.left','sky.right','sky.rewind','sky.pause','sky.resume',
+                'home.menu','fair.cores','hud.pause','hud.high','daily.again',
+                'menu.settings','menu.back','hop.gap','campaign.hold','flag.lock','flag.changed')}
+    data = json.dumps(packs, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    runtime = (ROOT / 'web/locale.js').read_text(encoding='utf-8')
+    script = '<script>globalThis.ArcadeMessages=' + data + ';</script><script>' + runtime + '</script>'
+    return inline_ui(doc.replace('</head>', script + '</head>', 1))

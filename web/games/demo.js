@@ -94,14 +94,14 @@
     tallest() { for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (this.grid[r * COLS + c]) return ROWS - r; return 0; }
     blast(i, radius, wave) {
       const cx = i % COLS, cy = (i / COLS) | 0, px = this.gx + cx * CELL + CELL / 2, py = this.gy + cy * CELL + CELL / 2;
-      if (!this.quiet) { this.bestWave=Math.max(this.bestWave,wave+1);this.juice?.hit(px,py,wave?'CHAIN ×'+(wave+1):'BLAST',true);NE.sfx.explode(); this.shake.add(6 + radius * 3);
+      if (!this.quiet) { this.bestWave=Math.max(this.bestWave,wave+1);this.juice?.hit(px,py,wave?NE.gameLabel('campaign.chain',wave+1):NE.gameLabel('demolition.boom'),true);NE.sfx.explode(); this.shake.add(6 + radius * 3);
         this.particles.emit(px, py, radius > 1 ? P.amber : P.magenta, { n: 18 + radius * 10, speed: 5 + radius * 2, life: 0.6, size: 4 }); }
       for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
         const x = cx + dx, y = cy + dy; if (x < 0 || x >= COLS || y < 0 || y >= ROWS) continue;
         const j = y * COLS + x, t = this.grid[j]; if (!t) continue;
         if (t === STEEL && radius < 2) { this.grid[j] = BLOCK; continue; }      // steel: survives a small blast once
         if (t === GAS) { this.grid[j] = EMPTY; this.queue.push({ i: j, r: 2, at: wave + 1 }); continue; }
-        this.grid[j] = EMPTY; if (this.quiet) continue; this.score += 10;this.destroyed++;if(this.destroyed>=12&&!this.chainGoal){this.chainGoal=true;this.score+=150;this.juice?.hit(this.W/2,100,'12 BLOCKS +150',true);}
+        this.grid[j] = EMPTY; if (this.quiet) continue; this.score += 10;this.destroyed++;if(this.destroyed>=12&&!this.chainGoal){this.chainGoal=true;this.score+=150;this.juice?.hit(this.W/2,100,NE.gameLabel('blocks',12)+' +150',true);}
         const ci = this.charges.indexOf(j); if (ci >= 0) { this.charges.splice(ci, 1); this.queue.push({ i: j, r: 1, at: wave + 1 }); }
         for (let k = 0; k < 2; k++) this.debris.push({ x: this.gx + x * CELL + CELL / 2, y: this.gy + y * CELL + CELL / 2,
           vx: dx * 160 + this.fx(-120, 120), vy: dy * 120 - this.fx(120, 380), rot: this.fx(0, NE.TAU), vr: this.fx(-9, 9),
@@ -151,7 +151,7 @@
         if (this.idle > 0.4) {
           if (this.tallest() <= this.line) {
             this.phase = "clear"; const bonus = this.left * 150 + this.level * 100; this.score += bonus; this.bonus = bonus;
-            NE.sfx.win(); this.reward(6 + 4 * this.level, `site ${this.level} cleared`, "site" + this.level);
+            NE.sfx.win(); this.reward(6 + 4 * this.level, NE.gameLabel('clear',this.level), "site" + this.level);
           } else this.phase = this.left > 0 ? "plan" : "fail";
         }
       } else if (this.phase === "clear") {
@@ -182,7 +182,7 @@
       NE.glowLine(ctx, P.magenta, 0, gy + ROWS * CELL, this.W, gy + ROWS * CELL, 2);
       ctx.save(); ctx.setLineDash([8, 8]); ctx.strokeStyle = P.lime; ctx.globalAlpha = 0.7; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(gx - 20, lineY); ctx.lineTo(gx + COLS * CELL + 20, lineY); ctx.stroke(); ctx.restore();
-      NE.text(ctx, "clear above this line", gx + COLS * CELL + 26, lineY - 9, { size: 12, color: P.lime, glow: false });
+      NE.text(ctx, NE.gameLabel('endless.above'), gx + COLS * CELL + 26, lineY - 9, { size: 12, color: P.lime, glow: false });
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
         const t = this.grid[r * COLS + c]; if (!t) continue;
         const x = gx + c * CELL, y = gy + r * CELL;
@@ -198,28 +198,28 @@
       }
       // side panel
       const hx = this.W - 230;
-      NE.text(ctx, String(this.score), hx, 20, { size: 36 });
-      NE.text(ctx, `Site ${this.level}`, hx, 64, { size: 15, color: P.dim });
-      NE.text(ctx, "Charges", hx, 104, { size: 14, color: P.dim });
+      NE.text(ctx, NE.number(this.score), hx, 20, { size: 36 });
+      NE.text(ctx, NE.gameLabel('hud.level',this.level), hx, 64, { size: 15, color: P.dim });
+      NE.text(ctx, NE.gameLabel('endless.charges',this.left), hx, 104, { size: 14, color: P.dim });
       for (let k = 0; k < this.left; k++) NE.glowCircle(ctx, P.red, hx + 12 + k * 26, 140, 8);
-      NE.text(ctx, "tap blocks to place / remove", hx, 176, { size: 12, color: P.dim, glow: false });
-      NE.text(ctx, "△ = gas: big chain blast", hx, 196, { size: 12, color: P.amber, glow: false });
-      NE.text(ctx, "grey = steel: needs 2 hits", hx, 216, { size: 12, color: "#b8bcd8", glow: false });
-      NE.text(ctx,this.chainGoal?'12 blocks ✓':`Block goal ${this.destroyed}/12`,hx,246,{size:14,color:P.lime});NE.drawEcho(ctx, hx + 60, 290, 18, NE.palette.cyan, -1, this.t);
+      NE.text(ctx, NE.gameLabel('endless.tap'), hx, 176, { size: 12, color: P.dim, glow: false });
+      NE.text(ctx, NE.gameLabel('endless.gas'), hx, 196, { size: 12, color: P.amber, glow: false });
+      NE.text(ctx, NE.gameLabel('endless.steel'), hx, 216, { size: 12, color: "#b8bcd8", glow: false });
+      NE.text(ctx,this.chainGoal?NE.gameLabel('blocks','12 ✓'):NE.gameLabel('blocks',this.destroyed+'/12'),hx,246,{size:14,color:P.lime});NE.drawEcho(ctx, hx + 60, 290, 18, NE.palette.cyan, -1, this.t);
       const b = this.btn, ready = this.phase === "plan" && this.charges.length > 0;
       NE.glowRect(ctx, ready ? P.red : P.dim, b.x, b.y, b.w, b.h, 12, ready ? 0 : 2);
-      NE.text(ctx, "Detonate", b.x + b.w / 2, b.y + 15, { size: 20, color: ready ? P.bg : P.dim, align: "center", glow: false });
+      NE.text(ctx, NE.gameLabel('demolition.fire'), b.x + b.w / 2, b.y + 15, { size: 20, color: ready ? P.bg : P.dim, align: "center", glow: false });
       if (this.phase === "clear")
-        NE.banner(ctx, this.W, this.H, `Site ${this.level} cleared!`, `+${this.bonus} bonus   -   click / SPACE for the next site`);
+        NE.banner(ctx, this.W, this.H, NE.gameLabel('clear',this.level), NE.gameLabel('endless.next',this.bonus));
       if (this.phase === "fail")
-        NE.banner(ctx, this.W, this.H, "Still standing", "hold R to rewind and try another plan   ·   tap to give up");
+        NE.banner(ctx, this.W, this.H, NE.gameLabel('standing'), NE.gameLabel('endless.again'));
       if (this.state === "over")
-        NE.banner(ctx, this.W, this.H, "Demolition called off", `score ${this.score} · site ${this.level} · best wave ${this.bestWave} · tap to retry`);
+        NE.banner(ctx, this.W, this.H, NE.gameLabel('endless.cancel'), [NE.gameLabel('hud.scoreOnly',this.score),NE.gameLabel('hud.level',this.level),NE.gameLabel('endless.wave',this.bestWave),NE.gameLabel('hud.retry')].join(' · '));
     }
   }
   Demo.prototype.rewindSeconds = 6;   // long enough to rewind a whole blast + collapse
   NE.register("demo",
-    { polished:true,world:["#171528","#30243e","#e8a55c"],scene:"forge",music:{root:146.83,tempo:96,wave:"triangle"},hint:"Tap charges · then detonate",touch: "tap", title: "Demolition Chain", genre: "Blast puzzle", color: P.amber,
+    { polished:true,world:["#171528","#30243e","#e8a55c"],scene:"forge",music:{root:146.83,tempo:96,wave:"triangle"},hintBottom:148,hint:NE.gameLabel('endless.fire'),touch: "tap", title: "Demolition Chain", genre: "Blast puzzle", color: P.amber,
       desc: "Place a few charges, hit DETONATE and chain gas cans to bring the building below the line. Bad plan? Rewind it." },
     Demo);
 })();

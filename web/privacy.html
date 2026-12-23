@@ -25,8 +25,9 @@
   @media (max-width:600px){ .cf{align-items:flex-end; padding:0;} .cf .sh{border-radius:var(--r-lg) var(--r-lg) 0 0; padding-bottom:calc(var(--s5) + env(safe-area-inset-bottom));} .cf .row .btn{flex:1;} }
   @media (prefers-reduced-motion:reduce){ .btn{transition:none;} }
 </style><link rel="stylesheet" href="/ui.css">
-</head><body><main>
-<a class="back" href="index.html">&larr; Back to the arcade</a>
+<link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head><body><main>
+<a class="back" href="index.html"><arcade-label msg="docs.back"></arcade-label></a>
+<article data-world-legal lang="en" dir="ltr">
 <div class="eyebrow">Privacy</div>
 <h1>Forkade Privacy Policy</h1>
 <div class="meta">Version 2026-12-09-v14 &middot; Last updated 9 Dec 2026 &middot; English is the official version.</div>
@@ -51,7 +52,7 @@
 <h2>Who handles it</h2>
 <p>Vercel hosts the site and runs the rankings and counting functions. Upstash stores the rankings and daily counts. GitHub hosts the open-source code and any game you choose to submit there. Each gets only what it needs. Data may be processed outside Singapore with contractual and technical safeguards.</p>
 <h2>Cookies and ads</h2>
-<p>Forkade sets no cookies and shows no ads. We never sell data and never share it for advertising.</p>
+<p>Forkade uses a first-party cookie and local storage to remember your language and country choice. We use the estimated country once to suggest a language and never store or track that estimate. We show no ads. We never sell data and never share it for advertising.</p>
 <h2>Retention</h2>
 <p>Daily counts are kept for about 13 months. Run tokens expire in two hours and are consumed on submission. Daily boards and pending scores expire after three days. Weekly boards expire after 3 weeks. All-time scores stay until you remove them or we remove them for breaking the rules. Most spam-check hashes expire after 60 seconds. Wrong owner-key attempts use a salted network hash for ten minutes; after five failures, further wrong attempts are blocked until that window ends. Promo daily network limits expire within 24 hours. Moderation reasons and decision sources are kept in a capped history (100 decisions, up to 90 days); the affected player can see a notice for 60 days.</p>
 <h2>Your rights</h2>
@@ -60,7 +61,8 @@
 <p>Forkade is made to be played by everyone. Players under 13 should ask a parent before posting a nickname to the rankings.</p>
 <h2>AI training</h2>
 <p>We do not use anything you post or submit to train AI models, and we do not give it to anyone else to train AI models.</p>
+</article>
 
-<p style="margin-top:var(--s5)">Questions? <a href="mailto:hello@iamynoui.com">hello@iamynoui.com</a></p>
-<nav class="docs"><a href="fair.html">Fair play</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="guidelines.html">Community rules</a> &middot; <a href="delete.html">Delete my data</a> &middot; &copy; 2026 IAMYNOUI (UEN 53535234D)</nav>
-</main></body></html>
+<p style="margin-top:var(--s5)"><arcade-label msg="docs.questions"></arcade-label> <a href="mailto:hello@iamynoui.com">hello@iamynoui.com</a></p>
+<nav class="docs"><a href="fair.html"><arcade-label msg="menu.fair"></arcade-label></a> &middot; <a href="terms.html"><arcade-label msg="gallery.terms"></arcade-label></a> &middot; <a href="privacy.html"><arcade-label msg="gallery.data"></arcade-label></a> &middot; <a href="guidelines.html"><arcade-label msg="gallery.rules"></arcade-label></a> &middot; <a href="delete.html"><arcade-label msg="gallery.delete"></arcade-label></a> &middot; &copy; 2026 IAMYNOUI (UEN 53535234D)</nav>
+</main><footer><div data-world-row=""></div></footer></body></html>

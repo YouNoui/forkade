@@ -1,6 +1,7 @@
 /* GAME 1 - Sky Hop : bouncy platformer climb */
 (function () {
   const NE = Forkade, P = NE.palette, ART={ink:'#0b0a10',panel:'#142635',cyan:'#22e1ff',yellow:'#ffd84d',white:'#f1f3ff'}, C=[ART.cyan,ART.cyan,ART.yellow,ART.yellow];
+  const tr=(key,values)=>globalThis.ArcadeText?.t('hop.'+key,values)??'';
   const HINT_KEY='forkade-hint-skyhop';let hintSeen=false;
 
   const TIME_KEY='forkade-skyhop-time-gaps';let timePreference=false;
@@ -31,11 +32,11 @@
     frame(ctx,dt){if(this.routeOptions){if(!this.route)this.route=new NE.SkyHopRoute(this,this.routeOptions);this.route.frame(dt);return;}super.frame(ctx,dt);}
     configureRound(options){
       this.routeOptions=options.skyhopRoute?{...options.skyhopRoute,seed:options.seed}:null;
-      if(this.routeOptions){this.W=560;this.H=900;this.timeGaps=true;this.unranked=true;this.roundModeClass="skyhop-route";this.roundLabel="Sky trail";return;}
+      if(this.routeOptions){this.W=560;this.H=900;this.timeGaps=true;this.unranked=true;this.roundModeClass="skyhop-route";this.roundLabel=NE.hud('trail')||'Sky Hop';return;}
       this.timeGaps=!options.daily&&NE.skyhopTimeGaps.preference();
       if(this.timeGaps&&!options.seed)NE.seed(Date.now()); // No ranked token: keep local generation rewindable.
       this.unranked=this.timeGaps;this.scoreId=this.timeGaps?'skyhop-time-gaps':this.id;
-      this.roundLabel=this.timeGaps?'Time Gaps (beta)':'';
+      this.roundLabel=this.timeGaps?(globalThis.ArcadeText?.t('settings.gaps')??'time-gaps'):'';
       this.roundModeClass=this.timeGaps?'time-gaps':'skyhop';
     }
     reset() {
@@ -63,7 +64,7 @@
     }
     tipLines(){
       const touch=typeof document!=='undefined'&&document.body.classList.contains('touch');
-      return touch?['Hold ACT to jump higher · ◀ ▶ steer','Hold REW to undo a fall.']:['Hold Space / ↑ to jump · ← → steer','Hold R / Shift to undo a fall.'];
+      return touch?[tr('tapJump'),tr('undo')]:[tr('keys'),tr('keyUndo')];
     }
     // jump reaches ~150px high; gaps stay well under that, and grow a little with height
     gap() { const normal=NE.rand(70, 95) + Math.min(15, this.best / 400); return NE.assist(this.id) ? normal * 0.8 : normal; }
@@ -109,9 +110,9 @@
         if(this.echo){this.echo.life=Math.max(0,this.echo.life-dt);if(!this.echo.life)this.echo=null;}
         if(this.elapsed>=this.nextTimeGate&&this.onGround&&this.rewind.energy>=.5&&(!this.timeGate||this.timeGate.cleared))this.addTimeGate();
       }
-      this.elapsed+=dt;const stage=Math.floor(this.elapsed/35);if(stage!==this.stage){this.stage=stage;for(let i=0;i<this.plats.length;i++){const p=this.plats[i];if(p.h<30&&p.kind!==3&&!p.timeGate){p.home=p.x;p.kind=i%4===0?1:stage>1&&i%4===2?2:0;}}this.juice?.hit(this.W/2,120,stage===1?'Drift islands':stage===2?'Crumble islands':'High sky',true);}
+      this.elapsed+=dt;const stage=Math.floor(this.elapsed/35);if(stage!==this.stage){this.stage=stage;for(let i=0;i<this.plats.length;i++){const p=this.plats[i];if(p.h<30&&p.kind!==3&&!p.timeGate){p.home=p.x;p.kind=i%4===0?1:stage>1&&i%4===2?2:0;}}this.juice?.hit(this.W/2,120,stage===1?tr('drift'):stage===2?tr('crumble'):tr('high'),true);}
       this.magnet=Math.max(0,this.magnet-dt);this.land=Math.max(0,this.land-dt);
-      if(!this.timeGaps&&this.elapsed>=this.nextGate){this.nextGate+=120;const y=180-this.cam;this.plats.push({x:this.W*.12,y,w:this.W*.76,h:18,kind:3,life:1,home:this.W*.12,phase:0});for(let i=0;i<8;i++)this.orbs.push({x:this.W*(.18+i*.09),y:y-28,on:true});this.juice?.hit(this.W/2,150,'Sky gate · spark rush',true);}
+      if(!this.timeGaps&&this.elapsed>=this.nextGate){this.nextGate+=120;const y=180-this.cam;this.plats.push({x:this.W*.12,y,w:this.W*.76,h:18,kind:3,life:1,home:this.W*.12,phase:0});for(let i=0;i<8;i++)this.orbs.push({x:this.W*(.18+i*.09),y:y-28,on:true});this.juice?.hit(this.W/2,150,tr('rush'),true);}
       for(const p of this.plats){if(p.kind===1)p.x=Math.max(10,Math.min(this.W-p.w-10,p.home+Math.sin(this.elapsed*1.3+p.phase)*45));if(p.kind===2&&p.life<1)p.life-=dt;}
       const ax = (I.right() ? 1 : 0) - (I.left() ? 1 : 0);
       this.vx = ax * 320;
@@ -156,16 +157,16 @@
         if(o.on&&this.magnet>0&&Math.hypot(o.x-this.px,o.y+this.cam-this.py)<140){o.x+=(this.px-o.x)*Math.min(1,dt*8);o.y+=(this.py-this.cam-o.y)*Math.min(1,dt*8);}
         if (o.on && Math.abs(o.x - this.px) < 22 && Math.abs(o.y + this.cam - this.py) < 22) {
           o.on = false; this.orbPts += 25; this.sparks++; this.shake.add(2); NE.sfx.pickup();this.juice?.hit(o.x,o.y+this.cam,'+25');
-          if(this.sparks>=this.goal){this.orbPts+=50;this.goal+=5;this.magnet=8;this.juice?.hit(this.W/2,this.H*.35,'Spark goal +50 · magnet',true);}
-          if(this.elapsed>=120&&this.sparks%10===0){this.shield=1;this.juice?.hit(this.W/2,this.H*.4,'Sky gate · shield',true);}
+          if(this.sparks>=this.goal){this.orbPts+=50;this.goal+=5;this.magnet=8;this.juice?.hit(this.W/2,this.H*.35,tr('mag'),true);}
+          if(this.elapsed>=120&&this.sparks%10===0){this.shield=1;this.juice?.hit(this.W/2,this.H*.4,tr('shield'),true);}
           this.particles.emit(o.x, o.y + this.cam, P.amber, { n: 16, speed: 4 });
         }
       }
       let no=0;for(const o of this.orbs)if(o.y+this.cam<this.H+40)this.orbs[no++]=o;this.orbs.length=no;
       this.score = ((this.best / 10) | 0) + this.orbPts;
 
-      if(this.py>this.H-25&&this.vy>0&&this.shield){this.shield=0;this.rescues++;this.py=this.H-70;this.vy=this.timeGaps?-680:-780;if(this.timeGaps&&this.timeGate&&!this.timeGate.cleared)this.py=Math.max(this.py,this.timeGate.aY+this.cam-16);this.juice?.hit(this.px,this.py,'Shield save',true);this.shake.add(4);this.cue('save',this.px,this.py);}
-      if (this.py > this.H + 40) { this.state = "over"; this.shake.add(8);this.juice?.hit(this.px,this.H-50,'Rewind next time',true,true); }
+      if(this.py>this.H-25&&this.vy>0&&this.shield){this.shield=0;this.rescues++;this.py=this.H-70;this.vy=this.timeGaps?-680:-780;if(this.timeGaps&&this.timeGate&&!this.timeGate.cleared)this.py=Math.max(this.py,this.timeGate.aY+this.cam-16);this.juice?.hit(this.px,this.py,tr('save'),true);this.shake.add(4);this.cue('save',this.px,this.py);}
+      if (this.py > this.H + 40) { this.state = "over"; this.shake.add(8);this.juice?.hit(this.px,this.H-50,tr('rew'),true,true); }
     }
     snapshot() {
       if (this.state !== "play") return null;
@@ -217,35 +218,32 @@
       // A rewound apex can be near y=110 in landscape; keep its landing surface uncovered.
       if(this.routeOptions)return; // The route has its own accessible goal, controls and result outside the canvas.
       ctx.fillStyle='rgba(11,10,16,.92)';ctx.fillRect(0,0,this.W,gateView?44:132);
-      NE.text(ctx,this.score+' score',16,12,{size:32,glow:false});
+      NE.text(ctx,NE.hud('scoreOnly',{n:this.score}),16,12,{size:32,glow:false});
       if(compact||gateView){
-        NE.text(ctx,'◆ '+this.sparks+'/'+this.goal+' sparks',this.W-16,12,{size:32,align:'right',color:ART.yellow,glow:false});
-        if(!gateView){NE.text(ctx,'Climb the islands. Rewind a fall.',16,52,{size:32,glow:false});
-          NE.text(ctx,this.stage===0?'Sky 1 · ↔ moving at 35s':this.stage===1?'Sky 2 · ! crumble at 70s':'Sky '+(this.stage+1)+' · ↔ moving + ! crumble',16,92,{size:32,color:ART.cyan,glow:false});}
+        NE.text(ctx,'◆ '+NE.number(this.sparks)+'/'+NE.number(this.goal),this.W-16,12,{size:32,align:'right',color:ART.yellow,glow:false});
+        if(!gateView){NE.text(ctx,tr('climb'),16,52,{size:32,glow:false});
+          NE.text(ctx,tr('sky',{n:this.stage+1})+' · '+tr(this.stage===0?'first':this.stage===1?'second':'both'),16,92,{size:32,color:ART.cyan,glow:false});}
       }else{
-      NE.text(ctx,Math.floor(this.best/10)+'m · Sky '+(this.stage+1),this.W-16,20,{size:20,align:'right',color:ART.cyan,glow:false});
-      NE.text(ctx,'Climb the islands. Rewind a fall.',16,52,{size:20,glow:false});
-      NE.text(ctx,'◆ '+this.sparks+'/'+this.goal+' sparks · +50',16,80,{size:16,color:ART.yellow,glow:false});
-      NE.text(ctx,this.magnet>0?'Magnet '+Math.ceil(this.magnet)+'s':this.shield?'Shield ready':'Shield used',this.W-16,80,{size:16,align:'right',glow:false});
-      const ramp=this.stage===0?'Next: ↔ moving at 35s':this.stage===1?'↔ Moving · ! crumble at 70s':'↔ Moving + ! crumble';
+      NE.text(ctx,tr('height',{height:Math.floor(this.best/10),n:this.stage+1}),this.W-16,20,{size:20,align:'right',color:ART.cyan,glow:false});
+      NE.text(ctx,tr('climb'),16,52,{size:20,glow:false});
+      NE.text(ctx,tr('sparks',{count:this.sparks,goal:this.goal})+' · +50',16,80,{size:16,color:ART.yellow,glow:false});
+      NE.text(ctx,this.magnet>0?tr('magnet',{n:Math.ceil(this.magnet)}):this.shield?tr('ready'):tr('used'),this.W-16,80,{size:16,align:'right',glow:false});
+      const ramp=tr(this.stage===0?'first':this.stage===1?'second':'both');
       NE.text(ctx,ramp,16,108,{size:16,color:ART.cyan,glow:false});
       }
       if(!gateView){ctx.fillStyle=ART.cyan;ctx.fillRect(16,129,(this.W-32)*Math.min(1,this.elapsed/70),3);}
       if(this.skyTip&&this.state==='play'&&!this.echoHint){const y=this.H-(compact?184:156),line=compact?36:24;ctx.fillStyle='rgba(11,10,16,.94)';ctx.fillRect(12,y,this.W-24,line*2+16);this.tipLines().forEach((text,i)=>NE.text(ctx,text,this.W/2,y+8+i*line,{size:compact?32:20,align:'center',glow:false}));}
-      if(this.state==='over'){NE.banner(ctx,this.W,this.H,'Sky run complete',Math.floor(this.best/10)+'m · '+this.sparks+' sparks · combo '+(this.juice?.best||0));const best=NE.scores.get(this.scoreId||this.id);NE.text(ctx,best>this.score?(best-this.score)+' points to your best':'Your best flight',this.W/2,this.H/2+130,{size:18,align:'center',glow:false});}
+      if(this.state==='over'){NE.banner(ctx,this.W,this.H,tr('done'),tr('result',{height:Math.floor(this.best/10),count:this.sparks,combo:this.juice?.best||0}));const best=NE.scores.get(this.scoreId||this.id);NE.text(ctx,best>this.score?tr('gap',{n:best-this.score}):tr('flight'),this.W/2,this.H/2+130,{size:18,align:'center',glow:false});}
       if(this.timeGaps&&this.echoHint&&!this.timeGate?.cleared&&this.state==='play'){
         const y=this.py>this.H*.6?144:this.H-200,line=compact?36:28;
         ctx.save();ctx.fillStyle='rgba(11,10,16,.94)';ctx.fillRect(12,y,this.W-24,line*3+16);ctx.restore();
-        const touch=typeof document!=='undefined'&&document.body.classList.contains('touch');
-        NE.text(ctx,touch?'Jump, then hold the rewind button':'Jump, then hold rewind at the top.',this.W/2,y+8,{size:compact?32:20,align:'center',glow:false});
-        NE.text(ctx,touch?'at the top. Your echo stays.':'Your echo stays. Land on it.',this.W/2,y+8+line,{size:compact?32:20,align:'center',glow:false});
-        if(touch)NE.text(ctx,'Land on it.',this.W/2,y+8+line*2,{size:compact?32:20,align:'center',glow:false});
+        [tr('hold'),tr('land')].forEach((label,i)=>NE.text(ctx,label,this.W/2,y+8+i*line,{size:compact?32:20,align:'center',glow:false}));
       }
-      if(this.timeGaps&&this.echo&&!this.echoHint)NE.text(ctx,'Echo: land, then jump · '+this.echo.life.toFixed(1)+'s',this.W/2,this.H-88,{size:compact?32:16,align:'center',color:P.violet,glow:false});
+      if(this.timeGaps&&this.echo&&!this.echoHint)NE.text(ctx,tr('jump',{n:Math.round(this.echo.life*10)/10}),this.W/2,this.H-88,{size:compact?32:16,align:'center',color:P.violet,glow:false});
     }
   }
   NE.register("skyhop",
-    { polished:true, scene:"clouds", world:["#0b0a10","#142f42","#22e1ff"], music:{root:164.81,tempo:112,wave:"triangle"}, hint:"Hold jump · steer left / right", touch: "lr", title: "Sky Hop", genre: "Platformer", color: P.cyan,
+    { polished:true, scene:"clouds", world:["#0b0a10","#142f42","#22e1ff"], music:{root:164.81,tempo:112,wave:"triangle"}, hint:tr('steer'), touch: "lr", title: "Sky Hop", genre: "Platformer", color: P.cyan,
       desc: "Ride floating sky islands, gather sparks and unlock a magnet. Your shield saves one fall; rewind saves the next." },
     SkyHop);
 })();

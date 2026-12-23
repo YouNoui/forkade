@@ -312,7 +312,7 @@
 
   /* ---- Sense of place (playbook 5.2) ---- */
   @view-transition{navigation:auto;}
-  .where{font-weight:900; color:var(--text); font-size:var(--t-xs); letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46vw;}
+  .where{font-weight:900; color:var(--text); font-size:var(--t-xs); letter-spacing:.04em; white-space:normal; max-width:46vw;}
   .where i{font-style:normal; color:var(--muted); margin:0 var(--s1);}
   body.touch .stagebar .where{margin-left:var(--s2); font-size:var(--t-xs); text-shadow:0 1px 6px #000;}
   ::view-transition-group(hero){animation-duration:.38s; animation-timing-function:var(--ease-drawer);}
@@ -491,7 +491,7 @@
   button,.card{transition:transform 150ms var(--ease-out),opacity 150ms var(--ease-out)}button:active:not(:disabled){transform:translateY(1px) scale(.97)}
   .modal .sheet{animation-timing-function:var(--ease-drawer)}
   .rlist{height:300px;overflow:auto;overscroll-behavior:contain}.rlist button.rep,body.touch .ps{min-height:44px;min-width:44px}
-  .setting-help{display:block;color:var(--muted);font-size:var(--t-xs);line-height:1.45;margin:0 0 var(--s3)}#settings label[data-changed="true"]::after{content:"Changed";font-size:var(--t-xs);color:var(--brand)}
+  .setting-help{display:block;color:var(--muted);font-size:var(--t-xs);line-height:1.45;margin:0 0 var(--s3)}#settings label[data-changed="true"]::after{content:var(--changed-label);font-size:var(--t-xs);color:var(--brand)}
   @media(max-width:600px){body.hero-out:not(.playing) #gift-open:not([hidden]),body.hero-out:not(.playing):not(.gift-ready) .grid:has(.card.start) .card.start .play,body.hero-out:not(.playing):not(.gift-ready) .grid:not(:has(.card.start)) .daily .dplay{position:fixed;z-index:95;bottom:max(12px,env(safe-area-inset-bottom));left:20px;width:calc(100% - 40px);min-height:44px;justify-content:center;box-sizing:border-box;background:var(--pop);color:var(--pop-ink);border:2px solid var(--pop-ink);box-shadow:3px 3px 0 var(--brand)}body.playing #gift-open{display:none}.wrap{padding-bottom:calc(var(--s1) * 25)}}
   #more-games{display:flex;margin:var(--s4) auto}
   @media(max-width:600px){body:not(.playing) .toasts{bottom:calc(78px + env(safe-area-inset-bottom))!important}}
@@ -513,7 +513,7 @@
   .gt-clock{width:96px;height:96px;margin:var(--s6) auto 0;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--brand)}
   #gt-pill{position:fixed;bottom:max(var(--s1),env(safe-area-inset-bottom));right:var(--s2);z-index:250;min-height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--pop);color:var(--pop-ink);display:flex;align-items:center;font:700 var(--t-sm) ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
   #gt-warn{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s4);z-index:250;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--pop);border-radius:var(--r-lg);padding:var(--s4)}#gt-warn p{margin:0}
-  body.gt-locked .card[data-game]:not([data-game="skyhop"]){opacity:.72}body.gt-locked .card[data-game]:not([data-game="skyhop"])::after{content:"Locked \00B7 Marblepot game time";display:block;margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
+  body.gt-locked .card[data-game]:not([data-game="skyhop"]){opacity:.72}body.gt-locked .card[data-game]:not([data-game="skyhop"])::after{content:var(--game-lock-label);display:block;margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
   body.mp-session #pb-name,body.mp-session #pb-post,body.mp-session #pb-share,body.mp-session #open-ranks,body.mp-session #settings .nick{display:none!important}
   /* Play first: one clear action, with the full arcade a step away. */
   #pf-home[hidden],#pf-home [hidden],#skyhop-route [hidden],#pf-toast[hidden]{display:none!important}
@@ -815,96 +815,86 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Echo Rumble 2 beta - FORKADE">
 <meta name="twitter:image" content="https://playforkade.com/og/rumble.png">
-</head>
+<link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head>
 <body>
   <!-- install bar (playbook section 11): slim, pushes the page down, menu only -->
-  <div class="installbar" id="installbar" role="region" aria-label="Install FORKADE" hidden>
+  <div class="installbar" id="installbar" role="region" hidden>
     <img src="icons/icon-192.png" alt="" width="28" height="28">
-    <span class="ib-text"><b>Install FORKADE</b><span class="ib-dash"> &mdash; </span><span class="ib-sub">faster, works like an app</span></span>
-    <button class="ib-go btn btn-sm" id="ib-go" type="button" aria-label="Install FORKADE">Install</button>
-    <button class="ib-x btn btn-sm" id="ib-x" type="button" aria-label="Hide the install bar for 3 days">&times;</button>
+    <span class="ib-text"><b><arcade-label msg="install.title"></arcade-label></b><span class="ib-dash"> &mdash; </span><span class="ib-sub"><arcade-label msg="install.hint"></arcade-label></span></span>
+    <button class="ib-go btn btn-sm" id="ib-go" type="button"><arcade-label msg="install.button"></arcade-label></button>
+    <button class="ib-x btn btn-sm" id="ib-x" type="button">&times;</button>
   </div>
   <div class="modal" id="ios-install" hidden role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
     <div class="sheet ios-sheet">
-      <button class="x btn" id="ios-install-close" type="button" aria-label="Close">&times;</button>
-      <h2 id="ios-install-title">Install FORKADE</h2>
+      <button class="x btn" id="ios-install-close" type="button">&times;</button>
+      <h2 id="ios-install-title"><arcade-label msg="install.title"></arcade-label></h2>
       <ol class="ios-steps">
-        <li>Tap <b>Share</b> <span aria-hidden="true">(the square with an arrow &#8679;)</span> in Safari&rsquo;s toolbar.</li>
-        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-        <li>Tap <b>Add</b>. FORKADE opens full screen and works offline.</li>
+        <li><arcade-label msg="install.safari"></arcade-label></li>
+        <li><arcade-label msg="install.home"></arcade-label></li>
+        <li><arcade-label msg="install.add"></arcade-label></li>
       </ol>
     </div>
   </div>
   <div class="wrap">
     <div class="head">
       <h1 class="title">FORKADE</h1>
-      <p class="promise"><b>Play it.</b> <b class="hl">Rewind it.</b> <b>Fork it.</b></p>
-      <div class="sub" id="hero-sub">Free arcade games in your browser &middot; no sign-ups</div>
+      <p class="promise"><b><arcade-label msg="arcade.play"></arcade-label></b> <b class="hl"><arcade-label msg="arcade.rewind"></arcade-label></b> <b><arcade-label msg="arcade.fork"></arcade-label></b></p>
+      <div class="sub" id="hero-sub"><arcade-label msg="arcade.browser"></arcade-label></div>
       <div class="hero-cta">
-        <button class="btn btn-pop" id="hero-play" type="button">&#9654; Play now</button>
-        <a class="btn btn-link" id="hero-build" href="playground.html">Build your own game &rsaquo;</a>
+        <button class="btn btn-pop" id="hero-play" type="button"></button>
+        <a class="btn btn-link" id="hero-build" href="playground.html"><arcade-label msg="arcade.make"></arcade-label> &rsaquo;</a>
       </div>
-      <div class="chip" id="rewindtip">&#9199; Mess up? Hold <b>R</b> or <b>Shift</b> to rewind time.</div>
-      <div class="privacy-line"> No sign-ups, no ads. Only anonymous play counts — switch off in Settings. <a href="fair.html">Fair play</a></div>
-      <div class="proof" id="proof" aria-label="FORKADE in numbers"></div>
+      <div class="chip" id="rewindtip"><arcade-label msg="gallery.keys"></arcade-label></div>
+      <div class="privacy-line"> <arcade-label msg="arcade.privacy"></arcade-label> <a href="fair.html"><arcade-label msg="menu.fair"></arcade-label></a></div>
+      <arcade-label hidden id="proof-label" msg="arcade.stats"></arcade-label><div class="proof" id="proof" aria-labelledby="proof-label"></div>
       <div class="wallet" id="wallet">
-        <span>&#9670; <b id="w-cores">0</b> cores</span>
-        <span>RANK <b id="w-rank">1</b></span>
-        <span class="streak" id="w-streakbox" title=""><span> <b id="w-streak">0</b>-day streak</span><span class="sdots" id="w-sdots" aria-hidden="true"></span><span id="w-tmr" style="font-size:var(--t-xs)"></span></span>
-        <span class="wbtns"><button class="locker btn btn-sm" id="open-locker"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2"/><path d="M7 6h6M7 10h6m-6 4h2"/></svg>Locker</button>
-        <button class="locker ranks btn btn-sm" id="open-ranks"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V11h4v7m2 0V3h4v15m2 0V7h4v11"/></svg>Rankings</button></span>
+        <span>&#9670; <b id="w-cores"></b></span>
+        <span><b id="w-rank"></b></span>
+        <span class="streak" id="w-streakbox" title=""><span> <b id="w-streak"></b></span><span class="sdots" id="w-sdots" aria-hidden="true"></span><span id="w-tmr" style="font-size:var(--t-xs)"></span></span>
+        <span class="wbtns"><button class="locker btn btn-sm" id="open-locker"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2"/><path d="M7 6h6M7 10h6m-6 4h2"/></svg><arcade-label msg="menu.locker"></arcade-label></button>
+        <button class="locker ranks btn btn-sm" id="open-ranks"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V11h4v7m2 0V3h4v15m2 0V7h4v11"/></svg><arcade-label msg="menu.ranks"></arcade-label></button></span>
       </div>
       <div class="goal" id="goal" hidden><div class="g-t"><span id="g-name"></span><span id="g-num"></span></div><div class="g-bar" role="progressbar" aria-labelledby="g-name" id="g-bar"><i id="g-fill"></i></div><div id="g-hint" style="margin-top:var(--s1)"></div></div>
     </div>
-    <h2 class="gallery-title">Classic arcade <span>&middot; tap one to play</span></h2>
+    <h2 class="gallery-title"></h2>
     <div class="grid" id="grid"></div>
-    <section class="closing" aria-label="Start playing">
-      <p class="closing-line">One tap, no account, and every mistake can be rewound. <span>Go on, have a go.</span></p>
-      <button class="btn" id="closing-play" type="button">&#9654; Play now</button>
+    <section class="closing" aria-labelledby="closing-play">
+      <p class="closing-line"><arcade-label msg="arcade.try"></arcade-label></p>
+      <button class="btn" id="closing-play" type="button"></button>
     </section>
     <div class="offline">
-      <button class="btn install show" id="install"> Play offline / install</button>
+      <button class="btn install show" id="install"></button>
       <div class="dlbox" id="dlbox" hidden>
         <div id="dlmsg"></div>
-        <a class="dlfile" href="download/forkade.html" download="forkade.html"> Download as one file (plays offline, double-click to open)</a>
+        <a class="dlfile" href="download/forkade.html" download="forkade.html"></a>
       </div>
     </div>
-    <div class="foot">
-      <a href="https://github.com/YouNoui/forkade" target="_blank" rel="noopener noreferrer">Fork it on GitHub</a><br>
-      Built with HTML5 Canvas + JavaScript &middot; MIT licensed &middot; fork it, extend it, add your own.<br>
-      In every game: hold <b>R</b> or <b>Shift</b> to rewind &middot; <b>P</b> pause &middot; <b>Esc</b> back to menu.
-      <span class="nodata"> Progress stays on this device. No cookies or third-party trackers. Anonymous counts are on by default; switch them off in Settings. Online rounds start anonymous timing tokens; only Post shares your nickname and score.</span>
-      <span class="legal"><a href="fair.html">Fair play</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="guidelines.html">Community rules</a> &middot; <a href="delete.html">Delete my data</a> &middot; <a href="mailto:hello@iamynoui.com">Contact</a> &middot; &copy; 2026 <a href="https://iamynoui.com/" target="_blank" rel="noopener noreferrer">IAMYNOUI</a> &middot; UEN 53535234D</span>
-      <span class="legal more-from">More from IAMYNOUI: <a href="https://www.marblepot.com/" target="_blank" rel="noopener noreferrer">Marblepot</a> &middot; <a href="https://tikki.chat/" target="_blank" rel="noopener noreferrer">Tikki</a> &middot; <a href="https://breekit.com/" target="_blank" rel="noopener noreferrer">breekit</a></span>
-    </div>
+    <div class="foot"></div>
   </div>
 
   <div class="modal" id="locker" hidden>
     <div class="sheet">
-      <button class="x btn" id="close-locker" aria-label="Close">&times;</button>
-      <h2>Locker</h2>
-      <p class="hint">Earn cores in every game: finish rounds, clear levels, beat your best and win badges. Spend them on ECHO skins that show up in every game.</p>
-      <p class="hint fairnote">&#9878; Original skins have fixed prices. Machine chances are shown before you spin. No ads; cores cannot be bought. <a href="fair.html">Every number</a></p>
+      <button class="x btn" id="close-locker">&times;</button>
+      <h2><arcade-label msg="menu.locker"></arcade-label></h2>
+      <p class="hint"><arcade-label msg="locker.earn"></arcade-label></p>
+      <p class="hint fairnote">&#9878; <arcade-label msg="locker.fair"></arcade-label> <a href="fair.html"><arcade-label msg="locker.rules"></arcade-label></a></p>
       <div class="skins" id="skins"></div>
-      <h2>BADGES <span id="badge-count"></span></h2>
+      <h2><arcade-label msg="menu.badges"></arcade-label> <span id="badge-count"></span></h2>
       <div class="badges" id="badges"></div>
     </div>
   </div>
   <div class="modal" id="ranks" hidden>
     <div class="sheet">
-      <button class="x btn" id="close-ranks" aria-label="Close">&times;</button>
-      <h2>Rankings</h2>
+      <button class="x btn" id="close-ranks">&times;</button>
+      <h2><arcade-label msg="menu.ranks"></arcade-label></h2>
       <div class="rank-controls">
-        <label class="rank-choice"><span>Game:</span><select id="rgames"></select></label>
-        <div class="rtabs small"><button data-period="week" class="on btn">This week</button><button class="btn" data-period="all">All time</button></div>
+        <label class="rank-choice"><span><arcade-label msg="settings.game"></arcade-label></span><select id="rgames"></select></label>
+        <div class="rtabs small"><button data-period="week" class="on btn"><arcade-label msg="ranks.week"></arcade-label></button><button class="btn" data-period="all"><arcade-label msg="ranks.all"></arcade-label></button></div>
       </div>
       <ol class="rlist" id="rlist"></ol>
       <p class="hint" id="rme"></p>
-      <p class="hint">No sign-up needed. Your device gets a random hidden ID and you pick a nickname.
-        Scores only appear here if you tap <b>Post</b> after a game. We only store your nickname, the game and your score.
-        See a rude or fake nickname? Tap &#9873; next to it.
-        <a href="fair.html">Fair play</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="guidelines.html">Rules</a></p>
-      <p class="hint"><button class="btn btn-danger forget" id="forget">Remove my scores</button> <span id="forget-msg"></span></p>
+      <p class="hint"><arcade-label msg="ranks.info"></arcade-label> <a href="fair.html"><arcade-label msg="menu.fair"></arcade-label></a> &middot; <a href="privacy.html"><arcade-label msg="gallery.data"></arcade-label></a> &middot; <a href="guidelines.html"><arcade-label msg="gallery.rules"></arcade-label></a></p>
+      <p class="hint"><button class="btn btn-danger forget" id="forget"><arcade-label msg="ranks.forget"></arcade-label></button> <span id="forget-msg"></span></p>
     </div>
   </div>
   <div class="toasts" id="toasts"></div>
@@ -913,11 +903,11 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     <canvas id="game" width="900" height="560" tabindex="0"></canvas>
     <div id="frame-state" hidden>
       <span role="status"></span>
-      <button class="btn" type="button">Back to arcade</button>
+      <button class="btn" type="button"><arcade-label msg="arcade.back"></arcade-label></button>
     </div>
     <iframe id="gframe" title="Echo 3D" allow="fullscreen; autoplay"></iframe>
-    <div class="rotate">&#8635; Turn your phone sideways for a bigger screen</div>
-    <div class="touchctl" id="touchctl">
+    <div class="rotate">&#8635; <arcade-label msg="hop.rotate"></arcade-label></div>
+    <div class="touchctl" id="touchctl" dir="ltr">
       <div class="pad left">
         <div class="tbtn u"  data-code="ArrowUp">&#9650;</div>
         <div class="tbtn l"  data-code="ArrowLeft">&#9664;</div>
@@ -925,31 +915,31 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <div class="tbtn dn" data-code="ArrowDown">&#9660;</div>
       </div>
       <div class="side">
-        <div class="tbtn ps"  data-code="KeyP" title="Pause">II</div>
-        <div class="tbtn rw"  data-code="KeyR">REW</div>
-        <div class="tbtn big" data-code="Space">ACT</div>
+        <div class="tbtn ps"  data-code="KeyP" >II</div>
+        <div class="tbtn rw"  data-code="KeyR">↶</div>
+        <div class="tbtn big" data-code="Space">●</div>
       </div>
     </div>
     <div class="postbar" id="postbar" hidden>
       <span id="pb-percent" role="status"></span><span id="pb-breakdown" role="status"></span><span id="pb-text"></span>
-      <input id="pb-name" maxlength="14" placeholder="nickname" aria-label="Nickname for the rankings" autocomplete="nickname" spellcheck="false">
-      <button id="pb-post" class="btn btn-pop"> Post score</button>
+      <input id="pb-name" maxlength="14" autocomplete="nickname" spellcheck="false">
+      <button id="pb-post" class="btn btn-pop"><arcade-label msg="hud.post"></arcade-label></button>
       <span id="pb-msg"></span>
     </div>
     <div class="stagebar">
-      <button class="btn back" id="back" type="button" aria-label="Back to the arcade">&lsaquo; Arcade <span class="kbdhint">(Esc)</span></button>
-      <span class="where" id="where" aria-live="polite"></span>
-      <span>Move <kbd>WASD</kbd>/<kbd>&larr;&uarr;&darr;&rarr;</kbd></span>
-      <span>Act <kbd>Space</kbd>/<kbd>Click</kbd></span>
-      <span>Rewind <kbd>R</kbd>/<kbd>Shift</kbd></span>
-      <span>Pause <kbd>P</kbd></span>
+      <button class="btn back" id="back" type="button" >&lsaquo; <arcade-label msg="play.arcade"></arcade-label> <span class="kbdhint">(Esc)</span></button>
+      <span class="where" dir="auto" id="where" aria-live="polite"></span>
+      <span><arcade-label msg="hop.move"></arcade-label> <kbd>WASD</kbd>/<kbd>&larr;&uarr;&darr;&rarr;</kbd></span>
+      <span><arcade-label msg="hop.act"></arcade-label> <kbd>Space</kbd>/<kbd><arcade-label msg="hop.click"></arcade-label> </kbd></span>
+      <span><arcade-label msg="sky.rewind"></arcade-label> <kbd>R</kbd>/<kbd>Shift</kbd></span>
+      <span><arcade-label msg="sky.pause"></arcade-label> <kbd>P</kbd></span>
     </div>
   </div>
 
   <div class="modal" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-    <section class="sheet"><button class="x btn" id="confirm-x" aria-label="Cancel">&times;</button>
+    <section class="sheet"><button class="x btn" id="confirm-x">&times;</button>
       <h2 id="confirm-title"></h2><p id="confirm-text"></p>
-      <div class="row"><button class="btn" id="confirm-no" type="button">Cancel</button><button class="btn" id="confirm-yes" type="button"></button></div>
+      <div class="row"><button class="btn" id="confirm-no" type="button"></button><button class="btn" id="confirm-yes" type="button"></button></div>
     </section>
   </div>
   <script src="daily.js"></script>
@@ -1002,6 +992,15 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         document.body.appendChild(b); setTimeout(() => b.remove(), 1000);
       }
     };
+    document.querySelector('.gallery-title').textContent = ArcadeText.t('gallery.title');
+    document.querySelector('.foot').innerHTML = `
+      <a href="https://github.com/YouNoui/forkade" target="_blank" rel="noopener noreferrer">${ArcadeText.t('gallery.fork')}</a><br>
+      ${ArcadeText.t('gallery.license')}<br>
+      ${ArcadeText.t('gallery.keys')}
+      <span class="nodata"> ${ArcadeText.t('gallery.privacy')}</span>
+      <span class="legal"><a href="fair.html">${ArcadeText.t('menu.fair')}</a> &middot; <a href="terms.html">${ArcadeText.t('gallery.terms')}</a> &middot; <a href="privacy.html">${ArcadeText.t('gallery.data')}</a> &middot; <a href="guidelines.html">${ArcadeText.t('gallery.rules')}</a> &middot; <a href="delete.html">${ArcadeText.t('gallery.delete')}</a> &middot; <a href="mailto:hello@iamynoui.com">${ArcadeText.t('gallery.contact')}</a> &middot; &copy; 2026 <a href="https://iamynoui.com/" target="_blank" rel="noopener noreferrer">IAMYNOUI</a> &middot; UEN 53535234D</span>
+      <span class="legal more-from">${ArcadeText.t('gallery.more')}: <a href="https://www.marblepot.com/" target="_blank" rel="noopener noreferrer">Marblepot</a> &middot; <a href="https://tikki.chat/" target="_blank" rel="noopener noreferrer">Tikki</a> &middot; <a href="https://breekit.com/" target="_blank" rel="noopener noreferrer">breekit</a></span>
+    `;
     const grid = document.getElementById("grid");
     const stage = document.getElementById("stage");
     const canvas = document.getElementById("game");
@@ -1010,7 +1009,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
     function refreshBest() {
       document.querySelectorAll(".best[data-id]").forEach(el => {
-        el.innerHTML = "BEST <b>" + Forkade.scores.get(el.dataset.id) + "</b>";
+        el.innerHTML = ArcadeText.t('gallery.best') + " <b>" + ArcadeText.number(Forkade.scores.get(el.dataset.id)) + "</b>";
       });
       refreshRewards();
     }
@@ -1023,7 +1022,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       cancelAnimationFrame(+el.dataset.raf || 0);
       const still = () => Forkade.settings.reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches ||
         document.body.classList.contains("playing") || !el.getClientRects().length;
-      const show = n => { el.textContent = n + suffix; };
+      const show = n => { el.textContent = typeof suffix === 'function' ? suffix(n) : ArcadeText.number(n) + suffix; };
       if (from === to || still()) { show(to); return; }
       const start = performance.now();
       function tick(now) {
@@ -1039,8 +1038,8 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       let name, num, frac, hint = "";
       if (!localStorage.getItem("forkade-starter")) {
         const n = Math.min(3, R.tried());            // opening the arcade already counts as step 1 of 4
-        name = "<b>Starter goal</b> &middot; try 3 different games"; num = `${n + 1} / 4`; frac = (n + 1) / 4;
-        hint = `&#9670; +${R.STARTER} cores when done`;
+        name = ArcadeText.t("goal.starter"); num = [n+1,4].map(ArcadeText.number).join(" / "); frac = (n + 1) / 4;
+        hint = ArcadeText.t('goal.reward',{n:R.STARTER});
       } else {
         let best = null;
         for (const id of Object.keys(names)) {
@@ -1049,51 +1048,52 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
           if (have > 0 && f < 1 && (!best || f > best.f)) best = { id, t, goal: g[t], have, f };
         }
         if (!best) { box.hidden = true; return; }
-        name = `<b>Next badge</b> &middot; ${names[best.id]} ${R.TIERS[best.t].name.toLowerCase()}`;
-        num = `${best.have.toLocaleString()} / ${best.goal.toLocaleString()}`; frac = best.f;
-        hint = `best score so far &middot; &#9670; +${R.TIERS[best.t].cores} cores`;
+        name = ArcadeText.t('goal.next',{game:names[best.id],tier:ArcadeText.t('locker.'+R.TIERS[best.t].name.toLowerCase())});
+        num = `${ArcadeText.number(best.have)} / ${ArcadeText.number(best.goal)}`; frac = best.f;
+        hint = ArcadeText.t('goal.best',{n:R.TIERS[best.t].cores});
       }
       box.hidden = false;
-      document.getElementById("g-name").innerHTML = name; document.getElementById("g-num").textContent = num;
-      document.getElementById("g-hint").innerHTML = hint;
+      document.getElementById("g-name").textContent = name; document.getElementById("g-num").textContent = num;
+      document.getElementById("g-hint").textContent = hint;
       const pct = Math.round(Math.max(0, Math.min(1, frac)) * 100);
       document.getElementById("g-bar").setAttribute("aria-valuenow", pct);
       requestAnimationFrame(() => { document.getElementById("g-fill").style.width = pct + "%"; });
     }
     function refreshRewards() {
-      roll(document.getElementById("w-cores"), R.cores());
-      document.getElementById("w-rank").textContent = R.rank();
+      roll(document.getElementById("w-cores"), R.cores(), n=>ArcadeText.cores('count',n));
+      document.getElementById("w-rank").textContent = ArcadeText.t('goal.rank',{n:R.rank()});
       const sn = R.streak();
-      document.getElementById("w-streak").textContent = sn;
+      document.getElementById("w-streak").textContent = ArcadeText.t('goal.day',{n:sn});
       // last 7 days: filled = played, dashed = tomorrow (what you'd lose by skipping)
       const on = Math.min(6, sn);
       document.getElementById("w-sdots").innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < on ? "on" : i === on ? "next" : ""}"></i>`).join("");
-      document.getElementById("w-tmr").textContent = `tomorrow +${10 * Math.min(7, sn + 1)}`;
-      document.getElementById("w-streakbox").title = `Come back tomorrow to make it ${sn + 1} days: +${10 * Math.min(7, sn + 1)} cores`;
+      document.getElementById("w-tmr").textContent = ArcadeText.t('goal.tomorrow',{n:10*Math.min(7,sn+1)});
+      document.getElementById("w-streakbox").title = ArcadeText.t('goal.return',{day:sn+1,n:10*Math.min(7,sn+1)});
       try { refreshGoal(); } catch (_) {}
       document.querySelectorAll(".stars[data-id]").forEach(el => {
         const t = R.tierOf(el.dataset.id);
         el.innerHTML = [0, 1, 2].map(k => `<span class="${k < t ? "on" : "off"}">&#9733;</span>`).join("");
-        el.title = t ? R.TIERS[t - 1].name + " badge" : "no badge yet";
+        el.title = t ? ArcadeText.t('goal.badge',{tier:ArcadeText.t('locker.'+R.TIERS[t-1].name.toLowerCase())}) : ArcadeText.t('goal.none');
       });
       if (!document.getElementById("locker").hidden) renderLocker();
     }
+    document.getElementById("close-locker").setAttribute("aria-label",ArcadeText.t("picker.close"));
     function renderLocker() {
       const own = R.owned(), eq = R.skin().id, cores = R.cores();
       document.getElementById("skins").innerHTML = R.SKINS.map(sk => {
         const has = own.includes(sk.id), bg = sk.color === "rainbow"
           ? "linear-gradient(135deg,#ff3ea5,#ffb23f,#9dff57,#22e4ff,#a07bff)" : sk.color;   /* skin = game colour, not UI */
-        const btn = sk.id === eq ? `<button class="btn done" disabled>&#10003; Equipped</button>`
-          : has ? `<button class="btn" data-skin="${sk.id}">Equip</button>`
-          : sk.machineOnly ? `<span class="why">Prize machine only</span>`
-          : cores < sk.cost ? `<button class="btn" disabled aria-describedby="why-${sk.id}">Buy · ${sk.cost} cores</button><small class="why" id="why-${sk.id}">Need ${sk.cost - cores} more cores</small>`
-          : `<button class="btn" data-skin="${sk.id}">Buy · ${sk.cost} cores</button>`;
-        return `<div class="skin ${sk.id === eq ? "eq" : ""}"><div class="sw" style="background:${bg};color:${sk.color === "rainbow" ? "#a07bff" : sk.color}"></div>${sk.name}${btn}</div>`;
+        const btn = sk.id === eq ? `<button class="btn done" disabled>&#10003; <arcade-label msg="locker.equipped"></arcade-label></button>`
+          : has ? `<button class="btn" data-skin="${sk.id}"><arcade-label msg="locker.equip"></arcade-label></button>`
+          : sk.machineOnly ? `<span class="why"><arcade-label msg="locker.only"></arcade-label></span>`
+          : cores < sk.cost ? `<button class="btn" disabled aria-describedby="why-${sk.id}">${ArcadeText.t("locker.buy",{cost:sk.cost})}</button><small class="why" id="why-${sk.id}">${ArcadeText.t("locker.need",{n:sk.cost-cores})}</small>`
+          : `<button class="btn" data-skin="${sk.id}">${ArcadeText.t("locker.buy",{cost:sk.cost})}</button>`;
+        return `<div class="skin ${sk.id === eq ? "eq" : ""}"><div class="sw" style="background:${bg};color:${sk.color === "rainbow" ? "#a07bff" : sk.color}"></div>${ArcadeText.t("locker."+sk.id)}${btn}</div>`;
       }).join("");
       const names = GAME_NAMES(); let total = 0;
       document.getElementById("badges").innerHTML = Object.keys(names).map(id => {
         const t = R.tierOf(id), g = R.goals(id, (Forkade.registry.find(x => x.id === id) || {}).meta); total += t;
-        const next = t < 3 ? `next: ${R.TIERS[t].name.toLowerCase()} at ${g[t]} pts (+${R.TIERS[t].cores} cores)` : "all badges won";
+        const next = t < 3 ? ArcadeText.t('locker.next',{tier:ArcadeText.t('locker.'+R.TIERS[t].name.toLowerCase()),score:g[t],reward:R.TIERS[t].cores}) : ArcadeText.t('locker.won');
         const stars = [0, 1, 2].map(k => `<span style="color:${k < t ? "var(--brand)" : "rgba(141,146,189,.35)"}">&#9733;</span>`).join("");
         return `<div class="badge"><div>${names[id]}<small>${next}</small></div><div>${stars}</div></div>`;
       }).join("");
@@ -1113,7 +1113,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     document.getElementById("locker").addEventListener("click", e => {
       if (e.target.id === "locker") e.currentTarget.hidden = true;
       const id = e.target.dataset && e.target.dataset.skin; if (!id) return;
-      if (R.buy(id)) { Forkade.sfx.pickup(); toast("ECHO is now " + R.SKINS.find(s => s.id === id).name + "!"); }
+      if (R.buy(id)) { Forkade.sfx.pickup(); toast(ArcadeText.t("locker.changed",{name:ArcadeText.t("locker."+id)})); }
       refreshRewards(); renderLocker();
     });
 
@@ -1162,7 +1162,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       Forkade.sfx.ensure(); if(id!=="rumble")phoneFullscreen(); if(id!=="rumble"){Forkade.board.begin(id); Forkade.stats.send("play", id);}
       stage.classList.toggle("rumble-stage",id==="rumble");gframe.title=GAME_NAMES()[id]||"3D game";
       const status = frameState.querySelector('span');
-      status.textContent = 'Loading ' + gframe.title + '…';
+      status.textContent = ArcadeText.t('hop.load',{game:gframe.title});
       frameState.hidden = false;
       fresh.onload = () => {
         if (fresh !== gframe) return;
@@ -1170,7 +1170,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         if (fresh.contentDocument?.URL === 'about:blank') return;
         const marker = {rumble:'#intro', rampage:'#notice', echo3d:'#banner'}[id];
         if (fresh.contentDocument?.querySelector(marker)) frameState.hidden = true;
-        else status.textContent = 'Could not load ' + fresh.title + '. Return to the arcade to try again.';
+        else status.textContent = ArcadeText.t('hop.fail',{game:fresh.title});
       };
       stage.classList.add("on", "d3"); document.body.classList.add("playing");
       // If the 3D page was inlined (single-file build), run it from srcdoc so it
@@ -1215,8 +1215,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         const again = stage.classList.contains("on");
         const hit = tapped && tapped.isConnected ? tapped : null; tapped = null;   // only a tapped card morphs; code-opened games start at once
         const card = hit || document.querySelector(`.card[data-game="${id}"]`);
-        { const w = document.getElementById("where"), sep = document.createElement("i"); sep.textContent = "\u203a";
-          w.replaceChildren("Arcade", sep, name(id)); }
+        document.getElementById("where").textContent = name(id);
         if (again) { run(); return; }
         from = card; y0 = scrollY;
         if (http) try {
@@ -1298,13 +1297,13 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <div class="num">${String(i + 1).padStart(2, "0")}</div>
         <div class="dot"><span></span></div>
         <h3 class="name">${m.title}</h3>
-        <div class="genre">${m.genre}</div>
-        <p class="desc">${m.desc}</p>
-        <span class="play">&#9654; Play now</span>
-        <div class="best" data-id="${g.id}">BEST <b>${Forkade.scores.get(g.id)}</b></div>
+        <div class="genre">${ArcadeText.t('gallery.'+g.id)}</div>
+        <p class="desc">${ArcadeText.t('gallery.'+g.id+'Info')}</p>
+        <span class="play">&#9654; ${ArcadeText.t('gallery.play')}</span>
+        <div class="best" data-id="${g.id}">${ArcadeText.t('gallery.best')} <b>${ArcadeText.number(Forkade.scores.get(g.id))}</b></div>
         <div class="stars" data-id="${g.id}"></div>`;
       card.dataset.game = g.id;
-      if (isNew && g.id === START_ID) { card.classList.add("start"); card.insertAdjacentHTML("afterbegin", '<span class="starttag">Try this first</span>'); }
+      if (isNew && g.id === START_ID) { card.classList.add("start"); card.insertAdjacentHTML("afterbegin", '<span class="starttag">'+ArcadeText.t('gallery.first')+'</span>'); }
       card.addEventListener("click", () => requestGame(g.id));
       grid.appendChild(card);
     });
@@ -1319,10 +1318,10 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <div class="num">${String(i + 1).padStart(2, "0")}</div>
         <div class="dot"><span></span></div>
         <h3 class="name">Echo 3D <span style="font-size:var(--t-xs);color:#9dff57">· 3D</span></h3>
-        <div class="genre">3D platformer</div>
-        <p class="desc">Run and jump ECHO across a floating neon obstacle course. Collect cores, reach the goal. Rewind your falls.</p>
-        <span class="play">&#9654; Play now</span>
-        <div class="best" data-id="echo3d">BEST <b>${Forkade.scores.get("echo3d")}</b></div>
+        <div class="genre">${ArcadeText.t('gallery.echo3d')}</div>
+        <p class="desc">${ArcadeText.t('gallery.echo3dInfo')}</p>
+        <span class="play">&#9654; ${ArcadeText.t('gallery.play')}</span>
+        <div class="best" data-id="echo3d">${ArcadeText.t('gallery.best')} <b>${ArcadeText.number(Forkade.scores.get("echo3d"))}</b></div>
         <div class="stars" data-id="echo3d"></div>`;
       card.dataset.game = "echo3d";
       card.addEventListener("click", open3D);
@@ -1331,7 +1330,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
     (function addRampage() {
       const card=document.createElement('button');card.className='card card-btn';card.style.setProperty('--c','#ff3ea5');card.style.color='var(--ink)';card.style.fontFamily='inherit';card.style.textAlign='left';
-      card.innerHTML='<div class="dot"><span></span></div><h3 class="name">Rampage 3D</h3><div class="genre">3D city destruction</div><p class="desc">Giant ECHO stomps a neon city into chunks. Race the timer, rewind and smash again.</p><span class="play">▶ Play now</span><div class="best" data-id="rampage">BEST <b>'+Forkade.scores.get('rampage')+'</b></div><div class="stars" data-id="rampage"></div>';
+      card.innerHTML=`<div class="dot"><span></span></div><h3 class="name">Rampage 3D</h3><div class="genre">${ArcadeText.t('gallery.rampage')}</div><p class="desc">${ArcadeText.t('gallery.rampageInfo')}</p><span class="play">▶ ${ArcadeText.t('gallery.play')}</span><div class="best" data-id="rampage">${ArcadeText.t('gallery.best')} <b>${ArcadeText.number(Forkade.scores.get('rampage'))}</b></div><div class="stars" data-id="rampage"></div>`;
       card.dataset.game='rampage';card.onclick=()=>open3D('rampage');grid.appendChild(card);
     })();
     /* ---------- build-your-own card -> Playground ---------- */
@@ -1344,11 +1343,11 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       card.innerHTML = `
         <div class="num">+</div>
         <div class="dot"><span></span></div>
-        <h3 class="name">Make your own</h3>
-        <div class="genre">Open source &middot; MIT</div>
-        <p class="desc">Every game here is open source. Write your own in the Playground, play it instantly with rewind built in, then submit it to join the arcade.</p>
-        <span class="play">&#9998; Open Playground</span>
-        <div class="best">no install needed</div>`;
+        <h3 class="name">${ArcadeText.t('gallery.create')}</h3>
+        <div class="genre">${ArcadeText.t('gallery.source')}</div>
+        <p class="desc">${ArcadeText.t('gallery.build')}</p>
+        <span class="play">&#9998; ${ArcadeText.t('gallery.open')}</span>
+        <div class="best">${ArcadeText.t('gallery.none')}</div>`;
       grid.appendChild(card);
     })();
 
@@ -1357,10 +1356,12 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
     /* ---------- touch controls ---------- */
     const isTouch = matchMedia("(pointer:coarse)").matches || "ontouchstart" in window;
-    if (isTouch) { document.getElementById("rewindtip").innerHTML = "&#9199; Mess up? Hold <b>REW</b> to rewind time.";
-      document.body.classList.add("touch"); document.getElementById("back").innerHTML = "&lsaquo; Arcade"; }
+    if (isTouch) { document.getElementById("rewindtip").textContent = ArcadeText.t('hop.undo');
+      document.body.classList.add("touch"); document.getElementById("back").textContent = ArcadeText.t("play.arcade"); }
     document.querySelectorAll("#touchctl .tbtn").forEach(btn => {
       const code = btn.dataset.code;
+      const key={KeyR:'sky.rewind',KeyP:'sky.pause',Space:'hop.act'}[code];
+      if(key)btn.title=ArcadeText.t(key);
       const down = e => { e.preventDefault(); Forkade.Input.hold(code, true); };
       const up   = e => { e.preventDefault(); Forkade.Input.hold(code, false); };
       btn.addEventListener("pointerdown", down);
@@ -1398,13 +1399,17 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         if (/BADGE|STARTER|TOP 10/i.test(text)) UI.burst(document.querySelector("#toasts .toast:last-child, #pf-toast:not([hidden])")); }
       if (!text) refreshRewards();                                         // cores changed: roll the wallet
     });
-    { const d = R.daily(); if (d && d.cores) setTimeout(() => (Forkade.playFirst?.notify || toast)(`Day ${d.streak} streak! +${d.cores} cores`), 600); }
+    { const d = R.daily(); if (d && d.cores) setTimeout(() => (Forkade.playFirst?.notify || toast)(ArcadeText.t('settings.streak',{day:d.streak,n:d.cores})), 600); }
     refreshRewards();
     Forkade.stats.send("visit");
 
     /* ---------- global rankings (opt-in) ---------- */
+    const rankText=(key,params)=>ArcadeText.t('ranks.'+key,params);
+    document.getElementById('close-ranks').setAttribute('aria-label',ArcadeText.t('picker.close'));
+    document.getElementById('confirm-x').setAttribute('aria-label',ArcadeText.t('docs.cancel'));
+    document.getElementById('confirm-no').textContent=ArcadeText.t('docs.cancel');
     const B = Forkade.board;
-    const rankGames = () => [...Forkade.registry.map(g => ({ id: g.id, t: g.meta.title })), { id: "echo3d", t: "Echo 3D" }, { id: "rampage", t: "Rampage 3D" }, {id:"rumble-normal",t:"Rumble · Normal"},{id:"rumble-hard",t:"Rumble · Hard"},{id:"rumble-insane",t:"Rumble · Insane"},{id:"rumble-nightmare",t:"Rumble · Nightmare"},{id:"rumble",t:"Rumble · Legacy"}];
+    const rankGames = () => [...Forkade.registry.map(g => ({ id: g.id, t: g.meta.title })), { id: "echo3d", t: "Echo 3D" }, { id: "rampage", t: "Rampage 3D" }, {id:"rumble-normal",t:"Rumble · "+rankText("normal")},{id:"rumble-hard",t:"Rumble · "+rankText("hard")},{id:"rumble-insane",t:"Rumble · "+rankText("insane")},{id:"rumble-nightmare",t:"Rumble · "+rankText("nightmare")},{id:"rumble",t:"Rumble · "+rankText("legacy")}];
     let rGame = "skyhop", rPeriod = "week";
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     async function loadRanks() {
@@ -1419,22 +1424,23 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         b.setAttribute("aria-pressed", String(selected));
       });
       // keep the list's final size while loading, so nothing jumps when the rows arrive
-      list.innerHTML = '<li class="sk"></li>'.repeat(10); list.setAttribute("aria-busy", "true"); me.textContent = "Loading rankings\u2026";
+      list.innerHTML = '<li class="sk"></li>'.repeat(10); list.setAttribute("aria-busy", "true"); me.textContent = rankText("loading");
       const seq = ++ranksSeq;
       try {
         const d = await B.top(rGame, rPeriod);
         if (seq !== ranksSeq) return;           // a newer tab was picked meanwhile
         list.removeAttribute("aria-busy");
         list.innerHTML = d.top.length ? d.top.map(r =>
-          `<li class="${r.me ? "me" : ""}"><span class="n">#${r.rank}</span><span class="nm">${esc(r.name)}${r.me ? " (you)" : ""}</span><span class="sc">${r.score}</span>${
-            r.me || r.name === "Player" ? `<span class="rep"></span>` : `<button class="rep btn" data-rank="${r.rank}" data-name="${esc(r.name)}" title="Report this nickname" aria-label="Report ${esc(r.name)}">&#9873;</button>`}</li>`).join("")
-          : '<li class="msg">No scores yet. <button class="btn" id="empty-play">Play a round</button></li>';
+          `<li class="${r.me ? "me" : ""}"><span class="n">#${ArcadeText.number(r.rank)}</span><span class="nm"><bdi>${esc(r.me ? rankText("you",{name:r.name}) : r.name)}</bdi></span><span class="sc">${ArcadeText.number(r.score)}</span>${
+            r.me || r.name === "Player" ? `<span class="rep"></span>` : `<button class="rep btn" data-rank="${r.rank}" data-name="${esc(r.name)}" title="${esc(rankText('flag'))}" aria-label="${esc(rankText('target',{name:r.name}))}" >&#9873;</button>`}</li>`).join("")
+          : '<li class="msg"><arcade-label msg="ranks.empty"></arcade-label> <button class="btn" id="empty-play"><arcade-label msg="ranks.play"></arcade-label></button></li>';
         const empty=document.getElementById('empty-play');if(empty)empty.onclick=()=>{document.getElementById('ranks').hidden=true;if(rGame.startsWith('rumble')){window.ForkadeRumbleChallenge=rGame;open3D('rumble');}else ['echo3d','rampage'].includes(rGame)?open3D(rGame):requestGame(rGame);};
-        me.textContent = d.me ? `You're #${d.me.rank} of ${d.count} with ${d.me.score}.` : `${d.count} players ranked. Post a score after any round to join.`;if(d.notice)me.textContent+=" Owner notice: "+d.notice.reason;
+        me.textContent = d.me ? rankText('mine',{rank:d.me.rank,count:d.count,score:d.me.score}) : rankText('join',{count:d.count});
+        if(d.notice) me.textContent+=' '+rankText('notice',{reason:d.notice.reason});
       } catch (err) {
         if (seq !== ranksSeq) return;
         list.removeAttribute("aria-busy"); me.textContent = "";
-        list.innerHTML = `<li class="msg">${esc(err.message)}<button type="button" class="btn" id="r-retry">Retry</button></li>`;
+        list.innerHTML = `<li class="msg">${esc(rankText('error'))}<button type="button" class="btn" id="r-retry"><arcade-label msg="sky.retry"></arcade-label></button></li>`;
       }
     }
     let ranksSeq = 0;
@@ -1446,31 +1452,34 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     });
     document.getElementById("forget").addEventListener("click", async () => {
       const m = document.getElementById("forget-msg"), btn = document.getElementById("forget");
-      const ok = await UI.confirm({ title: "Remove your scores?", ok: "Remove",
-        text: "This removes every score you posted and your nickname from the rankings. Your cores, badges and skins on this device stay." });
+      const ok = await UI.confirm({ title: rankText("ask"), ok: rankText("remove"),
+        text: rankText("warning") });
       if (!ok) return;
-      m.textContent = ""; UI.busy(btn, "Removing\u2026");
-      try { await B.forget(); UI.done(btn, "Removed"); m.textContent = "Your nickname and scores are gone from the rankings."; loadRanks(); }
-      catch (err) { UI.reset(btn); btn.classList.add("retry"); m.textContent = err.message; }
+      m.textContent = ""; UI.busy(btn, rankText("busy"));
+      try { await B.forget(); UI.done(btn, rankText("done")); m.textContent = rankText("success"); loadRanks(); }
+      catch (err) { UI.reset(btn); btn.classList.add("retry"); m.textContent = rankText('failed'); }
     });
     document.getElementById("open-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = false; loadRanks(); });
     document.getElementById("close-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = true; });
     document.getElementById("ranks").addEventListener("click", e => {
       if (e.target.id === "ranks") e.currentTarget.hidden = true;
-      if (e.target.dataset.period) { rPeriod = e.target.dataset.period; loadRanks(); }
-      if (e.target.id === "r-retry") loadRanks();
+      if (e.target.closest('button[data-period]')) { rPeriod = e.target.closest('button[data-period]').dataset.period; loadRanks(); }
+      if (e.target.closest('#r-retry')) loadRanks();
       const rb = e.target.closest && e.target.closest("button.rep");
       if (rb) {
-        UI.confirm({ title: "Report " + rb.dataset.name + "?", ok: "Report",
-          text: "Use this for rude or fake nicknames or impossible scores. After 3 reports the nickname is hidden as \u201cPlayer\u201d until we review it." })
+        UI.confirm({ title: rankText('target',{name:rb.dataset.name}), ok: rankText("report"),
+          text: rankText("why") })
           .then(ok => { if (!ok) return; rb.disabled = true; rb.textContent = "\u2026";
             B.report(rGame, rPeriod, +rb.dataset.rank, rb.dataset.name)
-              .then(() => { rb.textContent = "\u2713"; toast("Thanks, we'll take a look."); })
-              .catch(err => { rb.textContent = "\u2691"; rb.disabled = false; toast(err.message); }); });
+              .then(() => { rb.textContent = "\u2713"; toast(rankText("thanks")); })
+              .catch(err => { rb.textContent = "\u2691"; rb.disabled = false; toast(rankText('again')); }); });
       }
     });
     // "post this score?" bar under the game, shown after a round ends
     const pb = document.getElementById("postbar"), pbName = document.getElementById("pb-name"), pbMsg = document.getElementById("pb-msg");
+    const scoreText=Forkade.hud;
+    pbName.placeholder=ArcadeText.t('settings.nick');
+    pbName.setAttribute('aria-label',pbName.placeholder);
     let posted = null, shownRound = null, posting = false;
     try { pbName.value = localStorage.getItem("neon-player") || ""; } catch (_) {}
     ["keydown", "keyup"].forEach(t => pbName.addEventListener(t, e => {
@@ -1485,13 +1494,13 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         shownRound = L;
         pb.classList.toggle('polished',!!Forkade.current()?.meta.polished);
         const percentile=document.getElementById('pb-percent');percentile.textContent='';
-        if(!L.assisted&&localStorage.getItem('forkade-pid'))B.top(L.id,'week').then(d=>{if(B.last===L&&d.me?.percent!=null)percentile.textContent="Your posted best beat "+d.me.percent+"% of this week's players";}).catch(()=>{});
-        pb.hidden = false; pbMsg.textContent = L.mode ? L.mode+" · local best only; no Post or badges" : L.assisted ? "Assisted rounds aren’t ranked" : "";
+        if(!L.assisted&&localStorage.getItem('forkade-pid'))B.top(L.id,'week').then(d=>{if(B.last===L&&d.me?.percent!=null)percentile.textContent=scoreText('percent',{percent:d.me.percent});}).catch(()=>{});
+        pb.hidden = false; pbMsg.textContent = L.mode ? L.mode+' · '+scoreText('local') : L.assisted ? scoreText('help') : "";
         document.getElementById("pb-post").hidden=!!L.assisted;pbName.hidden=!!L.assisted; pbMsg.className = "";
-        { const b = document.getElementById("pb-post"); UI.reset(b); b.innerHTML = " Post score"; }
+        { const b = document.getElementById("pb-post"); UI.reset(b); b.textContent = scoreText('post'); }
         const name = (rankGames().find(g => g.id === L.id) || {}).t || L.id;
-        document.getElementById("pb-text").textContent = `${name}: ${L.score} points${L.mode ? " · "+L.mode : L.assisted ? " · ASSIST" : ""}`;
-        document.getElementById("pb-breakdown").textContent=(R.breakdown||[]).map(p=>`${p[0]} +${p[1]}${p[2]?" ("+p[2]+")":""}`).join(" · ");
+        document.getElementById("pb-text").textContent = scoreText('score',{game:name,score:L.score})+(L.mode?' · '+L.mode:L.assisted?' · '+scoreText('assist'):'');
+        document.getElementById("pb-breakdown").textContent=(R.breakdown||[]).map(Forkade.rewardLine).join(" · ");
       } else if (!show) pb.hidden = true;
       if (!on) pb.hidden = true;
       document.body.classList.toggle("pb-open", !pb.hidden);
@@ -1503,25 +1512,30 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     document.getElementById("pb-post").addEventListener("click", async () => {
       const L = B.last; if (!L) return;
       const name = pbName.value.trim();
-      if (name.length < 2) { pbMsg.textContent = "Pick a nickname first (2-14 letters or numbers)."; pbMsg.className = "err"; pbName.focus(); return; }
+      if (name.length < 2) { pbMsg.textContent = scoreText('pick'); pbMsg.className = "err"; pbName.focus(); return; }
       try { localStorage.setItem("neon-player", name); } catch (_) {}
       { const pn = document.getElementById("playername"); if (pn) pn.value = name; }
       if (posting || posted === L) return;          // one tap, one post
       const btn = document.getElementById("pb-post"), label = btn.innerHTML;
-      posting = true; UI.busy(btn, "Posting\u2026");
+      posting = true; UI.busy(btn, scoreText('posting'));
       pbMsg.textContent = ""; pbMsg.className = "";
       try {
         const r = await B.post(L.id, L.score, name); posted = L;
-        pbMsg.textContent = r.pending ? r.message : `Posted! You're #${r.week.rank} this week and #${r.all.rank} all time (best ${r.all.best}).`;
-        if(r.week?.percent!=null)document.getElementById('pb-percent').textContent="You beat "+r.week.percent+"% of this week's players";
-        UI.done(btn, "Posted"); UI.burst(btn);      // stays locked for this round; Share stays available
-      } catch (err) { pbMsg.textContent = err.message; pbMsg.className = "err"; UI.reset(btn); btn.innerHTML = label; }
+        pbMsg.textContent = r.pending ? scoreText('pending') : scoreText('success',{week:r.week.rank,all:r.all.rank,best:r.all.best});
+        if(r.week?.percent!=null)document.getElementById('pb-percent').textContent=scoreText('percent',{percent:r.week.percent});
+        UI.done(btn, scoreText('posted')); UI.burst(btn);      // stays locked for this round; Share stays available
+      } catch (err) { pbMsg.textContent = scoreText('error'); pbMsg.className = "err"; UI.reset(btn); btn.innerHTML = label; }
       finally { posting = false; }
     });
 
     /* ---------- PWA: install button + service worker ---------- */
     let deferredPrompt = null;
+    for (const [id,key] of Object.entries({installbar:'install.title','ib-go':'install.title','ib-x':'install.hide','ios-install-close':'picker.close'})) {
+      document.getElementById(id).setAttribute('aria-label',ArcadeText.t(key));
+    }
     const installBtn = document.getElementById("install");
+    installBtn.textContent = ArcadeText.t("menu.install");
+    document.querySelector(".dlfile").textContent = ArcadeText.t("menu.download");
     window.addEventListener("beforeinstallprompt", e => {
       e.preventDefault(); deferredPrompt = e; installBtn.classList.add("show");
     });
@@ -1538,11 +1552,9 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         if (r && r.outcome === "accepted") { installBtn.classList.remove("show"); return; }
       }
       const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (ua.includes("Mac") && "ontouchend" in document);
-      dlmsg.innerHTML = ios
-        ? "<b>iPhone / iPad:</b> tap the <b>Share</b> button (square with an arrow) in Safari, then <b>Add to Home Screen</b>. FORKADE then opens full-screen and works offline."
-        : /Android/.test(ua)
-        ? "<b>Android:</b> open the browser menu <b>&#8942;</b> and tap <b>Install app</b> (or <b>Add to Home screen</b>). It then works offline."
-        : "<b>Computer:</b> in Chrome or Edge, click the <b>install</b> icon at the right of the address bar (or menu &rarr; <b>Install FORKADE</b>). Or grab the single file below.";
+      dlmsg.textContent = ios
+        ? ['safari','home','add'].map(k=>ArcadeText.t('install.'+k)).join(' ')
+        : ArcadeText.t(/Android/.test(ua) ? 'install.android' : 'install.desktop');
       dlbox.hidden = !dlbox.hidden;
     });
     window.addEventListener("appinstalled", () => { installBtn.classList.remove("show"); dlbox.hidden = true; });
@@ -1585,14 +1597,13 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     // ---- Landing anatomy (playbook §18): hero, real numbers, closing band. Real data only. ----
     (function landing() {
       const N3D = 3, total = Forkade.registry.length + N3D;
-      document.getElementById("hero-sub").innerHTML = `${total} free arcade games in your browser &middot; no sign-ups`;
       // proof: only numbers that are true for everyone, right now (no ratings or reviews exist yet, so none are shown)
-      document.getElementById("proof").innerHTML = [[total, "GAMES"], [N3D, "IN 3D"], [0, "SIGN-UPS"], [0, "ADS"]]
-        .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+      document.getElementById("proof").innerHTML = [[total, "games"], [N3D, "three"], [0, "signup"], [0, "ads"]]
+        .map(([v, l]) => `<div><b>${ArcadeText.number(v)}</b><span>${ArcadeText.t('arcade.'+l)}</span></div>`).join("");
       const start = () => document.querySelector(".card.start");
-      const label = () => start() ? "▶ Play " + start().querySelector(".name").textContent.trim() : "▶ Play today's challenge";
+      const label = () => start() ? "▶ "+ArcadeText.t("arcade.start",{game:start().querySelector(".name").textContent.trim()}) : "▶ "+ArcadeText.t("menu.daily");
       const play = () => { const s = start(); if (s) return s.click(); const d = document.getElementById("daily-challenge"); if (d) d.click(); else requestGame(Forkade.registry[0].id); };
-      for (const id of ["hero-play", "closing-play"]) { const b = document.getElementById(id); b.textContent = id==="hero-play"?"▶ Play Echo Rumble":label(); b.addEventListener("click", id==="hero-play"?()=>open3D("rumble"):play); }
+      for (const id of ["hero-play", "closing-play"]) { const b = document.getElementById(id); b.textContent = id==="hero-play"?"▶ "+ArcadeText.t("arcade.start",{game:"Echo Rumble"}):label(); b.addEventListener("click", id==="hero-play"?()=>open3D("rumble"):play); }
       // the cards' Play becomes the (sticky) main action once the hero's Play has scrolled away: one yellow button on screen
       if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => document.body.classList.toggle("hero-out", !e.isIntersecting))
         .observe(document.getElementById("hero-play"));

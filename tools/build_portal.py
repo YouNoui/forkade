@@ -79,7 +79,7 @@ def build(output):
         if game == 'rumble':
             child = once(child, '<script>' + read(WEB / 'games3d/rumble-online.js') + '</script>', '<script>' + read(SOURCE / 'rumble-local.js') + '</script>')
             child = once(child, '<script>' + read(WEB / 'games3d/rumble-coop.js') + '</script>', '')
-            child = once(child, '<p id="local">Progress stays here. Only Post shares your preset name, score, look and anonymous replay. No accounts, cookies or trackers.</p>', '<p id="local">Progress stays on this device. No accounts, no ads of our own, no trackers.</p>')
+            child = once(child, 'msg="rumble.privacy"', 'msg="ghost.local"')
             child = child.replace('</head>', '<style>' + RUMBLE_HIDDEN + '{display:none!important}</style></head>')
         embedded_hashes |= hashes(child)
         html = html[:match.start()] + '<script>window.__' + variable + '_HTML__ = ' + json.dumps(child).replace('</','<\\/') + ';</script>' + html[match.end():]
@@ -93,27 +93,22 @@ def build(output):
     policy = "default-src 'none'; script-src 'wasm-unsafe-eval' " + ' '.join(sorted(hashes(html) | embedded_hashes)) + "; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
     html = once(html, '<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + policy + '">')
     # A bundled, read-only fair-play page retains the local gift/machine odds.
-    fair = read(WEB / 'fair.html')
+    fair = read(WEB / 'fair.html').replace('<script src="/world.js" defer></script>', '')
     def fair_script(match):
-        name=match.group(1)
+        name=match.group(1).lstrip("/")
         code=engine if name=='engine.js' else settings if name=='settings.js' else read(WEB/name)
         return '<script>'+code+'</script>'
     fair = re.sub(r'<script src="([^"]+)"></script>', fair_script, fair)
     fair = re.sub(r'<a class="back"[^>]*>[\s\S]*?</a>', '', fair)
     fair = re.sub(r'<nav class="docs">[\s\S]*?</nav>', '', fair)
     fair = re.sub(r'<p style="margin-top:var\(--s5\)">[\s\S]*?</p>', '', fair)
-    fair = re.sub(r'<p class="lead">[\s\S]*?</p>', '<p class="lead">Rewards and chances below come from the same local game rules used in this build. Cores cannot be bought, and progress stays on this device.</p>', fair)
-    fair = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>([\s\S]*?)</a>', r'\1', fair)
+    fair = fair.replace('<html lang="en">','<html lang="en" data-local>')
+    fair = re.sub(r'<p class="lead">.*?</p>', '', fair)
+    fair = re.sub(r'<(li|p|section|div)[^>]* class="online">.*?</\1>', '', fair)
+    fair = fair.replace('<h2>Echo Rumble · Forge</h2>', '<h2>Echo Rumble · Forge</h2><p><arcade-label msg="fair.practice"></arcade-label></p>')
     fair = re.sub(r'<link[^>]+>', '', fair)
-    fair = re.sub(r'<li><b>No phone details.</b>[\s\S]*?</li>', '<li><b>Local progress.</b> No accounts, no ads of our own, no trackers. Progress and settings stay on this device.</li>', fair)
-    fair = re.sub(r'<h2>Rankings</h2>[\s\S]*?</p>', '', fair)
-    fair = re.sub(r'<section id="rumble-rules"[\s\S]*?</section>', '<section class="box"><h2>Echo Rumble and Forge</h2><p>Three local replay allies, seven stage types and three bosses. Rumble badge goals: 500 / 1,500 / 3,000. Normal round cores and the daily completion bonus apply. Forge lets you test three stages locally; practice earns no cores, badges or Road XP.</p></section>', fair)
-    fair = re.sub(r'<p>Each hero has 2 gadget uses[\s\S]*?</p>', '<p>Each hero has two gadget uses per stage, a hit-charged super and a dash. Echoes replay abilities. Choose one of three seeded upgrades after each stage. Insane unlocks by winning Hard. Assist is Normal only. Weekly Nightmare changes at Singapore Monday midnight.</p>', fair)
-    fair = re.sub(r'<p>Promo codes:[\s\S]*?</section>', '', fair)
-    fair = re.sub(r'    row\("Daily top 10"[^\n]*\n', '', fair)
-    fair = fair.replace('</body>', '<script>document.getElementById("percent-rule").remove();document.getElementById("ab-rule").textContent="Layout choices stay on this device. No usage counts are sent. Rules, rewards, odds and levels stay the same.";</script></body>')
-    fair = fair.replace('</head>', '<style>' + read(WEB / 'ui.css') + '</style></head>')
-    fair = fair.replace('<body>', '<body><a class="btn" href="index.html">Back to Forkade</a>')
+    fair = fair.replace('</head>', '<style>' + read(WEB / 'ui.css') + read(WEB / 'world.css') + '</style></head>')
+    fair = fair.replace('<body>', '<body><a class="btn" href="index.html"><arcade-label msg="fair.return"></arcade-label></a>')
     fair_policy="default-src 'none'; script-src 'wasm-unsafe-eval' "+' '.join(sorted(hashes(fair)))+policy[policy.index('; style-src'):]
     fair=once(fair,'<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+fair_policy+'"><link rel="icon" href="data:,">')
     files = {'index.html':html.encode(), 'fair.html':fair.encode(), 'LICENSE.txt':read(ROOT/'LICENSE').encode(), 'THIRD_PARTY_NOTICES.txt':read(ROOT/'THIRD_PARTY_NOTICES').encode()}
@@ -141,12 +136,12 @@ def build_skyhop(output):
     engine = section(engine, '  /* ---------------------------------------------------------- rewards', '  // Procedural worlds', read(SOURCE/'skyhop-local.js')+'\n')
     engine = section(engine, '  const Input = {', '  /* ------------------------------------------------------------- sound', read(SOURCE/'skyhop-input.js')+'\n')
     engine = once(engine, '    addEventListener("keydown", e => { if (e.code === "Escape") stop(); });', '')
-    engine = once(engine, '"P resume   ESC menu"', '"Press P or Resume"')
+    engine = once(engine, "hud('resume')", '"Press P or Resume"')
     engine = once(engine, 'if (this._ac && this._ac.state === "suspended") this._ac.resume();', 'if (this._ac && ["suspended","interrupted"].includes(this._ac.state)) this._ac.resume();')
     engine = once(engine, '      this.rewind.overlay(ctx, this.W, this.H);', "      if(this.rewind.active&&!settings.reduceMotion){ctx.fillStyle='rgba(160,123,255,.12)';ctx.fillRect(0,0,this.W,this.H);}")
     engine = section(engine, '      // best-score line under', '      // reward toasts', '')
-    engine = once(engine, "      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||'Assist',16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});", '')
-    engine = once(engine, '      text(ctx, `${rewards.cores()} cores`, this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });', '')
+    engine = once(engine, "      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||hud('assist'),16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});", '')
+    engine = once(engine, '      text(ctx, ui?.cores(\'count\',rewards.cores())??number(rewards.cores()), this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });', '')
     engine = once(engine, '    ctx.font = `${bold ? "bold " : ""}${size}px Consolas, "SF Mono", ui-monospace, monospace`;', '    size=Math.max(size,12*ctx.canvas.width/(ctx.canvas.clientWidth||ctx.canvas.width));\n    ctx.font = `${bold ? "bold " : ""}${size}px Consolas, "SF Mono", ui-monospace, monospace`;')
     # Render ticks are fixed at 60 Hz: no jump-height changes on 144/165 Hz displays.
     engine = once(engine, '    current.frame(ctx, dt);\n    Input.clearPressed();', '    loop.debt=(loop.debt||0)+dt;\n    while(loop.debt>=1/60){current.frame(ctx,1/60);Input.clearPressed();loop.debt-=1/60;}')
@@ -156,7 +151,7 @@ def build_skyhop(output):
     game=read(WEB/'games/skyhop.js')
     # Only the renderer's HUD is replaced by accessible CSS-sized text outside play.
     game=section(game, '      // A rewound apex can be near', '    }\n  }\n  NE.register', '')
-    for marker, code in [('SETTINGS', settings), ('ENGINE', engine), ('GAME', game), ('SHELL', read(SOURCE/'skyhop.js'))]:
+    for marker, code in [('SETTINGS', settings), ('ENGINE', read(WEB/'arcade-messages.js')+'\n'+read(WEB/'locale.js')+'\n'+engine), ('GAME', game), ('SHELL', read(SOURCE/'skyhop.js'))]:
         html = once(html, '/* '+marker+' */', code)
     policy = "default-src 'none'; script-src " + ' '.join(sorted(hashes(html))) + "; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     html = once(html, '<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'">')

@@ -30,7 +30,7 @@ DOCS = {
   ("Rumble replays and Forge", "Only if you tap Post, Rumble stores your anonymous input replay, preset nickname and avatar look with your score for up to three days; other players can race that posted ghost. Rumble 2 additionally stores the selected hero, difficulty, abilities and upgrade choices needed to validate the replay. Before Post, its anonymous two-hour run token binds the selected hero, difficulty, weekly mode and equipped gadget; it contains no player ID. All ranked games bind a server-issued seed to their single-use run token. Local XP, mastery and the cosmetics collection are not sent. Friend links expose only the same explicitly posted ghost and expire with it after three days. Live co-op is optional: Play with a friend or Join friend sends your game controls and fixed emote IDs to our Cloudflare room service. It assigns a preset nickname and a six-character room code; friends see the shared game state and preset names, never your device player ID. No voice, typed chat, contacts or device details are sent. Share room links only with friends; anyone with a link can join until four places are filled. Rooms and their temporary state are deleted after 30 minutes without valid input. Salted network hashes limit joins for one minute and are removed after their window. Aggregate daily room/message budget counters contain no player records. Co-op has no ranked scores, Road XP or core rewards; solo works without it. We replay the inputs to check the score, but cannot guarantee every player is honest. Only Publish shares a Forge preset configuration, a preset name and your random device key for up to 90 days. No typed names, contacts or executable game code are accepted. Weekly Forge play counts increase after a run has started for at least ten seconds, when anonymous counting is enabled; they are play counts, not unique people, and expire after two weeks. Reports retain a random reporter device key for up to 60 days to prevent duplicate reports."),
   ("Promo codes (only if you redeem)", "A redemption stores the code and a salted hash of your random device ID, to prevent repeat use, until the owner deletes that code. It stores no name or raw IP address. A separately salted network-address hash limits attempts to 10 per minute and expires after 60 seconds. A separate per-code, per-day network hash limits successful claims to five and expires within 24 hours. Clearing storage does not reset this network limit. Cores and cosmetic rewards stay on your device; they never change scores, rankings or badges. Clearing local storage removes your rewards and device key."),
   ("Who handles it", "Vercel hosts the site and runs the rankings and counting functions. Upstash stores the rankings and daily counts. GitHub hosts the open-source code and any game you choose to submit there. Each gets only what it needs. Data may be processed outside Singapore with contractual and technical safeguards."),
-  ("Cookies and ads", "Forkade sets no cookies and shows no ads. We never sell data and never share it for advertising."),
+  ("Cookies and ads", "Forkade uses a first-party cookie and local storage to remember your language and country choice. We use the estimated country once to suggest a language and never store or track that estimate. We show no ads. We never sell data and never share it for advertising."),
   ("Retention", "Daily counts are kept for about 13 months. Run tokens expire in two hours and are consumed on submission. Daily boards and pending scores expire after three days. Weekly boards expire after 3 weeks. All-time scores stay until you remove them or we remove them for breaking the rules. Most spam-check hashes expire after 60 seconds. Wrong owner-key attempts use a salted network hash for ten minutes; after five failures, further wrong attempts are blocked until that window ends. Promo daily network limits expire within 24 hours. Moderation reasons and decision sources are kept in a capped history (100 decisions, up to 90 days); the affected player can see a notice for 60 days."),
   ("Your rights", f"Singapore's PDPA is our baseline. Where EU or UK law applies you may also request access, correction, deletion, restriction, portability or object, and may complain to your local regulator. Remove your rankings data instantly with <b>Remove my scores</b> in Rankings, or email {EMAIL} with your player ID from the Delete my data page."),
   ("Children", "Forkade is made to be played by everyone. Players under 13 should ask a parent before posting a nickname to the rankings."),
@@ -79,27 +79,29 @@ TPL = """<!doctype html>
   @media (max-width:600px){{ .cf{{align-items:flex-end; padding:0;}} .cf .sh{{border-radius:var(--r-lg) var(--r-lg) 0 0; padding-bottom:calc(var(--s5) + env(safe-area-inset-bottom));}} .cf .row .btn{{flex:1;}} }}
   @media (prefers-reduced-motion:reduce){{ .btn{{transition:none;}} }}
 </style><link rel="stylesheet" href="/ui.css">
-</head><body><main>
-<a class="back" href="index.html">&larr; Back to the arcade</a>
+<link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head><body><main>
+<a class="back" href="index.html"><arcade-label msg="docs.back"></arcade-label></a>
+<article data-world-legal lang="en" dir="ltr">
 <div class="eyebrow">{eyebrow}</div>
 <h1>{title}</h1>
 <div class="meta">Version {version} &middot; Last updated {updated} &middot; English is the official version.</div>
 <div class="draft">Plain-language product draft. It has not been reviewed by a lawyer.</div>
 <p class="intro">{intro}</p>
 {sections}
+</article>
 {extra}
-<p style="margin-top:var(--s5)">Questions? <a href="mailto:{email}">{email}</a></p>
-<nav class="docs"><a href="fair.html">Fair play</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="guidelines.html">Community rules</a> &middot; <a href="delete.html">Delete my data</a> &middot; &copy; 2026 IAMYNOUI (UEN 53535234D)</nav>
-</main>{script}</body></html>
+<p style="margin-top:var(--s5)"><arcade-label msg="docs.questions"></arcade-label> <a href="mailto:{email}">{email}</a></p>
+<nav class="docs"><a href="fair.html"><arcade-label msg="menu.fair"></arcade-label></a> &middot; <a href="terms.html"><arcade-label msg="gallery.terms"></arcade-label></a> &middot; <a href="privacy.html"><arcade-label msg="gallery.data"></arcade-label></a> &middot; <a href="guidelines.html"><arcade-label msg="gallery.rules"></arcade-label></a> &middot; <a href="delete.html"><arcade-label msg="gallery.delete"></arcade-label></a> &middot; &copy; 2026 IAMYNOUI (UEN 53535234D)</nav>
+</main>{script}<footer><div data-world-row=""></div></footer></body></html>
 """
 DELETE_EXTRA = """<div class="box">
-  <p>Your player ID on this device: <code id="pid">none yet (you haven't posted a score here)</code></p>
-  <p><button class="btn btn-danger" id="wipe">Clear this device</button> <span id="wmsg"></span></p>
+  <p><arcade-label msg="docs.player"></arcade-label> <code id="pid"><arcade-label msg="docs.none"></arcade-label></code></p>
+  <p><button class="btn btn-danger" id="wipe"><arcade-label msg="docs.clear"></arcade-label></button> <span id="wmsg"></span></p>
 </div>
 <div class="cf" id="cf" hidden role="dialog" aria-modal="true" aria-labelledby="cf-t"><div class="sh">
-  <h2 id="cf-t">Clear this device?</h2>
-  <p>This deletes your scores, cores, badges, skins, settings and Playground draft in this browser. Posted rankings stay until you remove them in Rankings. This cannot be undone.</p>
-  <div class="row"><button class="btn" id="cf-no">Cancel</button><button class="btn btn-danger" id="cf-yes">Clear</button></div>
+  <h2 id="cf-t"><arcade-label msg="docs.ask"></arcade-label></h2>
+  <p><arcade-label msg="docs.warning"></arcade-label></p>
+  <div class="row"><button class="btn" id="cf-no"><arcade-label msg="docs.cancel"></arcade-label></button><button class="btn btn-danger" id="cf-yes"><arcade-label msg="docs.yes"></arcade-label></button></div>
 </div></div>"""
 DELETE_JS = """<script>
   try { const id = JSON.parse(localStorage.getItem("forkade-pid") || "null"); if (id) document.getElementById("pid").textContent = id; } catch (_) {}
@@ -112,8 +114,8 @@ DELETE_JS = """<script>
   document.getElementById("cf-yes").onclick = () => {
     cf.hidden = true;
     try { Object.keys(localStorage).filter(k => /^(forkade-|neon-)/.test(k)).forEach(k => localStorage.removeItem(k));
-      b.classList.add("done"); b.disabled = true; b.textContent = "\u2713 Cleared"; m.textContent = "This device's Forkade progress is cleared."; }
-    catch (_) { m.textContent = "Your browser blocked this. Clear this site's data in your browser settings instead."; }
+      b.classList.add("done"); b.disabled = true; b.textContent = ArcadeText.t('docs.done'); m.textContent = ArcadeText.t('docs.success'); }
+    catch (_) { m.textContent = ArcadeText.t('docs.blocked'); }
   };
 </script>"""
 root = pathlib.Path(__file__).resolve().parent.parent / "web"

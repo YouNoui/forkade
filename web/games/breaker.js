@@ -40,8 +40,8 @@
       if (this.state !== "play") { if (I.pressed.Enter) this.reset(); return; }
       this.elapsed+=dt;this.wide=Math.max(0,this.wide-dt);this.fire=Math.max(0,this.fire-dt);this.pw=this.wide>0?170:110;
       if(this.elapsed>=this.nextCell){this.nextCell+=35;if(this.drops.length<6)this.drops.push({x:this.W/2,y:this.H*.35,life:12,kind:Math.floor(this.elapsed/35)%2});}
-      if(this.elapsed>=this.nextCore){this.nextCore+=120;const br=this.bricks[Math.floor(this.bricks.length/2)];if(br){br.special=2;br.hp=5;this.juice?.hit(this.W/2,130,'Reactor core · +500',true);}}
-      for(const d of this.drops){d.y+=110*dt;d.life-=dt;if(Math.abs(d.y-(this.H-65))<25&&Math.abs(d.x-this.paddle)<this.pw/2+12){d.life=0;if(d.kind===0)this.wide=12;else this.fire=8;this.juice?.hit(this.paddle,this.H-130,d.kind===0?'WIDE · 12s':'BLAZE · 8s',true);NE.sfx.pickup();}}let alive=0;for(const d of this.drops)if(d.life>0&&d.y<this.H+20)this.drops[alive++]=d;this.drops.length=alive;
+      if(this.elapsed>=this.nextCore){this.nextCore+=120;const br=this.bricks[Math.floor(this.bricks.length/2)];if(br){br.special=2;br.hp=5;this.juice?.hit(this.W/2,130,NE.gameLabel('endless.reactor'),true);}}
+      for(const d of this.drops){d.y+=110*dt;d.life-=dt;if(Math.abs(d.y-(this.H-65))<25&&Math.abs(d.x-this.paddle)<this.pw/2+12){d.life=0;if(d.kind===0)this.wide=12;else this.fire=8;this.juice?.hit(this.paddle,this.H-130,d.kind===0?NE.gameLabel('campaign.wide',12):NE.gameLabel('endless.blaze',8),true);NE.sfx.pickup();}}let alive=0;for(const d of this.drops)if(d.life>0&&d.y<this.H+20)this.drops[alive++]=d;this.drops.length=alive;
       const click = I.mouse.down && !this.prevDown; this.prevDown = I.mouse.down;
       if (this.phase === "clear") {
         if (I.pressed.Space || I.pressed.Enter || click) { this.level++; this.buildWall(); NE.sfx.ui(); }
@@ -76,22 +76,22 @@
           if ((br.hp-=this.fire>0?3:1)<=0) {let destroyed=1;this.score+=15*this.level;
             if(br.special===1){for(const other of this.bricks)if(other!==br&&other.hp>0&&Math.hypot(other.x-br.x,other.y-br.y)<100){other.hp=0;destroyed++;this.score+=15*this.level;this.particles.emit(other.x+this.brickW/2,other.y+12,other.c,{n:6,speed:4});}}
             if(br.special===2){this.score+=500;this.shield=1;}
-            this.breaks+=destroyed;while(this.breaks>=this.goal){this.score+=75;this.goal+=5;this.juice?.hit(this.W/2,140,'5 BRICKS +75',true);}
+            this.breaks+=destroyed;while(this.breaks>=this.goal){this.score+=75;this.goal+=5;this.juice?.hit(this.W/2,140,NE.gameLabel('endless.bricks',5)+' +75',true);}
             this.juice?.hit(this.bx,this.by,'+'+(15*this.level*destroyed),br.special>0);NE.sfx.pickup();this.bricks=this.bricks.filter(b=>b.hp>0);
           }
           else { this.score += 5; NE.sfx.hit(); }
           break;
         }
       }
-      if(this.shield&&this.by>this.H-28&&this.bvy>0){this.shield=0;this.by=this.H-32;this.bvy=-Math.abs(this.bvy);this.juice?.hit(this.bx,this.by-30,'Safety pulse',true);}
+      if(this.shield&&this.by>this.H-28&&this.bvy>0){this.shield=0;this.by=this.H-32;this.bvy=-Math.abs(this.bvy);this.juice?.hit(this.bx,this.by-30,NE.gameLabel('endless.safe'),true);}
       if (this.by > this.H + 10) {
-        this.lives -= 1; this.shake.add(7);this.juice?.hit(this.W/2,this.H*.6,"Pulse lost",true,true);
+        this.lives -= 1; this.shake.add(7);this.juice?.hit(this.W/2,this.H*.6,NE.gameLabel('endless.lost'),true,true);
         if (this.lives <= 0) this.state = "over"; else this.stuck = true;
       }
       if (!this.bricks.length) {
         this.bonus = 250 * this.level; this.score += this.bonus;
         this.lives = Math.min(5, this.lives + 1); this.phase = "clear"; NE.sfx.win();
-        this.reward(5 + 5 * this.level, `wall ${this.level} cleared`, "wall" + this.level);
+        this.reward(5 + 5 * this.level, NE.gameLabel('clear',this.level), "wall" + this.level);
       }
     }
     snapshot() {
@@ -118,20 +118,20 @@
       NE.glowRect(ctx, P.cyan, this.paddle - this.pw / 2, this.H - 68, this.pw, 14, 7);
       NE.drawEcho(ctx, this.paddle, this.H - 86, 12, P.cyan, 1, this.t);
       NE.glowCircle(ctx, P.white, this.bx, this.by, 7);
-      NE.text(ctx, String(this.score), 20, 16, { size: 40 });
+      NE.text(ctx, NE.number(this.score), 20, 16, { size: 40 });
       for (let i = 0; i < this.lives; i++) NE.glowCircle(ctx, P.cyan, this.W - 30 - i * 26, 28, 7);
-      NE.text(ctx,`Forge ${this.level} · ${this.breaks%5}/5 bricks · +75`,22,60,{size:17,color:"#ffe0b1",glow:false});
-      if(this.wide>0||this.fire>0)NE.text(ctx,this.wide>0?"Wide "+Math.ceil(this.wide)+"s":"Blaze "+Math.ceil(this.fire)+"s",this.W-20,90,{size:18,align:"right",color:P.lime,glow:false});
+      NE.text(ctx,[NE.gameLabel('hud.level',this.level),NE.gameLabel('endless.bricks',this.breaks%5+'/5')].join(' · ')+' · +75',22,60,{size:17,color:"#ffe0b1",glow:false});
+      if(this.wide>0||this.fire>0)NE.text(ctx,this.wide>0?NE.gameLabel('campaign.wide',Math.ceil(this.wide)):NE.gameLabel('endless.blaze',Math.ceil(this.fire)),this.W-20,90,{size:18,align:"right",color:P.lime,glow:false});
       if (this.stuck && this.state === "play")
-        NE.text(ctx, "SPACE or click to launch", this.W / 2, this.H - 110, { size: 16, color: P.dim, align: "center" });
+        NE.text(ctx, NE.gameLabel('endless.launch'), this.W / 2, this.H - 110, { size: 16, color: P.dim, align: "center" });
       if (this.state === "over")
-        {NE.banner(ctx,this.W,this.H,"Forge run",`${this.breaks} bricks · ${this.level-1} walls · combo ${this.juice?.best||0}`);const gap=NE.scores.get(this.id)-this.score;NE.text(ctx,gap>0?gap+' points to your best':this.assisted?'Assist run':'Your best forge',this.W/2,this.H/2+130,{size:18,align:'center',glow:false});}
+        {NE.banner(ctx,this.W,this.H,NE.gameLabel('endless.forge'),[NE.gameLabel('endless.bricks',this.breaks),NE.gameLabel('walls',this.level-1),NE.gameLabel('best',this.juice?.best??0)].join(' · '));const gap=NE.scores.get(this.id)-this.score;NE.text(ctx,gap>0?NE.gameLabel('hop.gap',gap):this.assisted?NE.gameLabel('hud.assist'):NE.gameLabel('hud.high'),this.W/2,this.H/2+130,{size:18,align:'center',glow:false});}
       if (this.phase === "clear" && this.state === "play")
-        NE.banner(ctx, this.W, this.H, `Wall ${this.level} cleared!`, `+${this.bonus} and +1 life   -   SPACE / click for wall ${this.level + 1}`);
+        NE.banner(ctx, this.W, this.H, NE.gameLabel('clear',this.level), NE.gameLabel('endless.life',this.bonus));
     }
   }
   NE.register("breaker",
-    { polished:true,scene:"forge",world:["#160e12","#392317","#ffb23f"],music:{root:220,tempo:120,wave:"sine"},hint:"Drag to aim · tap / space to launch", touch: "lr", title: "Pulse Breaker", genre: "Brick-breaker", color: P.amber,
+    { polished:true,scene:"forge",world:["#160e12","#392317","#ffb23f"],music:{root:220,tempo:120,wave:"sine"},hint:NE.gameLabel('endless.drag'), touch: "lr", title: "Pulse Breaker", genre: "Brick-breaker", color: P.amber,
       desc: "Crack luminous forge crystals, trigger blast cascades and catch wide/blaze cells. A safety pulse catches one miss; rewind catches the next." },
     Breaker);
 })();
