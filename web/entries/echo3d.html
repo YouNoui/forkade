@@ -818,20 +818,20 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 <link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head>
 <body>
   <!-- install bar (playbook section 11): slim, pushes the page down, menu only -->
-  <div class="installbar" id="installbar" role="region" aria-label="Install FORKADE" hidden>
+  <div class="installbar" id="installbar" role="region" hidden>
     <img src="icons/icon-192.png" alt="" width="28" height="28">
-    <span class="ib-text"><b>Install FORKADE</b><span class="ib-dash"> &mdash; </span><span class="ib-sub">faster, works like an app</span></span>
-    <button class="ib-go btn btn-sm" id="ib-go" type="button" aria-label="Install FORKADE">Install</button>
-    <button class="ib-x btn btn-sm" id="ib-x" type="button" aria-label="Hide the install bar for 3 days">&times;</button>
+    <span class="ib-text"><b><arcade-label msg="install.title"></arcade-label></b><span class="ib-dash"> &mdash; </span><span class="ib-sub"><arcade-label msg="install.hint"></arcade-label></span></span>
+    <button class="ib-go btn btn-sm" id="ib-go" type="button"><arcade-label msg="install.button"></arcade-label></button>
+    <button class="ib-x btn btn-sm" id="ib-x" type="button">&times;</button>
   </div>
   <div class="modal" id="ios-install" hidden role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
     <div class="sheet ios-sheet">
-      <button class="x btn" id="ios-install-close" type="button" aria-label="Close">&times;</button>
-      <h2 id="ios-install-title">Install FORKADE</h2>
+      <button class="x btn" id="ios-install-close" type="button">&times;</button>
+      <h2 id="ios-install-title"><arcade-label msg="install.title"></arcade-label></h2>
       <ol class="ios-steps">
-        <li>Tap <b>Share</b> <span aria-hidden="true">(the square with an arrow &#8679;)</span> in Safari&rsquo;s toolbar.</li>
-        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-        <li>Tap <b>Add</b>. FORKADE opens full screen and works offline.</li>
+        <li><arcade-label msg="install.safari"></arcade-label></li>
+        <li><arcade-label msg="install.home"></arcade-label></li>
+        <li><arcade-label msg="install.add"></arcade-label></li>
       </ol>
     </div>
   </div>
@@ -1526,6 +1526,9 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
     /* ---------- PWA: install button + service worker ---------- */
     let deferredPrompt = null;
+    for (const [id,key] of Object.entries({installbar:'install.title','ib-go':'install.title','ib-x':'install.hide','ios-install-close':'picker.close'})) {
+      document.getElementById(id).setAttribute('aria-label',ArcadeText.t(key));
+    }
     const installBtn = document.getElementById("install");
     installBtn.textContent = ArcadeText.t("menu.install");
     document.querySelector(".dlfile").textContent = ArcadeText.t("menu.download");
@@ -1545,11 +1548,9 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         if (r && r.outcome === "accepted") { installBtn.classList.remove("show"); return; }
       }
       const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (ua.includes("Mac") && "ontouchend" in document);
-      dlmsg.innerHTML = ios
-        ? "<b>iPhone / iPad:</b> tap the <b>Share</b> button (square with an arrow) in Safari, then <b>Add to Home Screen</b>. FORKADE then opens full-screen and works offline."
-        : /Android/.test(ua)
-        ? "<b>Android:</b> open the browser menu <b>&#8942;</b> and tap <b>Install app</b> (or <b>Add to Home screen</b>). It then works offline."
-        : "<b>Computer:</b> in Chrome or Edge, click the <b>install</b> icon at the right of the address bar (or menu &rarr; <b>Install FORKADE</b>). Or grab the single file below.";
+      dlmsg.textContent = ios
+        ? ['safari','home','add'].map(k=>ArcadeText.t('install.'+k)).join(' ')
+        : ArcadeText.t(/Android/.test(ua) ? 'install.android' : 'install.desktop');
       dlbox.hidden = !dlbox.hidden;
     });
     window.addEventListener("appinstalled", () => { installBtn.classList.remove("show"); dlbox.hidden = true; });

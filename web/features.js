@@ -111,7 +111,7 @@
   nick.addEventListener('input', () => { try { localStorage.setItem('neon-player', nick.value.trim() || 'ECHO'); } catch (_) {}
     const label = nick.closest('label'); let tick = label.querySelector('.saved');
     if (!tick) { tick = document.createElement('span'); tick.className = 'saved'; tick.setAttribute('role', 'status'); label.appendChild(tick); }
-    tick.textContent = '✓ Saved'; tick.classList.add('on'); clearTimeout(tick._t); tick._t = setTimeout(() => tick.classList.remove('on'), 1600); });
+    tick.textContent = '✓ '+ArcadeText.t('picker.saved'); tick.classList.add('on'); clearTimeout(tick._t); tick._t = setTimeout(() => tick.classList.remove('on'), 1600); });
   document.getElementById('close-settings').onclick = closeSettings;
   settings.addEventListener('click', e => { if (e.target === settings) closeSettings(); });
   settings.addEventListener('keydown', e => {
@@ -125,14 +125,14 @@
     // say it's saved, right where the change happened
     const label = e.target.closest('label'); let tick = label.querySelector('.saved');
     if (!tick) { tick = document.createElement('span'); tick.className = 'saved'; tick.setAttribute('role', 'status'); label.appendChild(tick); }
-    tick.textContent = '✓ Saved'; tick.classList.add('on'); clearTimeout(tick._t); tick._t = setTimeout(() => tick.classList.remove('on'), 1600);
+    tick.textContent = '✓ '+ArcadeText.t('picker.saved'); tick.classList.add('on'); clearTimeout(tick._t); tick._t = setTimeout(() => tick.classList.remove('on'), 1600);
   });
   for (const parent of [document.querySelector('.wallet .wbtns') || document.querySelector('.wallet'), document.querySelector('.stagebar')]) {
-    const btn = document.createElement('button'); btn.className = 'btn btn-sm mute settings-button'; btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3M4 4l2 2m8 8 2 2M4 16l2-2m8-8 2-2"/></svg>Settings'; btn.onclick = showSettings; parent.appendChild(btn);
+    const btn = document.createElement('button'); btn.className = 'btn btn-sm mute settings-button'; btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3M4 4l2 2m8 8 2 2M4 16l2-2m8-8 2-2"/></svg><arcade-label msg="menu.settings"></arcade-label>'; btn.onclick = showSettings; parent.appendChild(btn);
   }
   window.addEventListener('message', e => { if (e.source===gframe.contentWindow && e.data?.t==='forkade-settings-open') showSettings(); });
-  const share = document.createElement('button'); share.id='pb-share'; share.className='btn'; share.textContent='Share'; document.getElementById('pb-post').after(share);
-  const again = document.createElement('button'); again.id='pb-again'; again.className='btn btn-link'; again.textContent='\u21bb Play again';
+  const share = document.createElement('button'); share.id='pb-share'; share.className='btn'; share.textContent=ArcadeText.t('daily.share'); document.getElementById('pb-post').after(share);
+  const again = document.createElement('button'); again.id='pb-again'; again.className='btn btn-link'; again.textContent='↻ '+ArcadeText.t('daily.again');
   again.onclick = () => { const L = F.board.last; if (L) requestGame(L.id); }; share.after(again);
   share.onclick = async () => {
     const L = F.board.last; if (!L) return;
@@ -149,31 +149,39 @@
   try { if (!localStorage.getItem('forkade-pid')) claim.hidden = true; } catch (_) {}
   // first visit: the Start here card comes before everything else
   { const start = grid.querySelector('.card.start'); if (start) grid.prepend(start); }
+  const dailyText=(key,args)=>ArcadeText.t('daily.'+key,args);
+  const clockDigits=new Intl.NumberFormat(ArcadeText.lang,{minimumIntegerDigits:2,numberingSystem:'latn'});
   function dailyPaint() {
     const d = D.challenge(), seconds = Math.max(0, Math.floor((d.next-Date.now())/1000));
-    const countdown = [Math.floor(seconds/3600), Math.floor(seconds/60)%60, seconds%60].map(x=>String(x).padStart(2,'0')).join(':');
+    const countdown = [Math.floor(seconds/3600), Math.floor(seconds/60)%60, seconds%60].map(x=>clockDigits.format(x)).join(':');
+    const next=dailyText('next',{game:GAME_NAMES()[d.game],time:countdown});
     if (dailyCard.classList.contains('menu-row')) {
-      dailyCard.querySelector('small').textContent = GAME_NAMES()[d.game]+' · Next in '+countdown;
+      dailyCard.querySelector('small').textContent = next;
       return;
     }
-    dailyCard.innerHTML = `<h3 class="name">Daily challenge</h3><div>${GAME_NAMES()[d.game]}</div><p class="desc">Same seed. Same level. +25 local cores for finishing. Resets at midnight Singapore.</p><span class="play dplay">&#9654; Play today's challenge</span> <span class="dnext">Next in ${countdown}</span>`;
+    dailyCard.innerHTML = '<h3 class="name"></h3><div></div><p class="desc"></p><span class="play dplay"></span> <span class="dnext"></span>';
+    dailyCard.querySelector('h3').textContent=dailyText('title');
+    dailyCard.querySelector('.desc').textContent=ArcadeText.t('menu.rules');
+    dailyCard.querySelector('.play').textContent='▶ '+ArcadeText.t('menu.daily');
+    dailyCard.querySelector('.dnext').textContent=next;
   }
   dailyPaint(); setInterval(dailyPaint,1000);
   dailyCard.onclick = () => { const d=D.challenge(); openGame(d.game, { seed:d.seed, daily:d.date }); };
   claim.onclick = async () => {
     const d=D.challenge(Date.now()-86400000), key='forkade-daily-top10:'+d.date;
-    UI.busy(claim, 'Checking\u2026');
+    const date=new Intl.DateTimeFormat(ArcadeText.lang,{timeZone:'Asia/Singapore',numberingSystem:'latn',dateStyle:'medium'}).format(new Date(d.date+'T00:00:00+08:00'));
+    UI.busy(claim, dailyText('busy'));
     try {
-      if (localStorage.getItem(key)) return toast('Already claimed for '+d.date+'.');
-      if (!localStorage.getItem('forkade-pid')) return toast('Post a daily score first to enter the top 10.');
+      if (localStorage.getItem(key)) return toast(dailyText('already',{date}));
+      if (!localStorage.getItem('forkade-pid')) return toast(dailyText('first',{date}));
       const result=await F.board.top(d.game,'daily',d.date);
-      if (!result.me || result.me.rank > 10) return toast('No top-10 finish on '+d.date+'.');
-      localStorage.setItem(key,'1'); F.rewards.add(75); refreshRewards(); toast('Daily top 10! +75 cores'); UI.burst(claim);
-    } catch(e) { toast(e.message); }
+      if (!result.me || result.me.rank > 10) return toast(dailyText('miss',{date}));
+      localStorage.setItem(key,'1'); F.rewards.add(75); refreshRewards(); toast(dailyText('win',{date})); UI.burst(claim);
+    } catch(e) { toast(dailyText('error')); }
     finally { UI.reset(claim); }
   };
   const dailyTab = document.createElement('button'); dailyTab.dataset.period='daily'; dailyTab.textContent=ArcadeText.t('ranks.day'); document.querySelector('#ranks .rtabs.small').appendChild(dailyTab);
-  const more=document.createElement('button');more.id='more-games';more.className='btn';more.textContent='More games';grid.after(more);
+  const more=document.createElement('button');more.id='more-games';more.className='btn';more.textContent=ArcadeText.t('daily.more');grid.after(more);
   let expanded=false;try{expanded=localStorage.getItem('forkade-more-games')==='1';}catch(_){}
   const extra=[...grid.querySelectorAll('.card')].filter(c=>!c.classList.contains('daily')).slice(4);
   function paintMore(){extra.forEach(c=>c.hidden=!expanded);more.textContent=expanded?'Fewer games':'More games ('+extra.length+')';more.setAttribute('aria-expanded',String(expanded));}

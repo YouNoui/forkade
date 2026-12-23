@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 543 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 563 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -94,6 +94,17 @@ Sample scores only. Confirmed all-time empty results and daily outage handling, 
 Opened the generated single file in offline Chrome at 390px and changed the language twice through the picker. Confirmed German LTR and Arabic RTL after reload. The collection portal also packaged locally.
 
 - download/forkade.html · [Arabic](ar-download.png) · [German](de-download.png)
+
+## Challenge timer and offline instructions
+
+The timer uses a complete localized message on every tick. The calendar still uses Singapore midnight. Browser-specific instructions were exercised with simulated user agents at 390px, without installing an app.
+
+|Language|Daily menu|Install instructions|
+|---|---|---|
+|de|[timer](de-daily.png)|[install](de-install.png)|
+|ar|[timer](ar-daily.png)|[install](ar-install.png)|
+|ja|[timer](ja-daily.png)|[install](ja-install.png)|
+|th|[timer](th-daily.png)|[install](th-install.png)|
 
 ## Remaining
 
