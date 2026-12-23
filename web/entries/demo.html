@@ -856,7 +856,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       </div>
       <div class="goal" id="goal" hidden><div class="g-t"><span id="g-name"></span><span id="g-num"></span></div><div class="g-bar" role="progressbar" aria-labelledby="g-name" id="g-bar"><i id="g-fill"></i></div><div id="g-hint" style="margin-top:var(--s1)"></div></div>
     </div>
-    <h2 class="gallery-title">Classic arcade <span>&middot; tap one to play</span></h2>
+    <h2 class="gallery-title"></h2>
     <div class="grid" id="grid"></div>
     <section class="closing" aria-label="Start playing">
       <p class="closing-line">One tap, no account, and every mistake can be rewound. <span>Go on, have a go.</span></p>
@@ -869,14 +869,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <a class="dlfile" href="download/forkade.html" download="forkade.html"></a>
       </div>
     </div>
-    <div class="foot">
-      <a href="https://github.com/YouNoui/forkade" target="_blank" rel="noopener noreferrer">Fork it on GitHub</a><br>
-      Built with HTML5 Canvas + JavaScript &middot; MIT licensed &middot; fork it, extend it, add your own.<br>
-      In every game: hold <b>R</b> or <b>Shift</b> to rewind &middot; <b>P</b> pause &middot; <b>Esc</b> back to menu.
-      <span class="nodata"> Progress stays on this device. No tracking cookies or third-party trackers. Anonymous counts are on by default; switch them off in Settings. Online rounds start anonymous timing tokens; only Post shares your nickname and score.</span>
-      <span class="legal"><a href="fair.html">Fair play</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="guidelines.html">Community rules</a> &middot; <a href="delete.html">Delete my data</a> &middot; <a href="mailto:hello@iamynoui.com">Contact</a> &middot; &copy; 2026 <a href="https://iamynoui.com/" target="_blank" rel="noopener noreferrer">IAMYNOUI</a> &middot; UEN 53535234D</span>
-      <span class="legal more-from">More from IAMYNOUI: <a href="https://www.marblepot.com/" target="_blank" rel="noopener noreferrer">Marblepot</a> &middot; <a href="https://tikki.chat/" target="_blank" rel="noopener noreferrer">Tikki</a> &middot; <a href="https://breekit.com/" target="_blank" rel="noopener noreferrer">breekit</a></span>
-    </div>
+    <div class="foot"></div>
   </div>
 
   <div class="modal" id="locker" hidden>
@@ -1002,6 +995,15 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         document.body.appendChild(b); setTimeout(() => b.remove(), 1000);
       }
     };
+    document.querySelector('.gallery-title').textContent = ArcadeText.t('gallery.title');
+    document.querySelector('.foot').innerHTML = `
+      <a href="https://github.com/YouNoui/forkade" target="_blank" rel="noopener noreferrer">${ArcadeText.t('gallery.fork')}</a><br>
+      ${ArcadeText.t('gallery.license')}<br>
+      ${ArcadeText.t('gallery.keys')}
+      <span class="nodata"> ${ArcadeText.t('gallery.privacy')}</span>
+      <span class="legal"><a href="fair.html">${ArcadeText.t('menu.fair')}</a> &middot; <a href="terms.html">${ArcadeText.t('gallery.terms')}</a> &middot; <a href="privacy.html">${ArcadeText.t('gallery.data')}</a> &middot; <a href="guidelines.html">${ArcadeText.t('gallery.rules')}</a> &middot; <a href="delete.html">${ArcadeText.t('gallery.delete')}</a> &middot; <a href="mailto:hello@iamynoui.com">${ArcadeText.t('gallery.contact')}</a> &middot; &copy; 2026 <a href="https://iamynoui.com/" target="_blank" rel="noopener noreferrer">IAMYNOUI</a> &middot; UEN 53535234D</span>
+      <span class="legal more-from">${ArcadeText.t('gallery.more')}: <a href="https://www.marblepot.com/" target="_blank" rel="noopener noreferrer">Marblepot</a> &middot; <a href="https://tikki.chat/" target="_blank" rel="noopener noreferrer">Tikki</a> &middot; <a href="https://breekit.com/" target="_blank" rel="noopener noreferrer">breekit</a></span>
+    `;
     const grid = document.getElementById("grid");
     const stage = document.getElementById("stage");
     const canvas = document.getElementById("game");
@@ -1010,7 +1012,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
     function refreshBest() {
       document.querySelectorAll(".best[data-id]").forEach(el => {
-        el.innerHTML = "BEST <b>" + Forkade.scores.get(el.dataset.id) + "</b>";
+        el.innerHTML = ArcadeText.t('gallery.best') + " <b>" + ArcadeText.number(Forkade.scores.get(el.dataset.id)) + "</b>";
       });
       refreshRewards();
     }
@@ -1298,13 +1300,13 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <div class="num">${String(i + 1).padStart(2, "0")}</div>
         <div class="dot"><span></span></div>
         <h3 class="name">${m.title}</h3>
-        <div class="genre">${m.genre}</div>
-        <p class="desc">${m.desc}</p>
-        <span class="play">&#9654; Play now</span>
-        <div class="best" data-id="${g.id}">BEST <b>${Forkade.scores.get(g.id)}</b></div>
+        <div class="genre">${ArcadeText.t('gallery.'+g.id)}</div>
+        <p class="desc">${ArcadeText.t('gallery.'+g.id+'Info')}</p>
+        <span class="play">&#9654; ${ArcadeText.t('gallery.play')}</span>
+        <div class="best" data-id="${g.id}">${ArcadeText.t('gallery.best')} <b>${Forkade.scores.get(g.id)}</b></div>
         <div class="stars" data-id="${g.id}"></div>`;
       card.dataset.game = g.id;
-      if (isNew && g.id === START_ID) { card.classList.add("start"); card.insertAdjacentHTML("afterbegin", '<span class="starttag">Try this first</span>'); }
+      if (isNew && g.id === START_ID) { card.classList.add("start"); card.insertAdjacentHTML("afterbegin", '<span class="starttag">'+ArcadeText.t('gallery.first')+'</span>'); }
       card.addEventListener("click", () => requestGame(g.id));
       grid.appendChild(card);
     });
@@ -1319,10 +1321,10 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <div class="num">${String(i + 1).padStart(2, "0")}</div>
         <div class="dot"><span></span></div>
         <h3 class="name">Echo 3D <span style="font-size:var(--t-xs);color:#9dff57">· 3D</span></h3>
-        <div class="genre">3D platformer</div>
-        <p class="desc">Run and jump ECHO across a floating neon obstacle course. Collect cores, reach the goal. Rewind your falls.</p>
-        <span class="play">&#9654; Play now</span>
-        <div class="best" data-id="echo3d">BEST <b>${Forkade.scores.get("echo3d")}</b></div>
+        <div class="genre">${ArcadeText.t('gallery.echo3d')}</div>
+        <p class="desc">${ArcadeText.t('gallery.echo3dInfo')}</p>
+        <span class="play">&#9654; ${ArcadeText.t('gallery.play')}</span>
+        <div class="best" data-id="echo3d">${ArcadeText.t('gallery.best')} <b>${Forkade.scores.get("echo3d")}</b></div>
         <div class="stars" data-id="echo3d"></div>`;
       card.dataset.game = "echo3d";
       card.addEventListener("click", open3D);
@@ -1331,7 +1333,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
     (function addRampage() {
       const card=document.createElement('button');card.className='card card-btn';card.style.setProperty('--c','#ff3ea5');card.style.color='var(--ink)';card.style.fontFamily='inherit';card.style.textAlign='left';
-      card.innerHTML='<div class="dot"><span></span></div><h3 class="name">Rampage 3D</h3><div class="genre">3D city destruction</div><p class="desc">Giant ECHO stomps a neon city into chunks. Race the timer, rewind and smash again.</p><span class="play">▶ Play now</span><div class="best" data-id="rampage">BEST <b>'+Forkade.scores.get('rampage')+'</b></div><div class="stars" data-id="rampage"></div>';
+      card.innerHTML=`<div class="dot"><span></span></div><h3 class="name">Rampage 3D</h3><div class="genre">${ArcadeText.t('gallery.rampage')}</div><p class="desc">${ArcadeText.t('gallery.rampageInfo')}</p><span class="play">▶ ${ArcadeText.t('gallery.play')}</span><div class="best" data-id="rampage">${ArcadeText.t('gallery.best')} <b>${ArcadeText.number(Forkade.scores.get('rampage'))}</b></div><div class="stars" data-id="rampage"></div>`;
       card.dataset.game='rampage';card.onclick=()=>open3D('rampage');grid.appendChild(card);
     })();
     /* ---------- build-your-own card -> Playground ---------- */
@@ -1344,11 +1346,11 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       card.innerHTML = `
         <div class="num">+</div>
         <div class="dot"><span></span></div>
-        <h3 class="name">Make your own</h3>
-        <div class="genre">Open source &middot; MIT</div>
-        <p class="desc">Every game here is open source. Write your own in the Playground, play it instantly with rewind built in, then submit it to join the arcade.</p>
-        <span class="play">&#9998; Open Playground</span>
-        <div class="best">no install needed</div>`;
+        <h3 class="name">${ArcadeText.t('gallery.create')}</h3>
+        <div class="genre">${ArcadeText.t('gallery.source')}</div>
+        <p class="desc">${ArcadeText.t('gallery.build')}</p>
+        <span class="play">&#9998; ${ArcadeText.t('gallery.open')}</span>
+        <div class="best">${ArcadeText.t('gallery.none')}</div>`;
       grid.appendChild(card);
     })();
 

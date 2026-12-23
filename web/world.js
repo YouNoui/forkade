@@ -90,7 +90,7 @@
     const place = (cc) => (cc === "XX" ? other : names.of(cc) || cc);
     const url = () => location.pathname;
     const legal = () =>
-      /(^|\/)(terms|privacy|terms-of-use|privacy-policy)(\.html)?(\/|$)/.test(
+      /(^|\/)(terms|privacy|guidelines|delete)(\.html)?(\/|$)/.test(
         url(),
       );
     const remember = (l, c) => {

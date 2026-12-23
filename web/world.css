@@ -423,3 +423,7 @@ html[data-world] #skyhop-route .sr-controls [data-key=KeyR] {
 }
 html[data-world] #settings .x { inset-inline-end:12px; inset-inline-start:auto; }
 html[data-world] #settings h2 { padding-inline-end:48px; }
+
+article[data-world-legal] { text-align:left; }
+html[dir=rtl] .back::before { content:"→ "; }
+html[dir=ltr] .back::before { content:"← "; }

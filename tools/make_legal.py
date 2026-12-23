@@ -79,27 +79,29 @@ TPL = """<!doctype html>
   @media (max-width:600px){{ .cf{{align-items:flex-end; padding:0;}} .cf .sh{{border-radius:var(--r-lg) var(--r-lg) 0 0; padding-bottom:calc(var(--s5) + env(safe-area-inset-bottom));}} .cf .row .btn{{flex:1;}} }}
   @media (prefers-reduced-motion:reduce){{ .btn{{transition:none;}} }}
 </style><link rel="stylesheet" href="/ui.css">
-<link href="/world.css" rel="stylesheet"><script src="/world.js" defer></script></head><body><main>
-<a class="back" href="index.html">&larr; Back to the arcade</a>
+<link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head><body><main>
+<a class="back" href="index.html"><arcade-label msg="docs.back"></arcade-label></a>
+<article data-world-legal lang="en" dir="ltr">
 <div class="eyebrow">{eyebrow}</div>
 <h1>{title}</h1>
 <div class="meta">Version {version} &middot; Last updated {updated} &middot; English is the official version.</div>
 <div class="draft">Plain-language product draft. It has not been reviewed by a lawyer.</div>
 <p class="intro">{intro}</p>
 {sections}
+</article>
 {extra}
-<p style="margin-top:var(--s5)">Questions? <a href="mailto:{email}">{email}</a></p>
-<nav class="docs"><a href="fair.html">Fair play</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="guidelines.html">Community rules</a> &middot; <a href="delete.html">Delete my data</a> &middot; &copy; 2026 IAMYNOUI (UEN 53535234D)</nav>
+<p style="margin-top:var(--s5)"><arcade-label msg="docs.questions"></arcade-label> <a href="mailto:{email}">{email}</a></p>
+<nav class="docs"><a href="fair.html"><arcade-label msg="menu.fair"></arcade-label></a> &middot; <a href="terms.html"><arcade-label msg="gallery.terms"></arcade-label></a> &middot; <a href="privacy.html"><arcade-label msg="gallery.data"></arcade-label></a> &middot; <a href="guidelines.html"><arcade-label msg="gallery.rules"></arcade-label></a> &middot; <a href="delete.html"><arcade-label msg="gallery.delete"></arcade-label></a> &middot; &copy; 2026 IAMYNOUI (UEN 53535234D)</nav>
 </main>{script}<footer><div data-world-row=""></div></footer></body></html>
 """
 DELETE_EXTRA = """<div class="box">
-  <p>Your player ID on this device: <code id="pid">none yet (you haven't posted a score here)</code></p>
-  <p><button class="btn btn-danger" id="wipe">Clear this device</button> <span id="wmsg"></span></p>
+  <p><arcade-label msg="docs.player"></arcade-label> <code id="pid"><arcade-label msg="docs.none"></arcade-label></code></p>
+  <p><button class="btn btn-danger" id="wipe"><arcade-label msg="docs.clear"></arcade-label></button> <span id="wmsg"></span></p>
 </div>
 <div class="cf" id="cf" hidden role="dialog" aria-modal="true" aria-labelledby="cf-t"><div class="sh">
-  <h2 id="cf-t">Clear this device?</h2>
-  <p>This deletes your scores, cores, badges, skins, settings and Playground draft in this browser. Posted rankings stay until you remove them in Rankings. This cannot be undone.</p>
-  <div class="row"><button class="btn" id="cf-no">Cancel</button><button class="btn btn-danger" id="cf-yes">Clear</button></div>
+  <h2 id="cf-t"><arcade-label msg="docs.ask"></arcade-label></h2>
+  <p><arcade-label msg="docs.warning"></arcade-label></p>
+  <div class="row"><button class="btn" id="cf-no"><arcade-label msg="docs.cancel"></arcade-label></button><button class="btn btn-danger" id="cf-yes"><arcade-label msg="docs.yes"></arcade-label></button></div>
 </div></div>"""
 DELETE_JS = """<script>
   try { const id = JSON.parse(localStorage.getItem("forkade-pid") || "null"); if (id) document.getElementById("pid").textContent = id; } catch (_) {}
@@ -112,8 +114,8 @@ DELETE_JS = """<script>
   document.getElementById("cf-yes").onclick = () => {
     cf.hidden = true;
     try { Object.keys(localStorage).filter(k => /^(forkade-|neon-)/.test(k)).forEach(k => localStorage.removeItem(k));
-      b.classList.add("done"); b.disabled = true; b.textContent = "\u2713 Cleared"; m.textContent = "This device's Forkade progress is cleared."; }
-    catch (_) { m.textContent = "Your browser blocked this. Clear this site's data in your browser settings instead."; }
+      b.classList.add("done"); b.disabled = true; b.textContent = ArcadeText.t('docs.done'); m.textContent = ArcadeText.t('docs.success'); }
+    catch (_) { m.textContent = ArcadeText.t('docs.blocked'); }
   };
 </script>"""
 root = pathlib.Path(__file__).resolve().parent.parent / "web"

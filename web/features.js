@@ -167,7 +167,7 @@
   function paintMore(){extra.forEach(c=>c.hidden=!expanded);more.textContent=expanded?'Fewer games':'More games ('+extra.length+')';more.setAttribute('aria-expanded',String(expanded));}
   more.onclick=()=>{expanded=!expanded;try{localStorage.setItem('forkade-more-games',expanded?'1':'0');}catch(_){}paintMore();};paintMore();
   const rumble=document.createElement('button');rumble.className='btn card card-btn rumble-hero';rumble.dataset.game='rumble';rumble.style.setProperty('--c','var(--brand)');
-  rumble.innerHTML='<span class="genre">Echo Rumble 2 (beta)</span><h3 class="name">Your squad. Supercharged.</h3><video id="rumble-loop" muted loop playsinline preload="none" poster="media/rumble-poster.jpg" aria-label="Real Echo Rumble gameplay"></video><p class="desc">Four heroes. Huge supers. Earn your next unlock.</p><span class="rumble-look"><b aria-hidden="true">••</b>Four free heroes · local progression</span>';
+  rumble.innerHTML=`<span class="genre">Echo Rumble 2 (beta)</span><h3 class="name">Echo Rumble</h3><video id="rumble-loop" muted loop playsinline preload="none" poster="media/rumble-poster.jpg" aria-label="${ArcadeText.t('gallery.footage')}"></video><p class="desc">${ArcadeText.t('menu.rumble')}</p><span class="rumble-look"><b aria-hidden="true">••</b>${ArcadeText.t('gallery.hero')}</span>`;
   rumble.onclick=()=>open3D('rumble');document.getElementById('hero-sub').after(rumble);
   const loop=rumble.querySelector('video');let visible=true;
   function previewMotion(){loop.pause();} // The All games card uses its static preview; no home promo download.
