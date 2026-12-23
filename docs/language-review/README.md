@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 632 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 701 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -111,6 +111,17 @@ The timer uses a complete localized message on every tick. The calendar still us
 /fair.html opened at 390px for all 14 languages. Checked table widths, 14 game rows, 13 skins and the difficulty readout. Corrected a 6px overflow in Spanish and Italian. Verified the separate local portal archive has no online-only sections and opens offline.
 
 [de](de-fair.png) · [ar](ar-fair.png) · [ja](ja-fair.png) · [th](th-fair.png)
+
+## Sky Hop and common gameplay
+
+Used the local unlocked game with synthetic end-of-round scores. Checked physical left/right order independent of text direction. No scores were posted. Both portal build targets packaged locally.
+
+|Language|Game|Pause|Score|
+|---|---|---|---|
+|de|[game](de-hop.png)|[pause](de-pause.png)|[score](de-score.png)|
+|ar|[game](ar-hop.png)|[pause](ar-pause.png)|[score](ar-score.png)|
+|ja|[game](ja-hop.png)|[pause](ja-pause.png)|[score](ja-score.png)|
+|th|[game](th-hop.png)|[pause](th-pause.png)|[score](th-score.png)|
 
 ## Remaining
 

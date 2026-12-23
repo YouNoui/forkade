@@ -13,6 +13,16 @@
 (function (global) {
   "use strict";
 
+  // Headless simulations can run without loading the browser UI.
+  const ui = global.ArcadeText;
+  const hud = (key,values) => ui?.t('hud.'+key,values) ?? '';
+  const number = n => ui ? ui.number(n) : String(n);
+  const tierName = id => ui?.t('locker.'+id) ?? id;
+  function rewardLine([kind,count,note]) {
+    const label = {daily:'daily.title', round:'hud.round', 'new best':'hud.high', starter:'fair.starter'}[kind];
+    const name = label ? ui?.t(label) : tierName(kind);
+    return (name ?? kind)+' +'+number(count)+(note ? ' ('+note+')' : '');
+  }
   const palette = {
     bg: "#06051a", bg2: "#16113d", ink: "#f1f3ff", dim: "#8d92bd",
     cyan: "#22e4ff", magenta: "#ff3ea5", lime: "#9dff57", amber: "#ffb23f",
@@ -147,7 +157,9 @@
     ctx.font = `${bold ? "bold " : ""}${size}px Consolas, "SF Mono", ui-monospace, monospace`;
     ctx.textAlign = align; ctx.textBaseline = "top"; ctx.fillStyle = color;
     if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 10; }
-    ctx.fillText(s, x, y);
+    const width=ctx.canvas?.width;
+    const max=align==='center'?2*Math.min(x,width-x):align==='right'?x:width-x;
+    if(max>0) ctx.fillText(s,x,y,max); else ctx.fillText(s,x,y);
     ctx.restore();
   }
   function bar(ctx, x, y, w, h, frac, color, label) {
@@ -189,7 +201,7 @@
         for (let i = 0; i < 6; i++) { const y = Math.random() * h;
           ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
         ctx.restore();
-        text(ctx, "- REWINDING -", w / 2, 40, { size: 18, color: palette.violet, align: "center" });
+        text(ctx, hud('rewind'), w / 2, 40, { size: 18, color: palette.violet, align: "center" });
       }
     }
   }
@@ -419,16 +431,16 @@
       board.last = { id, score: Math.floor(score), at: Date.now(), run: board.run, daily: board.daily, assisted: board.assisted };
       if (board.daily && score > 0) {
         const key = 'forkade-daily-play:' + board.daily;
-        if (!load(key, false)) { save(key, true); parts.push(["daily", this.add(25)]); this.daily(); this.toast('Daily played! +25 cores'); }
+        if (!load(key, false)) { save(key, true); parts.push(["daily", this.add(25)]); this.daily(); this.toast(hud('daily')); }
       }
       const rate=bonus.next(),base=Math.round(Math.max(1,Math.sqrt(Math.max(0,score))*0.6));
-      let got = this.add(Math.round(base*rate)); parts.push(["round", got, bonus.note(rate)]);
+      let got = this.add(Math.round(base*rate)); parts.push(["round", got, rate===1 ? '' : ui ? hud('rate',{rate:rate===BONUS.halfRate?'½':'¼',n:rate===BONUS.halfRate?BONUS.full:BONUS.half}) : bonus.note(rate)]);
       if (newBest && score > 0) { const nb = this.add(10); got += nb; parts.push(["new best", nb]); }
       const g = this.goals(id, meta), b = this.badges(), had = b[id] || 0;
       let tier = had; while (!board.assisted && tier < 3 && score >= g[tier]) tier++;
       for (let k = had; k < tier; k++) {
         const bc = this.add(TIERS[k].cores); got += bc; parts.push([TIERS[k].name.toLowerCase(), bc]);
-        this.toast(`${TIERS[k].name} BADGE  +${TIERS[k].cores} cores`, TIERS[k].color);
+        this.toast(hud('badge',{tier:tierName(TIERS[k].name.toLowerCase()),n:TIERS[k].cores}), TIERS[k].color);
         sfx.win();
       }
       if (tier > had) { b[id] = tier; save("forkade-badges", b); }
@@ -441,7 +453,7 @@
     starter() {
       if (load("forkade-starter", false) || this.tried() < 3) return 0;
       save("forkade-starter", true); const n = this.add(this.STARTER);
-      if (n) { this.toast(`Starter goal done  +${n} cores`, palette.cyan); sfx.win(); }
+      if (n) { this.toast(hud('starter',{n}), palette.cyan); sfx.win(); }
       return n;
     },
     owned() { return [...new Set(load("forkade-skins", ["classic"]).concat(this.promo().skins))]; },
@@ -581,7 +593,7 @@
       this.beat-=dt;if(meta.music&&this.beat<=0){this.beat=60/meta.music.tempo/2;const scale=[0,7,12,7,3,10,15,10],n=scale[this.note++%8];sfx._tone(meta.music.root*Math.pow(2,n/12),.16,meta.music.wave,this.duck?.008:.025);}
     }
     render(ctx,w,h){for(const p of this.pops)if(p.life>0)text(ctx,p.label,p.x,p.y,{size:20,color:palette.amber,align:'center',glow:false});
-      if(this.combo>1)text(ctx,'Combo ×'+this.combo,w-20,60,{size:18,color:palette.amber,align:'right',glow:false});
+      if(this.combo>1)text(ctx,hud('combo',{n:this.combo}),w-20,60,{size:18,color:palette.amber,align:'right',glow:false});
       if(this.flash&&!settings.reduceMotion){ctx.fillStyle='rgba(255,79,110,.15)';ctx.fillRect(0,0,w,h);}}
     snapshot(){return {combo:this.combo,best:this.best,window:this.window,freeze:this.freeze,slow:this.slow,flash:this.flash,direction:this.direction};}
     restore(s){Object.assign(this,s);for(const p of this.pops)p.life=0;}
@@ -606,7 +618,7 @@
       this._keys = this._keys || new Set();
       if (key && this._keys.has(key)) return;
       if (key) this._keys.add(key);
-      const got = rewards.add(n); if (got) rewards.toast(`+${got} cores  ${label || ""}`, palette.lime);
+      const got = rewards.add(n); if (got) rewards.toast('+'+(ui?.cores('count',got)??number(got))+'  '+(label||''), palette.lime);
     }
     step(dt) {}
     render(ctx) {}
@@ -668,25 +680,25 @@
       ctx.restore();
       if(this.juice){this.juice.render(ctx,this.W,this.H);
         if(this.hint){if(this.input.tapped||Object.keys(this.input.pressed).length){this.hint=false;try{localStorage.setItem('forkade-hint-'+this.id,'1');}catch(_){}}
-          else {const x=this.W/2+(settings.reduceMotion?0:Math.sin(this.t*3)*14);text(ctx,this.meta.hint||'Tap / arrows to play',x,this.H-88,{size:20,align:'center',color:palette.white});}}
+          else {const x=this.W/2+(settings.reduceMotion?0:Math.sin(this.t*3)*14);text(ctx,this.meta.hint||hud('tap'),x,this.H-88,{size:20,align:'center',color:palette.white});}}
       }
       this.rewind.overlay(ctx, this.W, this.H);
-      if (this.state === "loading") banner(ctx, this.W, this.H, "Starting run", "Online check · up to 7 seconds");
-      if (this.state === "pause") banner(ctx, this.W, this.H, "Paused", "P resume   ESC menu");
+      if (this.state === "loading") banner(ctx, this.W, this.H, hud('start'), hud('online'));
+      if (this.state === "pause") banner(ctx, this.W, this.H, hud('pause'), hud('resume'));
       // best-score line under any game-over / win banner
       if ((this.state === "over" || this.state === "win") && this.id) {
         const b = scores.get(this.scoreId || this.id), still = !!settings.reduceMotion, t = this._overT || 0;
         // new best pops in (overshoot, then settles); cores roll up instead of appearing
         const pop = still || !this.newBest ? 1 : easeOutBack(Math.min(1, t / 0.45));
-        text(ctx, (this.newBest ? "New best  " : "Best  ") + b,
+        text(ctx, hud(this.newBest?'record':'best',{score:b}),
              this.W / 2, this.H / 2 + 52 - (pop - 1) * 6, { size: Math.max(1, Math.round(16 * (this.newBest ? 0.6 + 0.4 * pop : 1))),
              color: this.newBest ? palette.amber : palette.dim, align: "center" });
         if (this.earned) {
           const k = still ? 1 : 1 - Math.pow(1 - Math.min(1, Math.max(0, t - 0.15) / 0.6), 3);
           const shown = Math.round(this.earned * k), total = rewards.cores() - this.earned + shown;
-          text(ctx, `+${shown} cores   (total ${total})`, this.W / 2, this.H / 2 + 76, { size: 16, color: palette.lime, align: "center" });
+          text(ctx, hud('total',{n:shown,total}), this.W / 2, this.H / 2 + 76, { size: 16, color: palette.lime, align: "center" });
           const br = this.breakdown || [];
-          if (br.length && k >= 1) text(ctx, br.map(p => `${p[0]} +${p[1]}${p[2] ? " ("+p[2]+")" : ""}`).join("  \u00b7  "), this.W / 2, this.H / 2 + 98,
+          if (br.length && k >= 1) text(ctx, br.map(rewardLine).join("  \u00b7  "), this.W / 2, this.H / 2 + 98,
             { size: 12, color: palette.dim, align: "center" });
         }
       }
@@ -704,9 +716,9 @@
         ty += 38;
       }
       rewards.toasts = rewards.toasts.filter(q => q.t < 2.9);
-      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||'Assist',16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});
+      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||hud('assist'),16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});
       // HUD corner: equipped skin + wallet
-      text(ctx, `${rewards.cores()} cores`, this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });
+      text(ctx, ui?.cores('count',rewards.cores())??number(rewards.cores()), this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });
     }
   }
 
@@ -759,7 +771,7 @@
   }
 
   global.Forkade = {
-    palette, ECHO_COLOR, rand, rng, seed, settings, symbol, TAU, policy: global.ForkadePolicy,
+    hud, number, rewardLine, palette, ECHO_COLOR, rand, rng, seed, settings, symbol, TAU, policy: global.ForkadePolicy,
     glowRect, glowCircle, glowLine, drawEcho, fillBg, text, bar, banner,
     World, Juice, Particles, Shake, Stars, Rewind, Input, GameBase, sfx, scores, rewards, board, stats, gifts, machine, assist, assistMode, bonus, experiment,
     getRngState:()=>rngState,setRngState:value=>{rngState=value>>>0;},

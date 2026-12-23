@@ -312,7 +312,7 @@
 
   /* ---- Sense of place (playbook 5.2) ---- */
   @view-transition{navigation:auto;}
-  .where{font-weight:900; color:var(--text); font-size:var(--t-xs); letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46vw;}
+  .where{font-weight:900; color:var(--text); font-size:var(--t-xs); letter-spacing:.04em; white-space:normal; max-width:46vw;}
   .where i{font-style:normal; color:var(--muted); margin:0 var(--s1);}
   body.touch .stagebar .where{margin-left:var(--s2); font-size:var(--t-xs); text-shadow:0 1px 6px #000;}
   ::view-transition-group(hero){animation-duration:.38s; animation-timing-function:var(--ease-drawer);}
@@ -1886,7 +1886,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "Shared runs use Volt on Normal and the first seeded upgrade. No rankings, Road XP or cores. Fork and rewind are solo only. Daily Singapore limits: 500 rooms and 5 million messages. 20 inputs/s per player. Solo stays available.",
     "fair.return": "Back to Forkade",
     "fair.practice": "3 local replay allies, 7 stage types and 3 bosses. Badge targets: 500 / 1,500 / 3,000. Normal round rewards and daily completion apply. Forge practice has 3 stages and gives no cores, badges or XP.",
-    "fair.bonuses": "Daily round bonuses"
+    "fair.bonuses": "Daily round bonuses",
+    "hud.rewind": "Rewinding",
+    "hud.combo": "Combo ×{n}",
+    "hud.start": "Starting round",
+    "hud.online": "Online check · up to 7 seconds",
+    "hud.pause": "Paused",
+    "hud.resume": "P to resume · Esc for menu",
+    "hud.best": "Best: {score}",
+    "hud.record": "New best: {score}",
+    "hud.total": "+◆ {n} · total ◆ {total}",
+    "hud.assist": "Assist",
+    "hud.daily": "Daily challenge complete! +◆ 25",
+    "hud.badge": "Badge: {tier} · +◆ {n}",
+    "hud.starter": "Starter goal complete · +◆ {n}",
+    "hud.tap": "Tap or use the arrows to play",
+    "hud.round": "Round",
+    "hud.high": "New best",
+    "hud.rate": "{rate} after round {n} today",
+    "hud.post": "Post score",
+    "hud.posting": "Posting…",
+    "hud.posted": "Posted",
+    "hud.score": "{game} · score: {score}",
+    "hud.percent": "Your posted best beat {percent}% of this week’s players.",
+    "hud.local": "Local best only. No posting or badges.",
+    "hud.help": "Assisted rounds aren’t ranked.",
+    "hud.pick": "Choose a nickname first. Use 2–14 letters or numbers.",
+    "hud.pending": "Score submitted for review.",
+    "hud.success": "Posted! Weekly rank: {week}. All-time rank: {all}. Best: {best}.",
+    "hud.error": "Couldn’t post your score. Check your nickname and connection, then try again.",
+    "hud.trail": "Sky trail",
+    "hud.scoreOnly": "Score: {n}",
+    "hud.level": "Level {n}",
+    "hud.time": "Time: {n} s",
+    "hud.retry": "Tap to retry",
+    "hop.tapJump": "Hold ● to jump higher · ◀ ▶ steer",
+    "hop.undo": "Hold ↶ to undo a fall.",
+    "hop.keys": "Hold Space or ↑ to jump · ← → steer",
+    "hop.keyUndo": "Hold R or Shift to undo a fall.",
+    "hop.move": "Move",
+    "hop.act": "Act",
+    "hop.click": "Click",
+    "hop.rotate": "Turn your phone sideways for a bigger view",
+    "hop.drift": "Moving islands",
+    "hop.crumble": "Crumbling islands",
+    "hop.high": "High sky",
+    "hop.rush": "Sky gate · spark rush",
+    "hop.mag": "Sparks +50 · magnet",
+    "hop.shield": "Sky gate · shield",
+    "hop.save": "Shield saved you",
+    "hop.rew": "Try rewinding next time",
+    "hop.climb": "Climb the islands. Rewind a fall.",
+    "hop.first": "↔ Moving at 35 s",
+    "hop.second": "↔ Moving · ! crumble at 70 s",
+    "hop.both": "↔ Moving · ! crumbling",
+    "hop.sky": "Sky {n}",
+    "hop.height": "{height} m · sky {n}",
+    "hop.sparks": "Sparks: {count}/{goal}",
+    "hop.magnet": "Magnet: {n} s",
+    "hop.ready": "Shield ready",
+    "hop.used": "Shield used",
+    "hop.done": "Flight complete",
+    "hop.result": "{height} m · sparks: {count} · combo: {combo}",
+    "hop.gap": "Points to your best: {n}",
+    "hop.flight": "Your best flight",
+    "hop.hold": "Jump. Hold rewind at the top.",
+    "hop.land": "Your echo stays. Land on it.",
+    "hop.jump": "Land on the echo and jump · {n} s",
+    "hop.steer": "Hold jump · steer left or right",
+    "hop.load": "Loading {game}…",
+    "hop.fail": "Couldn’t load {game}. Go back to the arcade to try again."
   },
   "ms": {
     "picker.native": "Bahasa Melayu",
@@ -2520,7 +2589,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "Permainan bersama menggunakan Volt pada Biasa dan peningkatan pratetap pertama. Tiada kedudukan, XP Road atau teras. Cabang dan putar balik hanya untuk permainan solo. Had harian Singapura: 500 bilik dan 5 juta mesej. 20 input/s setiap pemain. Anda masih boleh bermain sendiri.",
     "fair.return": "Kembali ke Forkade",
     "fair.practice": "3 sekutu rakaman tempatan, 7 jenis peringkat dan 3 ketua. Lencana: 500 / 1,500 / 3,000. Ganjaran pusingan biasa dan cabaran harian terpakai. Latihan Forge ada 3 peringkat tanpa teras, lencana atau XP.",
-    "fair.bonuses": "Bonus pusingan harian"
+    "fair.bonuses": "Bonus pusingan harian",
+    "hud.rewind": "Mengundur",
+    "hud.combo": "Kombo ×{n}",
+    "hud.start": "Memulakan pusingan",
+    "hud.online": "Semakan dalam talian · sehingga 7 saat",
+    "hud.pause": "Dijeda",
+    "hud.resume": "P sambung · Esc menu",
+    "hud.best": "Terbaik: {score}",
+    "hud.record": "Rekod baharu: {score}",
+    "hud.total": "+◆ {n} · jumlah ◆ {total}",
+    "hud.assist": "Bantuan",
+    "hud.daily": "Cabaran harian selesai! +◆ 25",
+    "hud.badge": "Lencana: {tier} · +◆ {n}",
+    "hud.starter": "Sasaran awal tercapai · +◆ {n}",
+    "hud.tap": "Ketik atau guna anak panah untuk bermain",
+    "hud.round": "Pusingan",
+    "hud.high": "Rekod baharu",
+    "hud.rate": "{rate} selepas pusingan ke-{n} hari ini",
+    "hud.post": "Siarkan skor",
+    "hud.posting": "Menyiarkan…",
+    "hud.posted": "Disiarkan",
+    "hud.score": "{game} · skor: {score}",
+    "hud.percent": "Rekod yang anda siarkan mengatasi {percent}% pemain minggu ini.",
+    "hud.local": "Rekod tempatan sahaja. Tiada siaran atau lencana.",
+    "hud.help": "Pusingan dengan bantuan tiada kedudukan.",
+    "hud.pick": "Pilih nama samaran dengan 2–14 huruf atau angka dahulu.",
+    "hud.pending": "Skor dihantar untuk semakan.",
+    "hud.success": "Disiarkan! Minggu ini: {week}. Sepanjang masa: {all}. Terbaik: {best}.",
+    "hud.error": "Siaran gagal. Semak nama samaran dan sambungan, kemudian cuba lagi.",
+    "hud.trail": "Laluan langit",
+    "hud.scoreOnly": "Skor: {n}",
+    "hud.level": "Tahap {n}",
+    "hud.time": "Masa: {n} s",
+    "hud.retry": "Ketik untuk cuba lagi",
+    "hop.tapJump": "Tahan ● untuk lompat tinggi · ◀ ▶ arah",
+    "hop.undo": "Tahan ↶ untuk undur jika jatuh.",
+    "hop.keys": "Tahan Ruang atau ↑ untuk lompat · ← → arah",
+    "hop.keyUndo": "Tahan R atau Shift untuk undur jika jatuh.",
+    "hop.move": "Gerak",
+    "hop.act": "Aksi",
+    "hop.click": "Klik",
+    "hop.rotate": "Pusing telefon melintang untuk paparan lebih besar",
+    "hop.drift": "Pulau bergerak",
+    "hop.crumble": "Pulau runtuh",
+    "hop.high": "Langit tinggi",
+    "hop.rush": "Pintu langit · hujan percikan",
+    "hop.mag": "Percikan +50 · magnet",
+    "hop.shield": "Pintu langit · perisai",
+    "hop.save": "Perisai menyelamatkan anda",
+    "hop.rew": "Cuba undur lain kali",
+    "hop.climb": "Naiki pulau. Undur jika jatuh.",
+    "hop.first": "↔ Bergerak pada 35 s",
+    "hop.second": "↔ Bergerak · ! runtuh pada 70 s",
+    "hop.both": "↔ Bergerak · ! runtuh",
+    "hop.sky": "Langit {n}",
+    "hop.height": "{height} m · langit {n}",
+    "hop.sparks": "Percikan: {count}/{goal}",
+    "hop.magnet": "Magnet: {n} s",
+    "hop.ready": "Perisai sedia",
+    "hop.used": "Perisai digunakan",
+    "hop.done": "Penerbangan tamat",
+    "hop.result": "{height} m · percikan: {count} · kombo: {combo}",
+    "hop.gap": "Mata ke rekod: {n}",
+    "hop.flight": "Penerbangan terbaik",
+    "hop.hold": "Lompat. Tahan undur di puncak.",
+    "hop.land": "Gema anda kekal. Mendarat di atasnya.",
+    "hop.jump": "Lompat dari gema · {n} s",
+    "hop.steer": "Tahan lompat · arah kiri atau kanan",
+    "hop.load": "Memuatkan {game}…",
+    "hop.fail": "Gagal memuatkan {game}. Kembali ke arked untuk cuba lagi."
   },
   "id": {
     "picker.native": "Bahasa Indonesia",
@@ -3154,7 +3292,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "Main bersama memakai Volt di Normal dan peningkatan pertama yang ditentukan. Tanpa peringkat, XP Road atau inti. Percabangan dan putar balik hanya untuk bermain sendiri. Batas harian Singapura: 500 ruang dan 5 juta pesan. 20 input/detik per pemain. Kamu selalu bisa bermain sendiri.",
     "fair.return": "Kembali ke Forkade",
     "fair.practice": "3 sekutu rekaman lokal, 7 jenis tahap dan 3 bos. Lencana: 500 / 1.500 / 3.000. Hadiah ronde biasa dan tantangan harian berlaku. Latihan Forge punya 3 tahap tanpa inti, lencana atau XP.",
-    "fair.bonuses": "Bonus ronde harian"
+    "fair.bonuses": "Bonus ronde harian",
+    "hud.rewind": "Memutar balik",
+    "hud.combo": "Kombo ×{n}",
+    "hud.start": "Memulai ronde",
+    "hud.online": "Pemeriksaan daring · hingga 7 detik",
+    "hud.pause": "Dijeda",
+    "hud.resume": "P lanjut · Esc menu",
+    "hud.best": "Terbaik: {score}",
+    "hud.record": "Rekor baru: {score}",
+    "hud.total": "+◆ {n} · total ◆ {total}",
+    "hud.assist": "Bantuan",
+    "hud.daily": "Tantangan harian selesai! +◆ 25",
+    "hud.badge": "Lencana: {tier} · +◆ {n}",
+    "hud.starter": "Target awal tercapai · +◆ {n}",
+    "hud.tap": "Ketuk atau gunakan panah untuk bermain",
+    "hud.round": "Ronde",
+    "hud.high": "Rekor baru",
+    "hud.rate": "{rate} setelah ronde ke-{n} hari ini",
+    "hud.post": "Kirim skor",
+    "hud.posting": "Mengirim…",
+    "hud.posted": "Terkirim",
+    "hud.score": "{game} · skor: {score}",
+    "hud.percent": "Rekor yang kamu kirim mengalahkan {percent}% pemain minggu ini.",
+    "hud.local": "Hanya rekor lokal. Tidak bisa kirim skor atau meraih lencana.",
+    "hud.help": "Ronde dengan bantuan tidak masuk peringkat.",
+    "hud.pick": "Pilih nama panggilan dari 2–14 huruf atau angka dahulu.",
+    "hud.pending": "Skor dikirim untuk ditinjau.",
+    "hud.success": "Terkirim! Peringkat minggu ini: {week}. Sepanjang waktu: {all}. Terbaik: {best}.",
+    "hud.error": "Gagal mengirim. Periksa nama panggilan dan koneksi, lalu coba lagi.",
+    "hud.trail": "Jalur langit",
+    "hud.scoreOnly": "Skor: {n}",
+    "hud.level": "Level {n}",
+    "hud.time": "Waktu: {n} dtk",
+    "hud.retry": "Ketuk untuk mencoba lagi",
+    "hop.tapJump": "Tahan ● untuk lompat tinggi · ◀ ▶ arah",
+    "hop.undo": "Tahan ↶ untuk mundur saat jatuh.",
+    "hop.keys": "Tahan Spasi atau ↑ untuk lompat · ← → arah",
+    "hop.keyUndo": "Tahan R atau Shift untuk mundur saat jatuh.",
+    "hop.move": "Gerak",
+    "hop.act": "Aksi",
+    "hop.click": "Klik",
+    "hop.rotate": "Putar ponsel mendatar untuk tampilan lebih besar",
+    "hop.drift": "Pulau bergerak",
+    "hop.crumble": "Pulau runtuh",
+    "hop.high": "Langit tinggi",
+    "hop.rush": "Gerbang langit · hujan percikan",
+    "hop.mag": "Percikan +50 · magnet",
+    "hop.shield": "Gerbang langit · perisai",
+    "hop.save": "Perisai menyelamatkanmu",
+    "hop.rew": "Lain kali coba putar balik",
+    "hop.climb": "Naiki pulau. Putar balik saat jatuh.",
+    "hop.first": "↔ Bergerak pada 35 dtk",
+    "hop.second": "↔ Bergerak · ! runtuh pada 70 dtk",
+    "hop.both": "↔ Bergerak · ! runtuh",
+    "hop.sky": "Langit {n}",
+    "hop.height": "{height} m · langit {n}",
+    "hop.sparks": "Percikan: {count}/{goal}",
+    "hop.magnet": "Magnet: {n} dtk",
+    "hop.ready": "Perisai siap",
+    "hop.used": "Perisai terpakai",
+    "hop.done": "Penerbangan selesai",
+    "hop.result": "{height} m · percikan: {count} · kombo: {combo}",
+    "hop.gap": "Poin menuju rekor: {n}",
+    "hop.flight": "Penerbangan terbaikmu",
+    "hop.hold": "Lompat. Tahan putar balik di puncak.",
+    "hop.land": "Gemamu tetap ada. Mendaratlah di atasnya.",
+    "hop.jump": "Lompat dari gema · {n} dtk",
+    "hop.steer": "Tahan lompat · arahkan ke kiri atau kanan",
+    "hop.load": "Memuat {game}…",
+    "hop.fail": "Gagal memuat {game}. Kembali ke arkade untuk mencoba lagi."
   },
   "zh": {
     "picker.native": "中文",
@@ -3788,7 +3995,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "联机使用普通模式的 Volt 和首个预定升级。无排名、Road 经验或核心。分支与回溯仅限单人。按新加坡时间每天最多 500 个房间和 500 万条消息。每人每秒 20 次输入。可随时单人游玩。",
     "fair.return": "返回 Forkade",
     "fair.practice": "3 个本地回放队友、7 类关卡、3 个首领。徽章目标：500 / 1,500 / 3,000。正常发放对局和每日完成奖励。Forge 练习有 3 关，无核心、徽章或经验。",
-    "fair.bonuses": "每日对局奖励"
+    "fair.bonuses": "每日对局奖励",
+    "hud.rewind": "回溯中",
+    "hud.combo": "连击 ×{n}",
+    "hud.start": "正在开局",
+    "hud.online": "联网检查 · 最多 7 秒",
+    "hud.pause": "已暂停",
+    "hud.resume": "按 P 继续 · Esc 打开菜单",
+    "hud.best": "最高分：{score}",
+    "hud.record": "新纪录：{score}",
+    "hud.total": "+◆ {n} · 共 ◆ {total}",
+    "hud.assist": "辅助",
+    "hud.daily": "每日挑战完成！+◆ 25",
+    "hud.badge": "徽章：{tier} · +◆ {n}",
+    "hud.starter": "新手目标完成 · +◆ {n}",
+    "hud.tap": "点按或使用方向键游玩",
+    "hud.round": "本局",
+    "hud.high": "新纪录",
+    "hud.rate": "今天第 {n} 局后为 {rate}",
+    "hud.post": "发布成绩",
+    "hud.posting": "发布中…",
+    "hud.posted": "已发布",
+    "hud.score": "{game} · 得分：{score}",
+    "hud.percent": "你发布的最高分超过本周 {percent}% 的玩家。",
+    "hud.local": "只记录本地最高分。不能发布或获得徽章。",
+    "hud.help": "辅助对局不参与排名。",
+    "hud.pick": "请先选昵称，使用 2–14 个字母或数字。",
+    "hud.pending": "成绩已提交审核。",
+    "hud.success": "已发布！本周第 {week} 名，历史第 {all} 名，最高分 {best}。",
+    "hud.error": "无法发布。请检查昵称和网络后重试。",
+    "hud.trail": "天空小径",
+    "hud.scoreOnly": "得分：{n}",
+    "hud.level": "第 {n} 关",
+    "hud.time": "时间：{n} 秒",
+    "hud.retry": "点按重试",
+    "hop.tapJump": "按住 ● 跳得更高 · ◀ ▶ 控制方向",
+    "hop.undo": "按住 ↶ 撤销坠落。",
+    "hop.keys": "按住空格或 ↑ 跳跃 · ← → 控制方向",
+    "hop.keyUndo": "按住 R 或 Shift 撤销坠落。",
+    "hop.move": "移动",
+    "hop.act": "操作",
+    "hop.click": "点击",
+    "hop.rotate": "横置手机可放大画面",
+    "hop.drift": "移动岛",
+    "hop.crumble": "碎裂岛",
+    "hop.high": "高空",
+    "hop.rush": "天空之门 · 火花雨",
+    "hop.mag": "火花 +50 · 磁铁",
+    "hop.shield": "天空之门 · 护盾",
+    "hop.save": "护盾救了你",
+    "hop.rew": "下次试试回溯",
+    "hop.climb": "登上浮岛。坠落时回溯。",
+    "hop.first": "↔ 35 秒后移动",
+    "hop.second": "↔ 移动 · ! 70 秒后碎裂",
+    "hop.both": "↔ 移动 · ! 碎裂",
+    "hop.sky": "天空 {n}",
+    "hop.height": "{height} 米 · 天空 {n}",
+    "hop.sparks": "火花：{count}/{goal}",
+    "hop.magnet": "磁铁：{n} 秒",
+    "hop.ready": "护盾就绪",
+    "hop.used": "护盾已用",
+    "hop.done": "飞行结束",
+    "hop.result": "{height} 米 · 火花：{count} · 连击：{combo}",
+    "hop.gap": "距最高分还差 {n} 分",
+    "hop.flight": "最佳飞行",
+    "hop.hold": "跳到最高处时按住回溯。",
+    "hop.land": "回声会留下。落到它上面。",
+    "hop.jump": "落在回声上再跳 · {n} 秒",
+    "hop.steer": "按住跳跃 · 左右控制方向",
+    "hop.load": "正在加载 {game}…",
+    "hop.fail": "无法加载 {game}。请返回游戏厅重试。"
   },
   "ja": {
     "picker.native": "日本語",
@@ -4422,7 +4698,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "協力プレイはノーマルのVoltと最初の強化を使用。ランキング、Road経験値、コアはなし。分岐と巻き戻しはソロ専用。シンガポール時間で1日500室、500万メッセージまで。1人毎秒20操作。ソロはいつでも遊べます。",
     "fair.return": "Forkadeに戻る",
     "fair.practice": "端末内のリプレイ仲間3人、ステージ7種、ボス3体。バッジは500 / 1,500 / 3,000。通常のラウンドとデイリー完了の報酬が出ます。Forgeの練習は3ステージでコア、バッジ、経験値はありません。",
-    "fair.bonuses": "毎日のラウンドボーナス"
+    "fair.bonuses": "毎日のラウンドボーナス",
+    "hud.rewind": "巻き戻し中",
+    "hud.combo": "コンボ ×{n}",
+    "hud.start": "開始中",
+    "hud.online": "オンライン確認 · 最大7秒",
+    "hud.pause": "一時停止中",
+    "hud.resume": "Pで再開 · Escでメニュー",
+    "hud.best": "ベスト：{score}",
+    "hud.record": "新記録：{score}",
+    "hud.total": "+◆ {n} · 合計 ◆ {total}",
+    "hud.assist": "アシスト",
+    "hud.daily": "デイリー達成！+◆ 25",
+    "hud.badge": "バッジ：{tier} · +◆ {n}",
+    "hud.starter": "最初の目標達成 · +◆ {n}",
+    "hud.tap": "タップまたは矢印キーでプレイ",
+    "hud.round": "ラウンド",
+    "hud.high": "新記録",
+    "hud.rate": "今日の{n}回目の後は{rate}",
+    "hud.post": "スコアを投稿",
+    "hud.posting": "投稿中…",
+    "hud.posted": "投稿済み",
+    "hud.score": "{game} · スコア：{score}",
+    "hud.percent": "投稿したベストは今週のプレイヤーの{percent}%を上回りました。",
+    "hud.local": "端末内のベストのみ。投稿とバッジはありません。",
+    "hud.help": "アシストのあるラウンドはランキング対象外です。",
+    "hud.pick": "まず英数字2～14文字のニックネームを選んでください。",
+    "hud.pending": "スコアを審査に送りました。",
+    "hud.success": "投稿完了！今週{week}位、通算{all}位、ベスト{best}。",
+    "hud.error": "投稿できませんでした。名前と接続を確認して再度お試しください。",
+    "hud.trail": "空の道",
+    "hud.scoreOnly": "スコア：{n}",
+    "hud.level": "レベル{n}",
+    "hud.time": "時間：{n}秒",
+    "hud.retry": "タップで再挑戦",
+    "hop.tapJump": "●長押しで高くジャンプ · ◀ ▶ 移動",
+    "hop.undo": "↶長押しで落下を巻き戻そう。",
+    "hop.keys": "スペースか↑長押しでジャンプ · ← → 移動",
+    "hop.keyUndo": "RかShift長押しで落下を巻き戻そう。",
+    "hop.move": "移動",
+    "hop.act": "操作",
+    "hop.click": "クリック",
+    "hop.rotate": "スマホを横向きにすると大きく表示できます",
+    "hop.drift": "動く島",
+    "hop.crumble": "崩れる島",
+    "hop.high": "上空",
+    "hop.rush": "空の門 · 火花の嵐",
+    "hop.mag": "火花+50 · 磁石",
+    "hop.shield": "空の門 · 盾",
+    "hop.save": "盾で助かった！",
+    "hop.rew": "次は巻き戻してみよう",
+    "hop.climb": "島を登ろう。落ちたら巻き戻そう。",
+    "hop.first": "↔ 35秒で移動開始",
+    "hop.second": "↔ 移動 · ! 70秒で崩壊",
+    "hop.both": "↔ 移動 · ! 崩壊",
+    "hop.sky": "空 {n}",
+    "hop.height": "{height} m · 空 {n}",
+    "hop.sparks": "火花：{count}/{goal}",
+    "hop.magnet": "磁石：{n}秒",
+    "hop.ready": "盾あり",
+    "hop.used": "盾使用済み",
+    "hop.done": "飛行終了",
+    "hop.result": "{height} m · 火花：{count} · コンボ：{combo}",
+    "hop.gap": "ベストまであと{n}点",
+    "hop.flight": "最高の飛行",
+    "hop.hold": "ジャンプの頂点で巻き戻しを長押し。",
+    "hop.land": "残ったエコーの上に着地しよう。",
+    "hop.jump": "エコーに乗ってジャンプ · {n}秒",
+    "hop.steer": "ジャンプ長押し · 左右に移動",
+    "hop.load": "{game}を読み込み中…",
+    "hop.fail": "{game}を読み込めません。ゲーム一覧に戻って再度お試しください。"
   },
   "ko": {
     "picker.native": "한국어",
@@ -5056,7 +5401,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "협동은 보통 난이도 Volt와 첫 번째 지정 강화를 사용해요. 순위, Road 경험치, 코어는 없어요. 분기와 되감기는 혼자 할 때만 가능해요. 싱가포르 기준 하루 방 500개, 메시지 500만 건, 플레이어당 초당 입력 20회까지예요. 혼자서도 언제든 즐길 수 있어요.",
     "fair.return": "Forkade로 돌아가기",
     "fair.practice": "기기 리플레이 동료 3명, 스테이지 7종, 보스 3명. 배지 목표: 500 / 1,500 / 3,000. 기본 라운드와 일일 완료 보상이 적용돼요. Forge 연습은 3단계로 코어, 배지, 경험치가 없어요.",
-    "fair.bonuses": "일일 라운드 보너스"
+    "fair.bonuses": "일일 라운드 보너스",
+    "hud.rewind": "되감는 중",
+    "hud.combo": "콤보 ×{n}",
+    "hud.start": "라운드 시작 중",
+    "hud.online": "온라인 확인 · 최대 7초",
+    "hud.pause": "일시 정지",
+    "hud.resume": "P로 계속 · Esc로 메뉴",
+    "hud.best": "최고 점수: {score}",
+    "hud.record": "신기록: {score}",
+    "hud.total": "+◆ {n} · 합계 ◆ {total}",
+    "hud.assist": "도움",
+    "hud.daily": "일일 도전 완료! +◆ 25",
+    "hud.badge": "배지: {tier} · +◆ {n}",
+    "hud.starter": "첫 목표 달성 · +◆ {n}",
+    "hud.tap": "누르거나 방향키로 플레이하세요",
+    "hud.round": "라운드",
+    "hud.high": "신기록",
+    "hud.rate": "오늘 {n}번째 라운드 이후 {rate}",
+    "hud.post": "점수 게시",
+    "hud.posting": "게시 중…",
+    "hud.posted": "게시됨",
+    "hud.score": "{game} · 점수: {score}",
+    "hud.percent": "게시한 최고 점수가 이번 주 플레이어의 {percent}%보다 높아요.",
+    "hud.local": "기기 최고 점수만 기록해요. 게시하거나 배지를 받을 수 없어요.",
+    "hud.help": "도움을 받은 라운드는 순위에서 제외돼요.",
+    "hud.pick": "먼저 영문자 또는 숫자 2–14자로 별명을 정하세요.",
+    "hud.pending": "점수가 검토를 위해 제출됐어요.",
+    "hud.success": "게시 완료! 주간 {week}위, 전체 {all}위, 최고 점수 {best}.",
+    "hud.error": "게시할 수 없어요. 별명과 연결을 확인하고 다시 시도하세요.",
+    "hud.trail": "하늘길",
+    "hud.scoreOnly": "점수: {n}",
+    "hud.level": "레벨 {n}",
+    "hud.time": "시간: {n}초",
+    "hud.retry": "눌러서 다시 하기",
+    "hop.tapJump": "● 길게 눌러 높이 점프 · ◀ ▶ 이동",
+    "hop.undo": "↶ 길게 눌러 추락을 되돌려요.",
+    "hop.keys": "스페이스나 ↑ 길게 눌러 점프 · ← → 이동",
+    "hop.keyUndo": "R 또는 Shift로 추락을 되돌려요.",
+    "hop.move": "이동",
+    "hop.act": "동작",
+    "hop.click": "클릭",
+    "hop.rotate": "휴대폰을 가로로 돌리면 더 크게 보여요",
+    "hop.drift": "움직이는 섬",
+    "hop.crumble": "무너지는 섬",
+    "hop.high": "높은 하늘",
+    "hop.rush": "하늘 문 · 불꽃 쇄도",
+    "hop.mag": "불꽃 +50 · 자석",
+    "hop.shield": "하늘 문 · 방패",
+    "hop.save": "방패가 구했어요",
+    "hop.rew": "다음엔 되감아 보세요",
+    "hop.climb": "섬을 오르세요. 떨어지면 되감아요.",
+    "hop.first": "↔ 35초부터 이동",
+    "hop.second": "↔ 이동 · ! 70초부터 붕괴",
+    "hop.both": "↔ 이동 · ! 붕괴",
+    "hop.sky": "하늘 {n}",
+    "hop.height": "{height} m · 하늘 {n}",
+    "hop.sparks": "불꽃: {count}/{goal}",
+    "hop.magnet": "자석: {n}초",
+    "hop.ready": "방패 준비",
+    "hop.used": "방패 사용함",
+    "hop.done": "비행 완료",
+    "hop.result": "{height} m · 불꽃: {count} · 콤보: {combo}",
+    "hop.gap": "최고 기록까지 {n}점",
+    "hop.flight": "최고의 비행",
+    "hop.hold": "점프 꼭대기에서 되감기를 길게 누르세요.",
+    "hop.land": "남아 있는 에코에 착지하세요.",
+    "hop.jump": "에코에 올라 점프 · {n}초",
+    "hop.steer": "점프 길게 · 좌우로 이동",
+    "hop.load": "{game} 불러오는 중…",
+    "hop.fail": "{game}을 불러올 수 없어요. 게임 목록으로 돌아가 다시 시도하세요."
   },
   "th": {
     "picker.native": "ไทย",
@@ -5690,7 +6104,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "เล่นร่วมกันใช้ Volt ระดับปกติและการอัปเกรดแรกที่กำหนดไว้ ไม่มีอันดับ XP Road หรือคอร์ แยกเส้นทางและย้อนเวลาได้เมื่อเล่นคนเดียวเท่านั้น จำกัดวันละ 500 ห้องและ 5 ล้านข้อความตามเวลาสิงคโปร์ ผู้เล่นคนละ 20 คำสั่งต่อวินาที เล่นคนเดียวได้เสมอ",
     "fair.return": "กลับไป Forkade",
     "fair.practice": "เพื่อนจากรีเพลย์ในเครื่อง 3 คน ด่าน 7 แบบ บอส 3 ตัว เป้าหมายเหรียญตรา 500 / 1,500 / 3,000 รับรางวัลรอบปกติและภารกิจรายวัน ฝึก Forge มี 3 ด่าน ไม่ได้คอร์ เหรียญตรา หรือ XP",
-    "fair.bonuses": "โบนัสรอบประจำวัน"
+    "fair.bonuses": "โบนัสรอบประจำวัน",
+    "hud.rewind": "กำลังย้อนเวลา",
+    "hud.combo": "คอมโบ ×{n}",
+    "hud.start": "กำลังเริ่มรอบ",
+    "hud.online": "ตรวจสอบออนไลน์ · ไม่เกิน 7 วินาที",
+    "hud.pause": "หยุดชั่วคราว",
+    "hud.resume": "P เล่นต่อ · Esc เมนู",
+    "hud.best": "สูงสุด: {score}",
+    "hud.record": "สถิติใหม่: {score}",
+    "hud.total": "+◆ {n} · รวม ◆ {total}",
+    "hud.assist": "ตัวช่วย",
+    "hud.daily": "จบภารกิจรายวัน! +◆ 25",
+    "hud.badge": "เหรียญตรา: {tier} · +◆ {n}",
+    "hud.starter": "สำเร็จเป้าหมายแรก · +◆ {n}",
+    "hud.tap": "แตะหรือใช้ปุ่มลูกศรเพื่อเล่น",
+    "hud.round": "รอบ",
+    "hud.high": "สถิติใหม่",
+    "hud.rate": "{rate} หลังรอบที่ {n} วันนี้",
+    "hud.post": "โพสต์คะแนน",
+    "hud.posting": "กำลังโพสต์…",
+    "hud.posted": "โพสต์แล้ว",
+    "hud.score": "{game} · คะแนน: {score}",
+    "hud.percent": "คะแนนสูงสุดที่โพสต์ชนะผู้เล่น {percent}% ในสัปดาห์นี้",
+    "hud.local": "เฉพาะสถิติในเครื่อง โพสต์หรือรับเหรียญตราไม่ได้",
+    "hud.help": "รอบที่ใช้ตัวช่วยไม่นับอันดับ",
+    "hud.pick": "เลือกชื่อเล่นก่อน ใช้ตัวอักษรหรือตัวเลข 2–14 ตัว",
+    "hud.pending": "ส่งคะแนนให้ตรวจสอบแล้ว",
+    "hud.success": "โพสต์แล้ว! อันดับสัปดาห์นี้ {week} ตลอดกาล {all} สูงสุด {best}",
+    "hud.error": "โพสต์ไม่ได้ ตรวจสอบชื่อเล่นและการเชื่อมต่อแล้วลองใหม่",
+    "hud.trail": "ทางลอยฟ้า",
+    "hud.scoreOnly": "คะแนน: {n}",
+    "hud.level": "ด่าน {n}",
+    "hud.time": "เวลา: {n} วิ",
+    "hud.retry": "แตะเพื่อลองใหม่",
+    "hop.tapJump": "กด ● ค้างเพื่อโดดสูง · ◀ ▶ บังคับ",
+    "hop.undo": "กด ↶ ค้างเพื่อย้อนตอนตก",
+    "hop.keys": "กดเว้นวรรคหรือ ↑ ค้างเพื่อโดด · ← → บังคับ",
+    "hop.keyUndo": "กด R หรือ Shift ค้างเพื่อย้อนตอนตก",
+    "hop.move": "เคลื่อนที่",
+    "hop.act": "แอ็กชัน",
+    "hop.click": "คลิก",
+    "hop.rotate": "หมุนโทรศัพท์แนวนอนเพื่อภาพที่ใหญ่ขึ้น",
+    "hop.drift": "เกาะเคลื่อนที่",
+    "hop.crumble": "เกาะถล่ม",
+    "hop.high": "ฟ้าสูง",
+    "hop.rush": "ประตูฟ้า · ฝนประกายไฟ",
+    "hop.mag": "ประกายไฟ +50 · แม่เหล็ก",
+    "hop.shield": "ประตูฟ้า · โล่",
+    "hop.save": "โล่ช่วยคุณไว้",
+    "hop.rew": "ครั้งหน้าลองย้อนเวลา",
+    "hop.climb": "ไต่เกาะ ย้อนเวลาเมื่อตก",
+    "hop.first": "↔ เริ่มเคลื่อนที่ 35 วิ",
+    "hop.second": "↔ เคลื่อนที่ · ! ถล่ม 70 วิ",
+    "hop.both": "↔ เคลื่อนที่ · ! ถล่ม",
+    "hop.sky": "ฟ้า {n}",
+    "hop.height": "{height} ม. · ฟ้า {n}",
+    "hop.sparks": "ประกายไฟ: {count}/{goal}",
+    "hop.magnet": "แม่เหล็ก: {n} วิ",
+    "hop.ready": "โล่พร้อม",
+    "hop.used": "ใช้โล่แล้ว",
+    "hop.done": "จบการบิน",
+    "hop.result": "{height} ม. · ประกายไฟ: {count} · คอมโบ: {combo}",
+    "hop.gap": "คะแนนที่ขาดถึงสถิติ: {n}",
+    "hop.flight": "การบินที่ดีที่สุด",
+    "hop.hold": "โดดแล้วกดย้อนค้างไว้ที่จุดสูงสุด",
+    "hop.land": "เงายังอยู่ ลงบนเงาเลย",
+    "hop.jump": "ลงบนเงาแล้วโดด · {n} วิ",
+    "hop.steer": "กดโดดค้าง · บังคับซ้ายขวา",
+    "hop.load": "กำลังโหลด {game}…",
+    "hop.fail": "โหลด {game} ไม่ได้ กลับไปหน้าเกมแล้วลองใหม่"
   },
   "vi": {
     "picker.native": "Tiếng Việt",
@@ -6324,7 +6807,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "Chơi chung dùng Volt ở mức Thường và nâng cấp định sẵn đầu tiên. Không xếp hạng, XP Road hay lõi. Chỉ phân nhánh và tua lại khi chơi một mình. Giới hạn mỗi ngày giờ Singapore: 500 phòng và 5 triệu tin. 20 thao tác/giây mỗi người. Luôn có thể chơi một mình.",
     "fair.return": "Quay lại Forkade",
     "fair.practice": "3 đồng minh từ bản phát lại trên máy, 7 loại màn và 3 trùm. Mốc huy hiệu: 500 / 1.500 / 3.000. Có thưởng lượt thường và hoàn thành thử thách ngày. Luyện tập Forge có 3 màn, không có lõi, huy hiệu hay XP.",
-    "fair.bonuses": "Thưởng lượt chơi hằng ngày"
+    "fair.bonuses": "Thưởng lượt chơi hằng ngày",
+    "hud.rewind": "Đang tua lại",
+    "hud.combo": "Chuỗi ×{n}",
+    "hud.start": "Bắt đầu lượt",
+    "hud.online": "Kiểm tra trực tuyến · tối đa 7 giây",
+    "hud.pause": "Đã tạm dừng",
+    "hud.resume": "P tiếp tục · Esc mở trình đơn",
+    "hud.best": "Cao nhất: {score}",
+    "hud.record": "Kỷ lục mới: {score}",
+    "hud.total": "+◆ {n} · tổng ◆ {total}",
+    "hud.assist": "Trợ giúp",
+    "hud.daily": "Xong thử thách ngày! +◆ 25",
+    "hud.badge": "Huy hiệu: {tier} · +◆ {n}",
+    "hud.starter": "Đạt mục tiêu đầu · +◆ {n}",
+    "hud.tap": "Chạm hoặc dùng phím mũi tên để chơi",
+    "hud.round": "Lượt",
+    "hud.high": "Kỷ lục mới",
+    "hud.rate": "{rate} sau lượt thứ {n} hôm nay",
+    "hud.post": "Đăng điểm",
+    "hud.posting": "Đang đăng…",
+    "hud.posted": "Đã đăng",
+    "hud.score": "{game} · điểm: {score}",
+    "hud.percent": "Kỷ lục bạn đã đăng vượt {percent}% người chơi tuần này.",
+    "hud.local": "Chỉ lưu kỷ lục trên máy. Không đăng hay nhận huy hiệu.",
+    "hud.help": "Lượt có trợ giúp không được xếp hạng.",
+    "hud.pick": "Chọn biệt danh gồm 2–14 chữ cái hoặc số trước.",
+    "hud.pending": "Đã gửi điểm để xem xét.",
+    "hud.success": "Đã đăng! Hạng tuần: {week}. Hạng chung: {all}. Cao nhất: {best}.",
+    "hud.error": "Không đăng được. Kiểm tra biệt danh và kết nối rồi thử lại.",
+    "hud.trail": "Đường trên trời",
+    "hud.scoreOnly": "Điểm: {n}",
+    "hud.level": "Màn {n}",
+    "hud.time": "Thời gian: {n} giây",
+    "hud.retry": "Chạm để thử lại",
+    "hop.tapJump": "Giữ ● để nhảy cao · ◀ ▶ đổi hướng",
+    "hop.undo": "Giữ ↶ để tua lại khi rơi.",
+    "hop.keys": "Giữ phím cách hoặc ↑ để nhảy · ← → đổi hướng",
+    "hop.keyUndo": "Giữ R hoặc Shift để tua lại khi rơi.",
+    "hop.move": "Di chuyển",
+    "hop.act": "Thao tác",
+    "hop.click": "Nhấp",
+    "hop.rotate": "Xoay ngang điện thoại để xem lớn hơn",
+    "hop.drift": "Đảo di động",
+    "hop.crumble": "Đảo sụp",
+    "hop.high": "Trời cao",
+    "hop.rush": "Cổng trời · mưa tia lửa",
+    "hop.mag": "Tia lửa +50 · nam châm",
+    "hop.shield": "Cổng trời · khiên",
+    "hop.save": "Khiên đã cứu bạn",
+    "hop.rew": "Lần tới thử tua lại",
+    "hop.climb": "Leo lên đảo. Tua lại khi rơi.",
+    "hop.first": "↔ Di chuyển lúc 35 giây",
+    "hop.second": "↔ Di chuyển · ! sụp lúc 70 giây",
+    "hop.both": "↔ Di chuyển · ! sụp",
+    "hop.sky": "Tầng trời {n}",
+    "hop.height": "{height} m · tầng {n}",
+    "hop.sparks": "Tia lửa: {count}/{goal}",
+    "hop.magnet": "Nam châm: {n} giây",
+    "hop.ready": "Khiên sẵn sàng",
+    "hop.used": "Đã dùng khiên",
+    "hop.done": "Kết thúc chuyến bay",
+    "hop.result": "{height} m · tia lửa: {count} · chuỗi: {combo}",
+    "hop.gap": "Điểm còn thiếu để đạt kỷ lục: {n}",
+    "hop.flight": "Chuyến bay tốt nhất",
+    "hop.hold": "Nhảy rồi giữ tua lại ở đỉnh.",
+    "hop.land": "Bóng vẫn ở đó. Đáp lên bóng.",
+    "hop.jump": "Đáp lên bóng rồi nhảy · {n} giây",
+    "hop.steer": "Giữ nhảy · lái trái hoặc phải",
+    "hop.load": "Đang tải {game}…",
+    "hop.fail": "Không tải được {game}. Quay lại khu trò chơi để thử lại."
   },
   "ar": {
     "picker.native": "العربية",
@@ -6958,7 +7510,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "اللعب المشترك يستخدم Volt في الوضع العادي وأول ترقية محددة. لا ترتيب أو خبرة Road أو نوى. التفرع والإرجاع للعب الفردي فقط. الحد اليومي بتوقيت سنغافورة 500 غرفة و5 ملايين رسالة. 20 إدخالًا في الثانية لكل لاعب. يظل اللعب الفردي متاحًا.",
     "fair.return": "العودة إلى Forkade",
     "fair.practice": "3 حلفاء من إعادات محلية و7 أنواع مراحل و3 زعماء. الشارات: 500 / 1,500 / 3,000. تسري مكافآت الجولة العادية وإكمال التحدي اليومي. تدريب Forge من 3 مراحل ولا يمنح نوى أو شارات أو خبرة.",
-    "fair.bonuses": "مكافآت الجولات اليومية"
+    "fair.bonuses": "مكافآت الجولات اليومية",
+    "hud.rewind": "إرجاع الوقت",
+    "hud.combo": "سلسلة ×{n}",
+    "hud.start": "بدء الجولة",
+    "hud.online": "تحقق عبر الإنترنت · حتى 7 ثوانٍ",
+    "hud.pause": "توقف مؤقت",
+    "hud.resume": "‏P للمتابعة · Esc للقائمة",
+    "hud.best": "أفضل نتيجة: {score}",
+    "hud.record": "رقم قياسي جديد: {score}",
+    "hud.total": "+◆ {n} · المجموع ◆ {total}",
+    "hud.assist": "مساعدة",
+    "hud.daily": "أكملت تحدي اليوم! +◆ 25",
+    "hud.badge": "الشارة: {tier} · +◆ {n}",
+    "hud.starter": "حققت هدف البداية · +◆ {n}",
+    "hud.tap": "اضغط أو استخدم الأسهم للعب",
+    "hud.round": "جولة",
+    "hud.high": "رقم قياسي جديد",
+    "hud.rate": "{rate} بعد الجولة رقم {n} اليوم",
+    "hud.post": "نشر النتيجة",
+    "hud.posting": "جارٍ النشر…",
+    "hud.posted": "تم النشر",
+    "hud.score": "{game} · النقاط: {score}",
+    "hud.percent": "تجاوزت أفضل نتيجة نشرتها نتائج {percent}% من لاعبي هذا الأسبوع.",
+    "hud.local": "أفضل نتيجة محلية فقط. لا نشر ولا شارات.",
+    "hud.help": "لا تدخل جولات المساعدة في الترتيب.",
+    "hud.pick": "اختر لقبًا أولًا من 2 إلى 14 حرفًا أو رقمًا.",
+    "hud.pending": "أُرسلت النتيجة للمراجعة.",
+    "hud.success": "تم النشر! ترتيب الأسبوع: {week}. الترتيب العام: {all}. أفضل نتيجة: {best}.",
+    "hud.error": "تعذّر النشر. تحقق من لقبك والاتصال ثم حاول مجددًا.",
+    "hud.trail": "درب السماء",
+    "hud.scoreOnly": "النقاط: {n}",
+    "hud.level": "المستوى {n}",
+    "hud.time": "الوقت بالثواني: {n}",
+    "hud.retry": "اضغط للمحاولة مجددًا",
+    "hop.tapJump": "اضغط مطولًا على ● لقفزة أعلى · ◀ ▶ للتوجيه",
+    "hop.undo": "اضغط مطولًا على ↶ للتراجع عن السقوط.",
+    "hop.keys": "اضغط مطولًا على المسافة أو ↑ للقفز · ← → للتوجيه",
+    "hop.keyUndo": "اضغط مطولًا على R أو Shift للتراجع عن السقوط.",
+    "hop.move": "تحرك",
+    "hop.act": "تنفيذ",
+    "hop.click": "نقرة",
+    "hop.rotate": "أدر هاتفك أفقيًا لتكبير العرض",
+    "hop.drift": "جزر متحركة",
+    "hop.crumble": "جزر متداعية",
+    "hop.high": "أعالي السماء",
+    "hop.rush": "بوابة السماء · سيل الشرر",
+    "hop.mag": "شرر +50 · مغناطيس",
+    "hop.shield": "بوابة السماء · درع",
+    "hop.save": "أنقذك الدرع",
+    "hop.rew": "أرجع الوقت في المرة القادمة",
+    "hop.climb": "تسلّق الجزر. أرجع الوقت عند السقوط.",
+    "hop.first": "↔ حركة بعد 35 ثانية",
+    "hop.second": "↔ حركة · ! انهيار بعد 70 ثانية",
+    "hop.both": "↔ حركة · ! انهيار",
+    "hop.sky": "السماء {n}",
+    "hop.height": "{height} م · السماء {n}",
+    "hop.sparks": "الشرر: {count}/{goal}",
+    "hop.magnet": "وقت المغناطيس بالثواني: {n}",
+    "hop.ready": "الدرع جاهز",
+    "hop.used": "استُخدم الدرع",
+    "hop.done": "انتهت الرحلة",
+    "hop.result": "{height} م · الشرر: {count} · السلسلة: {combo}",
+    "hop.gap": "نقاط لبلوغ أفضل نتيجة: {n}",
+    "hop.flight": "أفضل رحلة لك",
+    "hop.hold": "اقفز. اضغط مطولًا على الإرجاع عند القمة.",
+    "hop.land": "يبقى صداك. اهبط عليه.",
+    "hop.jump": "اهبط على الصدى واقفز · {n} ث",
+    "hop.steer": "واصل ضغط القفز ووجّه يمينًا أو يسارًا",
+    "hop.load": "جارٍ تحميل {game}…",
+    "hop.fail": "تعذّر تحميل {game}. عُد إلى صالة الألعاب للمحاولة مجددًا."
   },
   "fr": {
     "picker.native": "Français",
@@ -7592,7 +8213,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "À plusieurs, Volt joue en Normal avec la première amélioration prévue. Aucun classement, XP de Road ou noyau. Bifurcation et retour en arrière en solo uniquement. Limites par jour à Singapour : 500 salons et 5 millions de messages. 20 commandes/s par personne. Le solo reste disponible.",
     "fair.return": "Retour à Forkade",
     "fair.practice": "3 alliés issus de parties locales, 7 types de niveaux et 3 boss. Badges : 500 / 1 500 / 3 000. Gains habituels et bonus du défi du jour. Les 3 étapes d’entraînement Forge ne donnent ni noyaux, ni badges, ni XP.",
-    "fair.bonuses": "Bonus quotidiens des manches"
+    "fair.bonuses": "Bonus quotidiens des manches",
+    "hud.rewind": "Retour en arrière",
+    "hud.combo": "Combo ×{n}",
+    "hud.start": "Début de la manche",
+    "hud.online": "Vérification en ligne · 7 secondes maximum",
+    "hud.pause": "En pause",
+    "hud.resume": "P pour reprendre · Échap pour le menu",
+    "hud.best": "Record : {score}",
+    "hud.record": "Nouveau record : {score}",
+    "hud.total": "+◆ {n} · total ◆ {total}",
+    "hud.assist": "Aide",
+    "hud.daily": "Défi du jour terminé ! +◆ 25",
+    "hud.badge": "Badge : {tier} · +◆ {n}",
+    "hud.starter": "Premier objectif atteint · +◆ {n}",
+    "hud.tap": "Touche l’écran ou utilise les flèches pour jouer",
+    "hud.round": "Manche",
+    "hud.high": "Nouveau record",
+    "hud.rate": "{rate} après la manche {n} du jour",
+    "hud.post": "Publier le score",
+    "hud.posting": "Publication…",
+    "hud.posted": "Publié",
+    "hud.score": "{game} · score : {score}",
+    "hud.percent": "Ton record publié bat {percent} % des joueurs de cette semaine.",
+    "hud.local": "Record local uniquement. Ni publication ni badge.",
+    "hud.help": "Les manches avec aide ne sont pas classées.",
+    "hud.pick": "Choisis un pseudo de 2 à 14 lettres ou chiffres.",
+    "hud.pending": "Score envoyé pour vérification.",
+    "hud.success": "Publié ! Rang de la semaine : {week}. Rang général : {all}. Record : {best}.",
+    "hud.error": "Échec de la publication. Vérifie ton pseudo et ta connexion et réessaie.",
+    "hud.trail": "Sentier céleste",
+    "hud.scoreOnly": "Score : {n}",
+    "hud.level": "Niveau {n}",
+    "hud.time": "Temps : {n} s",
+    "hud.retry": "Touche pour réessayer",
+    "hop.tapJump": "Maintiens ● pour sauter plus haut · ◀ ▶ diriger",
+    "hop.undo": "Maintiens ↶ pour annuler une chute.",
+    "hop.keys": "Maintiens Espace ou ↑ pour sauter · ← → diriger",
+    "hop.keyUndo": "Maintiens R ou Maj pour annuler une chute.",
+    "hop.move": "Bouger",
+    "hop.act": "Agir",
+    "hop.click": "Clic",
+    "hop.rotate": "Tourne ton téléphone pour agrandir la vue",
+    "hop.drift": "Îles mobiles",
+    "hop.crumble": "Îles fragiles",
+    "hop.high": "Haute altitude",
+    "hop.rush": "Porte du ciel · pluie d’étincelles",
+    "hop.mag": "Étincelles +50 · aimant",
+    "hop.shield": "Porte du ciel · bouclier",
+    "hop.save": "Le bouclier t’a sauvé",
+    "hop.rew": "Pense à rembobiner la prochaine fois",
+    "hop.climb": "Grimpe d’île en île. Rembobine ta chute.",
+    "hop.first": "↔ Mouvement à 35 s",
+    "hop.second": "↔ Mouvement · ! chute à 70 s",
+    "hop.both": "↔ Mouvement · ! chute",
+    "hop.sky": "Ciel {n}",
+    "hop.height": "{height} m · ciel {n}",
+    "hop.sparks": "Étincelles : {count}/{goal}",
+    "hop.magnet": "Aimant : {n} s",
+    "hop.ready": "Bouclier prêt",
+    "hop.used": "Bouclier utilisé",
+    "hop.done": "Vol terminé",
+    "hop.result": "{height} m · étincelles : {count} · combo : {combo}",
+    "hop.gap": "Points avant ton record : {n}",
+    "hop.flight": "Ton meilleur vol",
+    "hop.hold": "Saute. Au sommet, maintiens le retour.",
+    "hop.land": "Ton écho reste. Pose-toi dessus.",
+    "hop.jump": "Saute depuis l’écho · {n} s",
+    "hop.steer": "Maintiens le saut · dirige à gauche ou à droite",
+    "hop.load": "Chargement de {game}…",
+    "hop.fail": "Impossible de charger {game}. Retourne à la salle de jeux pour réessayer."
   },
   "de": {
     "picker.native": "Deutsch",
@@ -8226,7 +8916,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "Gemeinsame Läufe nutzen Volt auf Normal und die erste vorbestimmte Verbesserung. Keine Ranglisten, Road-EP oder Kerne. Abzweigen und Zurückspulen nur allein. Pro Tag in Singapur 500 Räume und 5 Millionen Nachrichten. 20 Eingaben/s je Spieler. Allein spielen geht weiterhin.",
     "fair.return": "Zurück zu Forkade",
     "fair.practice": "3 lokale Aufzeichnungen als Helfer, 7 Abschnittstypen und 3 Bosse. Abzeichen: 500 / 1.500 / 3.000. Normale Rundenprämien und Tagesbonus. Die 3 Übungsabschnitte in Forge bringen keine Kerne, Abzeichen oder EP.",
-    "fair.bonuses": "Tägliche Rundenboni"
+    "fair.bonuses": "Tägliche Rundenboni",
+    "hud.rewind": "Zurückspulen",
+    "hud.combo": "Kombo ×{n}",
+    "hud.start": "Runde startet",
+    "hud.online": "Online-Prüfung · bis zu 7 Sekunden",
+    "hud.pause": "Pausiert",
+    "hud.resume": "P weiter · Esc Menü",
+    "hud.best": "Rekord: {score}",
+    "hud.record": "Neuer Rekord: {score}",
+    "hud.total": "+◆ {n} · gesamt ◆ {total}",
+    "hud.assist": "Hilfe",
+    "hud.daily": "Tagesaufgabe geschafft! +◆ 25",
+    "hud.badge": "Abzeichen: {tier} · +◆ {n}",
+    "hud.starter": "Erstes Ziel erreicht · +◆ {n}",
+    "hud.tap": "Tippe oder nutze die Pfeile zum Spielen",
+    "hud.round": "Runde",
+    "hud.high": "Neuer Rekord",
+    "hud.rate": "{rate} nach Runde {n} heute",
+    "hud.post": "Ergebnis posten",
+    "hud.posting": "Wird gepostet…",
+    "hud.posted": "Gepostet",
+    "hud.score": "{game} · Punkte: {score}",
+    "hud.percent": "Dein geposteter Rekord schlägt {percent} % der Spieler dieser Woche.",
+    "hud.local": "Nur lokaler Rekord. Keine Posts oder Abzeichen.",
+    "hud.help": "Runden mit Hilfe zählen nicht für die Rangliste.",
+    "hud.pick": "Wähle zuerst einen Spitznamen mit 2–14 Buchstaben oder Ziffern.",
+    "hud.pending": "Ergebnis zur Prüfung eingereicht.",
+    "hud.success": "Gepostet! Diese Woche: Platz {week}. Gesamt: Platz {all}. Rekord: {best}.",
+    "hud.error": "Posten fehlgeschlagen. Prüfe Spitznamen und Verbindung und versuche es erneut.",
+    "hud.trail": "Himmelspfad",
+    "hud.scoreOnly": "Punkte: {n}",
+    "hud.level": "Level {n}",
+    "hud.time": "Zeit: {n} s",
+    "hud.retry": "Zum Wiederholen tippen",
+    "hop.tapJump": "● halten für hohe Sprünge · ◀ ▶ lenken",
+    "hop.undo": "↶ halten, um den Sturz zurückzuspulen.",
+    "hop.keys": "Leertaste oder ↑ halten zum Springen · ← → lenken",
+    "hop.keyUndo": "R oder Umschalt halten, um den Sturz zurückzuspulen.",
+    "hop.move": "Bewegen",
+    "hop.act": "Aktion",
+    "hop.click": "Klick",
+    "hop.rotate": "Dreh dein Handy für ein größeres Bild",
+    "hop.drift": "Bewegliche Inseln",
+    "hop.crumble": "Bröckelnde Inseln",
+    "hop.high": "Hoch oben",
+    "hop.rush": "Himmelstor · Funkenflug",
+    "hop.mag": "Funken +50 · Magnet",
+    "hop.shield": "Himmelstor · Schild",
+    "hop.save": "Schild hat dich gerettet",
+    "hop.rew": "Spul nächstes Mal zurück",
+    "hop.climb": "Steig die Inseln hoch. Spule Stürze zurück.",
+    "hop.first": "↔ Bewegung ab 35 s",
+    "hop.second": "↔ Bewegung · ! Zerfall ab 70 s",
+    "hop.both": "↔ Bewegung · ! Zerfall",
+    "hop.sky": "Himmel {n}",
+    "hop.height": "{height} m · Himmel {n}",
+    "hop.sparks": "Funken: {count}/{goal}",
+    "hop.magnet": "Magnet: {n} s",
+    "hop.ready": "Schild bereit",
+    "hop.used": "Schild verbraucht",
+    "hop.done": "Flug beendet",
+    "hop.result": "{height} m · Funken: {count} · Kombo: {combo}",
+    "hop.gap": "Punkte zum Rekord: {n}",
+    "hop.flight": "Dein bester Flug",
+    "hop.hold": "Spring. Halte oben Rücklauf gedrückt.",
+    "hop.land": "Dein Echo bleibt. Lande darauf.",
+    "hop.jump": "Aufs Echo und abspringen · {n} s",
+    "hop.steer": "Sprung halten · links oder rechts lenken",
+    "hop.load": "{game} wird geladen…",
+    "hop.fail": "{game} konnte nicht geladen werden. Versuche es erneut in der Spielhalle."
   },
   "es": {
     "picker.native": "Español",
@@ -8860,7 +9619,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "En grupo se usa Volt en Normal y la primera mejora prevista. Sin clasificación, EXP de Road ni núcleos. Bifurcar y rebobinar solo en solitario. Límites diarios en Singapur: 500 salas y 5 millones de mensajes. 20 acciones/s por jugador. Siempre puedes jugar a solas.",
     "fair.return": "Volver a Forkade",
     "fair.practice": "3 aliados de repeticiones locales, 7 tipos de fase y 3 jefes. Insignias: 500 / 1500 / 3000. Premios de ronda y reto diario habituales. Las 3 fases de práctica de Forge no dan núcleos, insignias ni EXP.",
-    "fair.bonuses": "Premios diarios de ronda"
+    "fair.bonuses": "Premios diarios de ronda",
+    "hud.rewind": "Rebobinando",
+    "hud.combo": "Combo ×{n}",
+    "hud.start": "Iniciando ronda",
+    "hud.online": "Comprobación en línea · hasta 7 segundos",
+    "hud.pause": "Pausa",
+    "hud.resume": "P para continuar · Esc para el menú",
+    "hud.best": "Récord: {score}",
+    "hud.record": "Nuevo récord: {score}",
+    "hud.total": "+◆ {n} · total ◆ {total}",
+    "hud.assist": "Ayuda",
+    "hud.daily": "¡Reto diario completado! +◆ 25",
+    "hud.badge": "Insignia: {tier} · +◆ {n}",
+    "hud.starter": "Primer objetivo cumplido · +◆ {n}",
+    "hud.tap": "Toca o usa las flechas para jugar",
+    "hud.round": "Ronda",
+    "hud.high": "Nuevo récord",
+    "hud.rate": "{rate} tras la ronda {n} de hoy",
+    "hud.post": "Publicar puntuación",
+    "hud.posting": "Publicando…",
+    "hud.posted": "Publicado",
+    "hud.score": "{game} · puntuación: {score}",
+    "hud.percent": "Tu récord publicado superó al {percent} % de jugadores de esta semana.",
+    "hud.local": "Solo récord local. Sin publicaciones ni insignias.",
+    "hud.help": "Las rondas con ayuda no se clasifican.",
+    "hud.pick": "Elige primero un apodo de 2 a 14 letras o números.",
+    "hud.pending": "Puntuación enviada a revisión.",
+    "hud.success": "¡Publicado! Puesto semanal: {week}. Histórico: {all}. Récord: {best}.",
+    "hud.error": "No se pudo publicar. Revisa tu apodo y conexión e inténtalo de nuevo.",
+    "hud.trail": "Sendero celeste",
+    "hud.scoreOnly": "Puntos: {n}",
+    "hud.level": "Nivel {n}",
+    "hud.time": "Tiempo: {n} s",
+    "hud.retry": "Toca para reintentar",
+    "hop.tapJump": "Mantén ● para saltar más alto · ◀ ▶ girar",
+    "hop.undo": "Mantén ↶ para deshacer una caída.",
+    "hop.keys": "Mantén Espacio o ↑ para saltar · ← → girar",
+    "hop.keyUndo": "Mantén R o Mayús para deshacer una caída.",
+    "hop.move": "Mover",
+    "hop.act": "Acción",
+    "hop.click": "Clic",
+    "hop.rotate": "Gira el móvil para ampliar la vista",
+    "hop.drift": "Islas móviles",
+    "hop.crumble": "Islas frágiles",
+    "hop.high": "Cielo alto",
+    "hop.rush": "Puerta celeste · lluvia de chispas",
+    "hop.mag": "Chispas +50 · imán",
+    "hop.shield": "Puerta celeste · escudo",
+    "hop.save": "El escudo te salvó",
+    "hop.rew": "Prueba a rebobinar la próxima vez",
+    "hop.climb": "Sube por las islas. Rebobina la caída.",
+    "hop.first": "↔ Movimiento a los 35 s",
+    "hop.second": "↔ Movimiento · ! caída a los 70 s",
+    "hop.both": "↔ Movimiento · ! derrumbe",
+    "hop.sky": "Cielo {n}",
+    "hop.height": "{height} m · cielo {n}",
+    "hop.sparks": "Chispas: {count}/{goal}",
+    "hop.magnet": "Imán: {n} s",
+    "hop.ready": "Escudo listo",
+    "hop.used": "Escudo usado",
+    "hop.done": "Vuelo terminado",
+    "hop.result": "{height} m · chispas: {count} · combo: {combo}",
+    "hop.gap": "Puntos para tu récord: {n}",
+    "hop.flight": "Tu mejor vuelo",
+    "hop.hold": "Salta. Arriba, mantén pulsado rebobinar.",
+    "hop.land": "Tu eco se queda. Aterriza sobre él.",
+    "hop.jump": "Salta desde el eco · {n} s",
+    "hop.steer": "Mantén el salto · gira a izquierda o derecha",
+    "hop.load": "Cargando {game}…",
+    "hop.fail": "No se pudo cargar {game}. Vuelve a la sala de juegos para reintentarlo."
   },
   "pt": {
     "picker.native": "Português",
@@ -9494,7 +10322,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "Em grupo se usa Volt no Normal e a primeira melhoria predefinida. Sem classificação, XP de Road ou núcleos. Ramificar e retroceder só ao jogar sozinho. Limites diários em Singapura: 500 salas e 5 milhões de mensagens. 20 comandos/s por jogador. O modo individual continua disponível.",
     "fair.return": "Voltar ao Forkade",
     "fair.practice": "3 aliados de replays locais, 7 tipos de fase e 3 chefes. Emblemas: 500 / 1.500 / 3.000. Prêmios normais por rodada e desafio diário. As 3 fases de treino de Forge não dão núcleos, emblemas ou XP.",
-    "fair.bonuses": "Bônus diários de rodada"
+    "fair.bonuses": "Bônus diários de rodada",
+    "hud.rewind": "Retrocedendo",
+    "hud.combo": "Combo ×{n}",
+    "hud.start": "Iniciando rodada",
+    "hud.online": "Verificação online · até 7 segundos",
+    "hud.pause": "Pausa",
+    "hud.resume": "P para continuar · Esc para o menu",
+    "hud.best": "Recorde: {score}",
+    "hud.record": "Novo recorde: {score}",
+    "hud.total": "+◆ {n} · total ◆ {total}",
+    "hud.assist": "Ajuda",
+    "hud.daily": "Desafio diário concluído! +◆ 25",
+    "hud.badge": "Emblema: {tier} · +◆ {n}",
+    "hud.starter": "Primeira meta concluída · +◆ {n}",
+    "hud.tap": "Toque ou use as setas para jogar",
+    "hud.round": "Rodada",
+    "hud.high": "Novo recorde",
+    "hud.rate": "{rate} após a rodada {n} de hoje",
+    "hud.post": "Publicar pontuação",
+    "hud.posting": "Publicando…",
+    "hud.posted": "Publicado",
+    "hud.score": "{game} · pontuação: {score}",
+    "hud.percent": "Seu recorde publicado superou {percent}% dos jogadores da semana.",
+    "hud.local": "Só recorde local. Sem publicação nem emblemas.",
+    "hud.help": "Rodadas com ajuda não entram na classificação.",
+    "hud.pick": "Escolha primeiro um apelido de 2 a 14 letras ou números.",
+    "hud.pending": "Pontuação enviada para análise.",
+    "hud.success": "Publicado! Posição semanal: {week}. Geral: {all}. Recorde: {best}.",
+    "hud.error": "Não foi possível publicar. Confira seu apelido e a conexão e tente de novo.",
+    "hud.trail": "Trilha do céu",
+    "hud.scoreOnly": "Pontos: {n}",
+    "hud.level": "Nível {n}",
+    "hud.time": "Tempo: {n} s",
+    "hud.retry": "Toque para tentar de novo",
+    "hop.tapJump": "Segure ● para pular mais alto · ◀ ▶ guiar",
+    "hop.undo": "Segure ↶ para desfazer uma queda.",
+    "hop.keys": "Segure Espaço ou ↑ para pular · ← → guiar",
+    "hop.keyUndo": "Segure R ou Shift para desfazer uma queda.",
+    "hop.move": "Mover",
+    "hop.act": "Ação",
+    "hop.click": "Clique",
+    "hop.rotate": "Vire o celular de lado para ampliar a imagem",
+    "hop.drift": "Ilhas móveis",
+    "hop.crumble": "Ilhas frágeis",
+    "hop.high": "Céu alto",
+    "hop.rush": "Portal do céu · chuva de faíscas",
+    "hop.mag": "Faíscas +50 · ímã",
+    "hop.shield": "Portal do céu · escudo",
+    "hop.save": "O escudo salvou você",
+    "hop.rew": "Tente retroceder da próxima vez",
+    "hop.climb": "Suba pelas ilhas. Reverta a queda.",
+    "hop.first": "↔ Movimento aos 35 s",
+    "hop.second": "↔ Movimento · ! queda aos 70 s",
+    "hop.both": "↔ Movimento · ! desmoronamento",
+    "hop.sky": "Céu {n}",
+    "hop.height": "{height} m · céu {n}",
+    "hop.sparks": "Faíscas: {count}/{goal}",
+    "hop.magnet": "Ímã: {n} s",
+    "hop.ready": "Escudo pronto",
+    "hop.used": "Escudo usado",
+    "hop.done": "Voo concluído",
+    "hop.result": "{height} m · faíscas: {count} · combo: {combo}",
+    "hop.gap": "Pontos até seu recorde: {n}",
+    "hop.flight": "Seu melhor voo",
+    "hop.hold": "Pule. No alto, segure retroceder.",
+    "hop.land": "Seu eco fica. Pouse nele.",
+    "hop.jump": "Pule do eco · {n} s",
+    "hop.steer": "Segure o pulo · guie para os lados",
+    "hop.load": "Carregando {game}…",
+    "hop.fail": "Não foi possível carregar {game}. Volte à sala de jogos para tentar de novo."
   },
   "it": {
     "picker.native": "Italiano",
@@ -10128,7 +11025,76 @@ globalThis.ArcadeMessages = {
     "fair.coop": "In gruppo si usa Volt a Normale con il primo potenziamento previsto. Niente classifiche, PE di Road o nuclei. Biforcazione e riavvolgimento solo in singolo. Limiti giornalieri a Singapore: 500 stanze e 5 milioni di messaggi. 20 comandi/s per giocatore. Puoi sempre giocare da solo.",
     "fair.return": "Torna a Forkade",
     "fair.practice": "3 alleati da replay locali, 7 tipi di fase e 3 boss. Distintivi: 500 / 1.500 / 3.000. Premi normali per turno e sfida giornaliera. Le 3 fasi di allenamento di Forge non danno nuclei, distintivi o PE.",
-    "fair.bonuses": "Bonus giornalieri dei turni"
+    "fair.bonuses": "Bonus giornalieri dei turni",
+    "hud.rewind": "Riavvolgimento",
+    "hud.combo": "Combo ×{n}",
+    "hud.start": "Avvio turno",
+    "hud.online": "Verifica online · fino a 7 secondi",
+    "hud.pause": "In pausa",
+    "hud.resume": "P per riprendere · Esc per il menu",
+    "hud.best": "Record: {score}",
+    "hud.record": "Nuovo record: {score}",
+    "hud.total": "+◆ {n} · totale ◆ {total}",
+    "hud.assist": "Aiuto",
+    "hud.daily": "Sfida del giorno completata! +◆ 25",
+    "hud.badge": "Distintivo: {tier} · +◆ {n}",
+    "hud.starter": "Primo obiettivo raggiunto · +◆ {n}",
+    "hud.tap": "Tocca o usa le frecce per giocare",
+    "hud.round": "Turno",
+    "hud.high": "Nuovo record",
+    "hud.rate": "{rate} dopo il turno {n} di oggi",
+    "hud.post": "Pubblica punteggio",
+    "hud.posting": "Pubblicazione…",
+    "hud.posted": "Pubblicato",
+    "hud.score": "{game} · punteggio: {score}",
+    "hud.percent": "Il record pubblicato supera il {percent}% dei giocatori della settimana.",
+    "hud.local": "Solo record locale. Niente pubblicazione o distintivi.",
+    "hud.help": "I turni con aiuto non entrano in classifica.",
+    "hud.pick": "Scegli prima un soprannome di 2–14 lettere o numeri.",
+    "hud.pending": "Punteggio inviato per verifica.",
+    "hud.success": "Pubblicato! Posizione settimanale: {week}. Generale: {all}. Record: {best}.",
+    "hud.error": "Pubblicazione non riuscita. Controlla soprannome e connessione e riprova.",
+    "hud.trail": "Sentiero celeste",
+    "hud.scoreOnly": "Punti: {n}",
+    "hud.level": "Livello {n}",
+    "hud.time": "Tempo: {n} s",
+    "hud.retry": "Tocca per riprovare",
+    "hop.tapJump": "Tieni ● per saltare più in alto · ◀ ▶ guida",
+    "hop.undo": "Tieni ↶ per annullare una caduta.",
+    "hop.keys": "Tieni Spazio o ↑ per saltare · ← → guida",
+    "hop.keyUndo": "Tieni R o Maiusc per annullare una caduta.",
+    "hop.move": "Muovi",
+    "hop.act": "Azione",
+    "hop.click": "Clic",
+    "hop.rotate": "Ruota il telefono per ingrandire la vista",
+    "hop.drift": "Isole mobili",
+    "hop.crumble": "Isole friabili",
+    "hop.high": "Cielo alto",
+    "hop.rush": "Porta del cielo · pioggia di scintille",
+    "hop.mag": "Scintille +50 · magnete",
+    "hop.shield": "Porta del cielo · scudo",
+    "hop.save": "Lo scudo ti ha salvato",
+    "hop.rew": "La prossima volta prova a riavvolgere",
+    "hop.climb": "Sali sulle isole. Riavvolgi la caduta.",
+    "hop.first": "↔ Movimento a 35 s",
+    "hop.second": "↔ Movimento · ! crollo a 70 s",
+    "hop.both": "↔ Movimento · ! crollo",
+    "hop.sky": "Cielo {n}",
+    "hop.height": "{height} m · cielo {n}",
+    "hop.sparks": "Scintille: {count}/{goal}",
+    "hop.magnet": "Magnete: {n} s",
+    "hop.ready": "Scudo pronto",
+    "hop.used": "Scudo usato",
+    "hop.done": "Volo finito",
+    "hop.result": "{height} m · scintille: {count} · combo: {combo}",
+    "hop.gap": "Punti al record: {n}",
+    "hop.flight": "Il tuo volo migliore",
+    "hop.hold": "Salta. In alto tieni premuto riavvolgi.",
+    "hop.land": "Il tuo eco resta. Atterraci sopra.",
+    "hop.jump": "Salta dall’eco · {n} s",
+    "hop.steer": "Tieni il salto · guida a destra o sinistra",
+    "hop.load": "Caricamento di {game}…",
+    "hop.fail": "Impossibile caricare {game}. Torna alla sala giochi per riprovare."
   }
 };
 
@@ -10291,7 +11257,7 @@ globalThis.ArcadeMessages = {
     </div>
     <iframe id="gframe" title="Echo 3D" allow="fullscreen; autoplay"></iframe>
     <div class="rotate">&#8635; Turn your phone sideways for a bigger screen</div>
-    <div class="touchctl" id="touchctl">
+    <div class="touchctl" id="touchctl" dir="ltr">
       <div class="pad left">
         <div class="tbtn u"  data-code="ArrowUp">&#9650;</div>
         <div class="tbtn l"  data-code="ArrowLeft">&#9664;</div>
@@ -10299,24 +11265,24 @@ globalThis.ArcadeMessages = {
         <div class="tbtn dn" data-code="ArrowDown">&#9660;</div>
       </div>
       <div class="side">
-        <div class="tbtn ps"  data-code="KeyP" title="Pause">II</div>
-        <div class="tbtn rw"  data-code="KeyR">REW</div>
-        <div class="tbtn big" data-code="Space">ACT</div>
+        <div class="tbtn ps"  data-code="KeyP" >II</div>
+        <div class="tbtn rw"  data-code="KeyR">↶</div>
+        <div class="tbtn big" data-code="Space">●</div>
       </div>
     </div>
     <div class="postbar" id="postbar" hidden>
       <span id="pb-percent" role="status"></span><span id="pb-breakdown" role="status"></span><span id="pb-text"></span>
-      <input id="pb-name" maxlength="14" placeholder="nickname" aria-label="Nickname for the rankings" autocomplete="nickname" spellcheck="false">
-      <button id="pb-post" class="btn btn-pop"> Post score</button>
+      <input id="pb-name" maxlength="14" autocomplete="nickname" spellcheck="false">
+      <button id="pb-post" class="btn btn-pop"><arcade-label msg="hud.post"></arcade-label></button>
       <span id="pb-msg"></span>
     </div>
     <div class="stagebar">
-      <button class="btn back" id="back" type="button" aria-label="Back to the arcade">&lsaquo; Arcade <span class="kbdhint">(Esc)</span></button>
-      <span class="where" id="where" aria-live="polite"></span>
-      <span>Move <kbd>WASD</kbd>/<kbd>&larr;&uarr;&darr;&rarr;</kbd></span>
-      <span>Act <kbd>Space</kbd>/<kbd>Click</kbd></span>
-      <span>Rewind <kbd>R</kbd>/<kbd>Shift</kbd></span>
-      <span>Pause <kbd>P</kbd></span>
+      <button class="btn back" id="back" type="button" >&lsaquo; <arcade-label msg="play.arcade"></arcade-label> <span class="kbdhint">(Esc)</span></button>
+      <span class="where" dir="auto" id="where" aria-live="polite"></span>
+      <span><arcade-label msg="hop.move"></arcade-label> <kbd>WASD</kbd>/<kbd>&larr;&uarr;&darr;&rarr;</kbd></span>
+      <span><arcade-label msg="hop.act"></arcade-label> <kbd>Space</kbd>/<kbd><arcade-label msg="hop.click"></arcade-label> </kbd></span>
+      <span><arcade-label msg="sky.rewind"></arcade-label> <kbd>R</kbd>/<kbd>Shift</kbd></span>
+      <span><arcade-label msg="sky.pause"></arcade-label> <kbd>P</kbd></span>
     </div>
   </div>
 
@@ -10429,6 +11395,16 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
 (function (global) {
   "use strict";
 
+  // Headless simulations can run without loading the browser UI.
+  const ui = global.ArcadeText;
+  const hud = (key,values) => ui?.t('hud.'+key,values) ?? '';
+  const number = n => ui ? ui.number(n) : String(n);
+  const tierName = id => ui?.t('locker.'+id) ?? id;
+  function rewardLine([kind,count,note]) {
+    const label = {daily:'daily.title', round:'hud.round', 'new best':'hud.high', starter:'fair.starter'}[kind];
+    const name = label ? ui?.t(label) : tierName(kind);
+    return (name ?? kind)+' +'+number(count)+(note ? ' ('+note+')' : '');
+  }
   const palette = {
     bg: "#06051a", bg2: "#16113d", ink: "#f1f3ff", dim: "#8d92bd",
     cyan: "#22e4ff", magenta: "#ff3ea5", lime: "#9dff57", amber: "#ffb23f",
@@ -10563,7 +11539,9 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
     ctx.font = `${bold ? "bold " : ""}${size}px Consolas, "SF Mono", ui-monospace, monospace`;
     ctx.textAlign = align; ctx.textBaseline = "top"; ctx.fillStyle = color;
     if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 10; }
-    ctx.fillText(s, x, y);
+    const width=ctx.canvas?.width;
+    const max=align==='center'?2*Math.min(x,width-x):align==='right'?x:width-x;
+    if(max>0) ctx.fillText(s,x,y,max); else ctx.fillText(s,x,y);
     ctx.restore();
   }
   function bar(ctx, x, y, w, h, frac, color, label) {
@@ -10605,7 +11583,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         for (let i = 0; i < 6; i++) { const y = Math.random() * h;
           ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
         ctx.restore();
-        text(ctx, "- REWINDING -", w / 2, 40, { size: 18, color: palette.violet, align: "center" });
+        text(ctx, hud('rewind'), w / 2, 40, { size: 18, color: palette.violet, align: "center" });
       }
     }
   }
@@ -10835,16 +11813,16 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       board.last = { id, score: Math.floor(score), at: Date.now(), run: board.run, daily: board.daily, assisted: board.assisted };
       if (board.daily && score > 0) {
         const key = 'forkade-daily-play:' + board.daily;
-        if (!load(key, false)) { save(key, true); parts.push(["daily", this.add(25)]); this.daily(); this.toast('Daily played! +25 cores'); }
+        if (!load(key, false)) { save(key, true); parts.push(["daily", this.add(25)]); this.daily(); this.toast(hud('daily')); }
       }
       const rate=bonus.next(),base=Math.round(Math.max(1,Math.sqrt(Math.max(0,score))*0.6));
-      let got = this.add(Math.round(base*rate)); parts.push(["round", got, bonus.note(rate)]);
+      let got = this.add(Math.round(base*rate)); parts.push(["round", got, rate===1 ? '' : ui ? hud('rate',{rate:rate===BONUS.halfRate?'½':'¼',n:rate===BONUS.halfRate?BONUS.full:BONUS.half}) : bonus.note(rate)]);
       if (newBest && score > 0) { const nb = this.add(10); got += nb; parts.push(["new best", nb]); }
       const g = this.goals(id, meta), b = this.badges(), had = b[id] || 0;
       let tier = had; while (!board.assisted && tier < 3 && score >= g[tier]) tier++;
       for (let k = had; k < tier; k++) {
         const bc = this.add(TIERS[k].cores); got += bc; parts.push([TIERS[k].name.toLowerCase(), bc]);
-        this.toast(`${TIERS[k].name} BADGE  +${TIERS[k].cores} cores`, TIERS[k].color);
+        this.toast(hud('badge',{tier:tierName(TIERS[k].name.toLowerCase()),n:TIERS[k].cores}), TIERS[k].color);
         sfx.win();
       }
       if (tier > had) { b[id] = tier; save("forkade-badges", b); }
@@ -10857,7 +11835,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
     starter() {
       if (load("forkade-starter", false) || this.tried() < 3) return 0;
       save("forkade-starter", true); const n = this.add(this.STARTER);
-      if (n) { this.toast(`Starter goal done  +${n} cores`, palette.cyan); sfx.win(); }
+      if (n) { this.toast(hud('starter',{n}), palette.cyan); sfx.win(); }
       return n;
     },
     owned() { return [...new Set(load("forkade-skins", ["classic"]).concat(this.promo().skins))]; },
@@ -10997,7 +11975,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       this.beat-=dt;if(meta.music&&this.beat<=0){this.beat=60/meta.music.tempo/2;const scale=[0,7,12,7,3,10,15,10],n=scale[this.note++%8];sfx._tone(meta.music.root*Math.pow(2,n/12),.16,meta.music.wave,this.duck?.008:.025);}
     }
     render(ctx,w,h){for(const p of this.pops)if(p.life>0)text(ctx,p.label,p.x,p.y,{size:20,color:palette.amber,align:'center',glow:false});
-      if(this.combo>1)text(ctx,'Combo ×'+this.combo,w-20,60,{size:18,color:palette.amber,align:'right',glow:false});
+      if(this.combo>1)text(ctx,hud('combo',{n:this.combo}),w-20,60,{size:18,color:palette.amber,align:'right',glow:false});
       if(this.flash&&!settings.reduceMotion){ctx.fillStyle='rgba(255,79,110,.15)';ctx.fillRect(0,0,w,h);}}
     snapshot(){return {combo:this.combo,best:this.best,window:this.window,freeze:this.freeze,slow:this.slow,flash:this.flash,direction:this.direction};}
     restore(s){Object.assign(this,s);for(const p of this.pops)p.life=0;}
@@ -11022,7 +12000,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       this._keys = this._keys || new Set();
       if (key && this._keys.has(key)) return;
       if (key) this._keys.add(key);
-      const got = rewards.add(n); if (got) rewards.toast(`+${got} cores  ${label || ""}`, palette.lime);
+      const got = rewards.add(n); if (got) rewards.toast('+'+(ui?.cores('count',got)??number(got))+'  '+(label||''), palette.lime);
     }
     step(dt) {}
     render(ctx) {}
@@ -11084,25 +12062,25 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       ctx.restore();
       if(this.juice){this.juice.render(ctx,this.W,this.H);
         if(this.hint){if(this.input.tapped||Object.keys(this.input.pressed).length){this.hint=false;try{localStorage.setItem('forkade-hint-'+this.id,'1');}catch(_){}}
-          else {const x=this.W/2+(settings.reduceMotion?0:Math.sin(this.t*3)*14);text(ctx,this.meta.hint||'Tap / arrows to play',x,this.H-88,{size:20,align:'center',color:palette.white});}}
+          else {const x=this.W/2+(settings.reduceMotion?0:Math.sin(this.t*3)*14);text(ctx,this.meta.hint||hud('tap'),x,this.H-88,{size:20,align:'center',color:palette.white});}}
       }
       this.rewind.overlay(ctx, this.W, this.H);
-      if (this.state === "loading") banner(ctx, this.W, this.H, "Starting run", "Online check · up to 7 seconds");
-      if (this.state === "pause") banner(ctx, this.W, this.H, "Paused", "P resume   ESC menu");
+      if (this.state === "loading") banner(ctx, this.W, this.H, hud('start'), hud('online'));
+      if (this.state === "pause") banner(ctx, this.W, this.H, hud('pause'), hud('resume'));
       // best-score line under any game-over / win banner
       if ((this.state === "over" || this.state === "win") && this.id) {
         const b = scores.get(this.scoreId || this.id), still = !!settings.reduceMotion, t = this._overT || 0;
         // new best pops in (overshoot, then settles); cores roll up instead of appearing
         const pop = still || !this.newBest ? 1 : easeOutBack(Math.min(1, t / 0.45));
-        text(ctx, (this.newBest ? "New best  " : "Best  ") + b,
+        text(ctx, hud(this.newBest?'record':'best',{score:b}),
              this.W / 2, this.H / 2 + 52 - (pop - 1) * 6, { size: Math.max(1, Math.round(16 * (this.newBest ? 0.6 + 0.4 * pop : 1))),
              color: this.newBest ? palette.amber : palette.dim, align: "center" });
         if (this.earned) {
           const k = still ? 1 : 1 - Math.pow(1 - Math.min(1, Math.max(0, t - 0.15) / 0.6), 3);
           const shown = Math.round(this.earned * k), total = rewards.cores() - this.earned + shown;
-          text(ctx, `+${shown} cores   (total ${total})`, this.W / 2, this.H / 2 + 76, { size: 16, color: palette.lime, align: "center" });
+          text(ctx, hud('total',{n:shown,total}), this.W / 2, this.H / 2 + 76, { size: 16, color: palette.lime, align: "center" });
           const br = this.breakdown || [];
-          if (br.length && k >= 1) text(ctx, br.map(p => `${p[0]} +${p[1]}${p[2] ? " ("+p[2]+")" : ""}`).join("  \u00b7  "), this.W / 2, this.H / 2 + 98,
+          if (br.length && k >= 1) text(ctx, br.map(rewardLine).join("  \u00b7  "), this.W / 2, this.H / 2 + 98,
             { size: 12, color: palette.dim, align: "center" });
         }
       }
@@ -11120,9 +12098,9 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         ty += 38;
       }
       rewards.toasts = rewards.toasts.filter(q => q.t < 2.9);
-      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||'Assist',16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});
+      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||hud('assist'),16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});
       // HUD corner: equipped skin + wallet
-      text(ctx, `${rewards.cores()} cores`, this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });
+      text(ctx, ui?.cores('count',rewards.cores())??number(rewards.cores()), this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });
     }
   }
 
@@ -11175,7 +12153,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
   }
 
   global.Forkade = {
-    palette, ECHO_COLOR, rand, rng, seed, settings, symbol, TAU, policy: global.ForkadePolicy,
+    hud, number, rewardLine, palette, ECHO_COLOR, rand, rng, seed, settings, symbol, TAU, policy: global.ForkadePolicy,
     glowRect, glowCircle, glowLine, drawEcho, fillBg, text, bar, banner,
     World, Juice, Particles, Shake, Stars, Rewind, Input, GameBase, sfx, scores, rewards, board, stats, gifts, machine, assist, assistMode, bonus, experiment,
     getRngState:()=>rngState,setRngState:value=>{rngState=value>>>0;},
@@ -11190,6 +12168,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
 /* GAME 1 - Sky Hop : bouncy platformer climb */
 (function () {
   const NE = Forkade, P = NE.palette, ART={ink:'#0b0a10',panel:'#142635',cyan:'#22e1ff',yellow:'#ffd84d',white:'#f1f3ff'}, C=[ART.cyan,ART.cyan,ART.yellow,ART.yellow];
+  const tr=(key,values)=>globalThis.ArcadeText?.t('hop.'+key,values)??'';
   const HINT_KEY='forkade-hint-skyhop';let hintSeen=false;
 
   const TIME_KEY='forkade-skyhop-time-gaps';let timePreference=false;
@@ -11220,11 +12199,11 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
     frame(ctx,dt){if(this.routeOptions){if(!this.route)this.route=new NE.SkyHopRoute(this,this.routeOptions);this.route.frame(dt);return;}super.frame(ctx,dt);}
     configureRound(options){
       this.routeOptions=options.skyhopRoute?{...options.skyhopRoute,seed:options.seed}:null;
-      if(this.routeOptions){this.W=560;this.H=900;this.timeGaps=true;this.unranked=true;this.roundModeClass="skyhop-route";this.roundLabel="Sky trail";return;}
+      if(this.routeOptions){this.W=560;this.H=900;this.timeGaps=true;this.unranked=true;this.roundModeClass="skyhop-route";this.roundLabel=NE.hud('trail')||'Sky Hop';return;}
       this.timeGaps=!options.daily&&NE.skyhopTimeGaps.preference();
       if(this.timeGaps&&!options.seed)NE.seed(Date.now()); // No ranked token: keep local generation rewindable.
       this.unranked=this.timeGaps;this.scoreId=this.timeGaps?'skyhop-time-gaps':this.id;
-      this.roundLabel=this.timeGaps?'Time Gaps (beta)':'';
+      this.roundLabel=this.timeGaps?(globalThis.ArcadeText?.t('settings.gaps')??'time-gaps'):'';
       this.roundModeClass=this.timeGaps?'time-gaps':'skyhop';
     }
     reset() {
@@ -11252,7 +12231,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
     }
     tipLines(){
       const touch=typeof document!=='undefined'&&document.body.classList.contains('touch');
-      return touch?['Hold ACT to jump higher · ◀ ▶ steer','Hold REW to undo a fall.']:['Hold Space / ↑ to jump · ← → steer','Hold R / Shift to undo a fall.'];
+      return touch?[tr('tapJump'),tr('undo')]:[tr('keys'),tr('keyUndo')];
     }
     // jump reaches ~150px high; gaps stay well under that, and grow a little with height
     gap() { const normal=NE.rand(70, 95) + Math.min(15, this.best / 400); return NE.assist(this.id) ? normal * 0.8 : normal; }
@@ -11298,9 +12277,9 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         if(this.echo){this.echo.life=Math.max(0,this.echo.life-dt);if(!this.echo.life)this.echo=null;}
         if(this.elapsed>=this.nextTimeGate&&this.onGround&&this.rewind.energy>=.5&&(!this.timeGate||this.timeGate.cleared))this.addTimeGate();
       }
-      this.elapsed+=dt;const stage=Math.floor(this.elapsed/35);if(stage!==this.stage){this.stage=stage;for(let i=0;i<this.plats.length;i++){const p=this.plats[i];if(p.h<30&&p.kind!==3&&!p.timeGate){p.home=p.x;p.kind=i%4===0?1:stage>1&&i%4===2?2:0;}}this.juice?.hit(this.W/2,120,stage===1?'Drift islands':stage===2?'Crumble islands':'High sky',true);}
+      this.elapsed+=dt;const stage=Math.floor(this.elapsed/35);if(stage!==this.stage){this.stage=stage;for(let i=0;i<this.plats.length;i++){const p=this.plats[i];if(p.h<30&&p.kind!==3&&!p.timeGate){p.home=p.x;p.kind=i%4===0?1:stage>1&&i%4===2?2:0;}}this.juice?.hit(this.W/2,120,stage===1?tr('drift'):stage===2?tr('crumble'):tr('high'),true);}
       this.magnet=Math.max(0,this.magnet-dt);this.land=Math.max(0,this.land-dt);
-      if(!this.timeGaps&&this.elapsed>=this.nextGate){this.nextGate+=120;const y=180-this.cam;this.plats.push({x:this.W*.12,y,w:this.W*.76,h:18,kind:3,life:1,home:this.W*.12,phase:0});for(let i=0;i<8;i++)this.orbs.push({x:this.W*(.18+i*.09),y:y-28,on:true});this.juice?.hit(this.W/2,150,'Sky gate · spark rush',true);}
+      if(!this.timeGaps&&this.elapsed>=this.nextGate){this.nextGate+=120;const y=180-this.cam;this.plats.push({x:this.W*.12,y,w:this.W*.76,h:18,kind:3,life:1,home:this.W*.12,phase:0});for(let i=0;i<8;i++)this.orbs.push({x:this.W*(.18+i*.09),y:y-28,on:true});this.juice?.hit(this.W/2,150,tr('rush'),true);}
       for(const p of this.plats){if(p.kind===1)p.x=Math.max(10,Math.min(this.W-p.w-10,p.home+Math.sin(this.elapsed*1.3+p.phase)*45));if(p.kind===2&&p.life<1)p.life-=dt;}
       const ax = (I.right() ? 1 : 0) - (I.left() ? 1 : 0);
       this.vx = ax * 320;
@@ -11345,16 +12324,16 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         if(o.on&&this.magnet>0&&Math.hypot(o.x-this.px,o.y+this.cam-this.py)<140){o.x+=(this.px-o.x)*Math.min(1,dt*8);o.y+=(this.py-this.cam-o.y)*Math.min(1,dt*8);}
         if (o.on && Math.abs(o.x - this.px) < 22 && Math.abs(o.y + this.cam - this.py) < 22) {
           o.on = false; this.orbPts += 25; this.sparks++; this.shake.add(2); NE.sfx.pickup();this.juice?.hit(o.x,o.y+this.cam,'+25');
-          if(this.sparks>=this.goal){this.orbPts+=50;this.goal+=5;this.magnet=8;this.juice?.hit(this.W/2,this.H*.35,'Spark goal +50 · magnet',true);}
-          if(this.elapsed>=120&&this.sparks%10===0){this.shield=1;this.juice?.hit(this.W/2,this.H*.4,'Sky gate · shield',true);}
+          if(this.sparks>=this.goal){this.orbPts+=50;this.goal+=5;this.magnet=8;this.juice?.hit(this.W/2,this.H*.35,tr('mag'),true);}
+          if(this.elapsed>=120&&this.sparks%10===0){this.shield=1;this.juice?.hit(this.W/2,this.H*.4,tr('shield'),true);}
           this.particles.emit(o.x, o.y + this.cam, P.amber, { n: 16, speed: 4 });
         }
       }
       let no=0;for(const o of this.orbs)if(o.y+this.cam<this.H+40)this.orbs[no++]=o;this.orbs.length=no;
       this.score = ((this.best / 10) | 0) + this.orbPts;
 
-      if(this.py>this.H-25&&this.vy>0&&this.shield){this.shield=0;this.rescues++;this.py=this.H-70;this.vy=this.timeGaps?-680:-780;if(this.timeGaps&&this.timeGate&&!this.timeGate.cleared)this.py=Math.max(this.py,this.timeGate.aY+this.cam-16);this.juice?.hit(this.px,this.py,'Shield save',true);this.shake.add(4);this.cue('save',this.px,this.py);}
-      if (this.py > this.H + 40) { this.state = "over"; this.shake.add(8);this.juice?.hit(this.px,this.H-50,'Rewind next time',true,true); }
+      if(this.py>this.H-25&&this.vy>0&&this.shield){this.shield=0;this.rescues++;this.py=this.H-70;this.vy=this.timeGaps?-680:-780;if(this.timeGaps&&this.timeGate&&!this.timeGate.cleared)this.py=Math.max(this.py,this.timeGate.aY+this.cam-16);this.juice?.hit(this.px,this.py,tr('save'),true);this.shake.add(4);this.cue('save',this.px,this.py);}
+      if (this.py > this.H + 40) { this.state = "over"; this.shake.add(8);this.juice?.hit(this.px,this.H-50,tr('rew'),true,true); }
     }
     snapshot() {
       if (this.state !== "play") return null;
@@ -11406,35 +12385,32 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       // A rewound apex can be near y=110 in landscape; keep its landing surface uncovered.
       if(this.routeOptions)return; // The route has its own accessible goal, controls and result outside the canvas.
       ctx.fillStyle='rgba(11,10,16,.92)';ctx.fillRect(0,0,this.W,gateView?44:132);
-      NE.text(ctx,this.score+' score',16,12,{size:32,glow:false});
+      NE.text(ctx,NE.hud('scoreOnly',{n:this.score}),16,12,{size:32,glow:false});
       if(compact||gateView){
-        NE.text(ctx,'◆ '+this.sparks+'/'+this.goal+' sparks',this.W-16,12,{size:32,align:'right',color:ART.yellow,glow:false});
-        if(!gateView){NE.text(ctx,'Climb the islands. Rewind a fall.',16,52,{size:32,glow:false});
-          NE.text(ctx,this.stage===0?'Sky 1 · ↔ moving at 35s':this.stage===1?'Sky 2 · ! crumble at 70s':'Sky '+(this.stage+1)+' · ↔ moving + ! crumble',16,92,{size:32,color:ART.cyan,glow:false});}
+        NE.text(ctx,'◆ '+NE.number(this.sparks)+'/'+NE.number(this.goal),this.W-16,12,{size:32,align:'right',color:ART.yellow,glow:false});
+        if(!gateView){NE.text(ctx,tr('climb'),16,52,{size:32,glow:false});
+          NE.text(ctx,tr('sky',{n:this.stage+1})+' · '+tr(this.stage===0?'first':this.stage===1?'second':'both'),16,92,{size:32,color:ART.cyan,glow:false});}
       }else{
-      NE.text(ctx,Math.floor(this.best/10)+'m · Sky '+(this.stage+1),this.W-16,20,{size:20,align:'right',color:ART.cyan,glow:false});
-      NE.text(ctx,'Climb the islands. Rewind a fall.',16,52,{size:20,glow:false});
-      NE.text(ctx,'◆ '+this.sparks+'/'+this.goal+' sparks · +50',16,80,{size:16,color:ART.yellow,glow:false});
-      NE.text(ctx,this.magnet>0?'Magnet '+Math.ceil(this.magnet)+'s':this.shield?'Shield ready':'Shield used',this.W-16,80,{size:16,align:'right',glow:false});
-      const ramp=this.stage===0?'Next: ↔ moving at 35s':this.stage===1?'↔ Moving · ! crumble at 70s':'↔ Moving + ! crumble';
+      NE.text(ctx,tr('height',{height:Math.floor(this.best/10),n:this.stage+1}),this.W-16,20,{size:20,align:'right',color:ART.cyan,glow:false});
+      NE.text(ctx,tr('climb'),16,52,{size:20,glow:false});
+      NE.text(ctx,tr('sparks',{count:this.sparks,goal:this.goal})+' · +50',16,80,{size:16,color:ART.yellow,glow:false});
+      NE.text(ctx,this.magnet>0?tr('magnet',{n:Math.ceil(this.magnet)}):this.shield?tr('ready'):tr('used'),this.W-16,80,{size:16,align:'right',glow:false});
+      const ramp=tr(this.stage===0?'first':this.stage===1?'second':'both');
       NE.text(ctx,ramp,16,108,{size:16,color:ART.cyan,glow:false});
       }
       if(!gateView){ctx.fillStyle=ART.cyan;ctx.fillRect(16,129,(this.W-32)*Math.min(1,this.elapsed/70),3);}
       if(this.skyTip&&this.state==='play'&&!this.echoHint){const y=this.H-(compact?184:156),line=compact?36:24;ctx.fillStyle='rgba(11,10,16,.94)';ctx.fillRect(12,y,this.W-24,line*2+16);this.tipLines().forEach((text,i)=>NE.text(ctx,text,this.W/2,y+8+i*line,{size:compact?32:20,align:'center',glow:false}));}
-      if(this.state==='over'){NE.banner(ctx,this.W,this.H,'Sky run complete',Math.floor(this.best/10)+'m · '+this.sparks+' sparks · combo '+(this.juice?.best||0));const best=NE.scores.get(this.scoreId||this.id);NE.text(ctx,best>this.score?(best-this.score)+' points to your best':'Your best flight',this.W/2,this.H/2+130,{size:18,align:'center',glow:false});}
+      if(this.state==='over'){NE.banner(ctx,this.W,this.H,tr('done'),tr('result',{height:Math.floor(this.best/10),count:this.sparks,combo:this.juice?.best||0}));const best=NE.scores.get(this.scoreId||this.id);NE.text(ctx,best>this.score?tr('gap',{n:best-this.score}):tr('flight'),this.W/2,this.H/2+130,{size:18,align:'center',glow:false});}
       if(this.timeGaps&&this.echoHint&&!this.timeGate?.cleared&&this.state==='play'){
         const y=this.py>this.H*.6?144:this.H-200,line=compact?36:28;
         ctx.save();ctx.fillStyle='rgba(11,10,16,.94)';ctx.fillRect(12,y,this.W-24,line*3+16);ctx.restore();
-        const touch=typeof document!=='undefined'&&document.body.classList.contains('touch');
-        NE.text(ctx,touch?'Jump, then hold the rewind button':'Jump, then hold rewind at the top.',this.W/2,y+8,{size:compact?32:20,align:'center',glow:false});
-        NE.text(ctx,touch?'at the top. Your echo stays.':'Your echo stays. Land on it.',this.W/2,y+8+line,{size:compact?32:20,align:'center',glow:false});
-        if(touch)NE.text(ctx,'Land on it.',this.W/2,y+8+line*2,{size:compact?32:20,align:'center',glow:false});
+        [tr('hold'),tr('land')].forEach((label,i)=>NE.text(ctx,label,this.W/2,y+8+i*line,{size:compact?32:20,align:'center',glow:false}));
       }
-      if(this.timeGaps&&this.echo&&!this.echoHint)NE.text(ctx,'Echo: land, then jump · '+this.echo.life.toFixed(1)+'s',this.W/2,this.H-88,{size:compact?32:16,align:'center',color:P.violet,glow:false});
+      if(this.timeGaps&&this.echo&&!this.echoHint)NE.text(ctx,tr('jump',{n:Math.round(this.echo.life*10)/10}),this.W/2,this.H-88,{size:compact?32:16,align:'center',color:P.violet,glow:false});
     }
   }
   NE.register("skyhop",
-    { polished:true, scene:"clouds", world:["#0b0a10","#142f42","#22e1ff"], music:{root:164.81,tempo:112,wave:"triangle"}, hint:"Hold jump · steer left / right", touch: "lr", title: "Sky Hop", genre: "Platformer", color: P.cyan,
+    { polished:true, scene:"clouds", world:["#0b0a10","#142f42","#22e1ff"], music:{root:164.81,tempo:112,wave:"triangle"}, hint:tr('steer'), touch: "lr", title: "Sky Hop", genre: "Platformer", color: P.cyan,
       desc: "Ride floating sky islands, gather sparks and unlock a magnet. Your shield saves one fall; rewind saves the next." },
     SkyHop);
 })();
@@ -13341,7 +14317,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
       Forkade.sfx.ensure(); if(id!=="rumble")phoneFullscreen(); if(id!=="rumble"){Forkade.board.begin(id); Forkade.stats.send("play", id);}
       stage.classList.toggle("rumble-stage",id==="rumble");gframe.title=GAME_NAMES()[id]||"3D game";
       const status = frameState.querySelector('span');
-      status.textContent = 'Loading ' + gframe.title + '…';
+      status.textContent = ArcadeText.t('hop.load',{game:gframe.title});
       frameState.hidden = false;
       fresh.onload = () => {
         if (fresh !== gframe) return;
@@ -13349,7 +14325,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         if (fresh.contentDocument?.URL === 'about:blank') return;
         const marker = {rumble:'#intro', rampage:'#notice', echo3d:'#banner'}[id];
         if (fresh.contentDocument?.querySelector(marker)) frameState.hidden = true;
-        else status.textContent = 'Could not load ' + fresh.title + '. Return to the arcade to try again.';
+        else status.textContent = ArcadeText.t('hop.fail',{game:fresh.title});
       };
       stage.classList.add("on", "d3"); document.body.classList.add("playing");
       // If the 3D page was inlined (single-file build), run it from srcdoc so it
@@ -13394,8 +14370,7 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         const again = stage.classList.contains("on");
         const hit = tapped && tapped.isConnected ? tapped : null; tapped = null;   // only a tapped card morphs; code-opened games start at once
         const card = hit || document.querySelector(`.card[data-game="${id}"]`);
-        { const w = document.getElementById("where"), sep = document.createElement("i"); sep.textContent = "\u203a";
-          w.replaceChildren("Arcade", sep, name(id)); }
+        document.getElementById("where").textContent = name(id);
         if (again) { run(); return; }
         from = card; y0 = scrollY;
         if (http) try {
@@ -13536,10 +14511,12 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
 
     /* ---------- touch controls ---------- */
     const isTouch = matchMedia("(pointer:coarse)").matches || "ontouchstart" in window;
-    if (isTouch) { document.getElementById("rewindtip").innerHTML = "&#9199; Mess up? Hold <b>REW</b> to rewind time.";
-      document.body.classList.add("touch"); document.getElementById("back").innerHTML = "&lsaquo; Arcade"; }
+    if (isTouch) { document.getElementById("rewindtip").textContent = ArcadeText.t('hop.undo');
+      document.body.classList.add("touch"); document.getElementById("back").textContent = ArcadeText.t("play.arcade"); }
     document.querySelectorAll("#touchctl .tbtn").forEach(btn => {
       const code = btn.dataset.code;
+      const key={KeyR:'sky.rewind',KeyP:'sky.pause',Space:'hop.act'}[code];
+      if(key)btn.title=ArcadeText.t(key);
       const down = e => { e.preventDefault(); Forkade.Input.hold(code, true); };
       const up   = e => { e.preventDefault(); Forkade.Input.hold(code, false); };
       btn.addEventListener("pointerdown", down);
@@ -13655,6 +14632,9 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
     });
     // "post this score?" bar under the game, shown after a round ends
     const pb = document.getElementById("postbar"), pbName = document.getElementById("pb-name"), pbMsg = document.getElementById("pb-msg");
+    const scoreText=Forkade.hud;
+    pbName.placeholder=ArcadeText.t('settings.nick');
+    pbName.setAttribute('aria-label',pbName.placeholder);
     let posted = null, shownRound = null, posting = false;
     try { pbName.value = localStorage.getItem("neon-player") || ""; } catch (_) {}
     ["keydown", "keyup"].forEach(t => pbName.addEventListener(t, e => {
@@ -13669,13 +14649,13 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
         shownRound = L;
         pb.classList.toggle('polished',!!Forkade.current()?.meta.polished);
         const percentile=document.getElementById('pb-percent');percentile.textContent='';
-        if(!L.assisted&&localStorage.getItem('forkade-pid'))B.top(L.id,'week').then(d=>{if(B.last===L&&d.me?.percent!=null)percentile.textContent="Your posted best beat "+d.me.percent+"% of this week's players";}).catch(()=>{});
-        pb.hidden = false; pbMsg.textContent = L.mode ? L.mode+" · local best only; no Post or badges" : L.assisted ? "Assisted rounds aren’t ranked" : "";
+        if(!L.assisted&&localStorage.getItem('forkade-pid'))B.top(L.id,'week').then(d=>{if(B.last===L&&d.me?.percent!=null)percentile.textContent=scoreText('percent',{percent:d.me.percent});}).catch(()=>{});
+        pb.hidden = false; pbMsg.textContent = L.mode ? L.mode+' · '+scoreText('local') : L.assisted ? scoreText('help') : "";
         document.getElementById("pb-post").hidden=!!L.assisted;pbName.hidden=!!L.assisted; pbMsg.className = "";
-        { const b = document.getElementById("pb-post"); UI.reset(b); b.innerHTML = " Post score"; }
+        { const b = document.getElementById("pb-post"); UI.reset(b); b.textContent = scoreText('post'); }
         const name = (rankGames().find(g => g.id === L.id) || {}).t || L.id;
-        document.getElementById("pb-text").textContent = `${name}: ${L.score} points${L.mode ? " · "+L.mode : L.assisted ? " · ASSIST" : ""}`;
-        document.getElementById("pb-breakdown").textContent=(R.breakdown||[]).map(p=>`${p[0]} +${p[1]}${p[2]?" ("+p[2]+")":""}`).join(" · ");
+        document.getElementById("pb-text").textContent = scoreText('score',{game:name,score:L.score})+(L.mode?' · '+L.mode:L.assisted?' · '+scoreText('assist'):'');
+        document.getElementById("pb-breakdown").textContent=(R.breakdown||[]).map(Forkade.rewardLine).join(" · ");
       } else if (!show) pb.hidden = true;
       if (!on) pb.hidden = true;
       document.body.classList.toggle("pb-open", !pb.hidden);
@@ -13687,19 +14667,19 @@ return {heroes,difficulties,upgrades,road,masteryXP,level,rewards,next,options,w
     document.getElementById("pb-post").addEventListener("click", async () => {
       const L = B.last; if (!L) return;
       const name = pbName.value.trim();
-      if (name.length < 2) { pbMsg.textContent = "Pick a nickname first (2-14 letters or numbers)."; pbMsg.className = "err"; pbName.focus(); return; }
+      if (name.length < 2) { pbMsg.textContent = scoreText('pick'); pbMsg.className = "err"; pbName.focus(); return; }
       try { localStorage.setItem("neon-player", name); } catch (_) {}
       { const pn = document.getElementById("playername"); if (pn) pn.value = name; }
       if (posting || posted === L) return;          // one tap, one post
       const btn = document.getElementById("pb-post"), label = btn.innerHTML;
-      posting = true; UI.busy(btn, "Posting\u2026");
+      posting = true; UI.busy(btn, scoreText('posting'));
       pbMsg.textContent = ""; pbMsg.className = "";
       try {
         const r = await B.post(L.id, L.score, name); posted = L;
-        pbMsg.textContent = r.pending ? r.message : `Posted! You're #${r.week.rank} this week and #${r.all.rank} all time (best ${r.all.best}).`;
-        if(r.week?.percent!=null)document.getElementById('pb-percent').textContent="You beat "+r.week.percent+"% of this week's players";
-        UI.done(btn, "Posted"); UI.burst(btn);      // stays locked for this round; Share stays available
-      } catch (err) { pbMsg.textContent = err.message; pbMsg.className = "err"; UI.reset(btn); btn.innerHTML = label; }
+        pbMsg.textContent = r.pending ? scoreText('pending') : scoreText('success',{week:r.week.rank,all:r.all.rank,best:r.all.best});
+        if(r.week?.percent!=null)document.getElementById('pb-percent').textContent=scoreText('percent',{percent:r.week.percent});
+        UI.done(btn, scoreText('posted')); UI.burst(btn);      // stays locked for this round; Share stays available
+      } catch (err) { pbMsg.textContent = scoreText('error'); pbMsg.className = "err"; UI.reset(btn); btn.innerHTML = label; }
       finally { posting = false; }
     });
 

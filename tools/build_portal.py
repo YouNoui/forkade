@@ -136,12 +136,12 @@ def build_skyhop(output):
     engine = section(engine, '  /* ---------------------------------------------------------- rewards', '  // Procedural worlds', read(SOURCE/'skyhop-local.js')+'\n')
     engine = section(engine, '  const Input = {', '  /* ------------------------------------------------------------- sound', read(SOURCE/'skyhop-input.js')+'\n')
     engine = once(engine, '    addEventListener("keydown", e => { if (e.code === "Escape") stop(); });', '')
-    engine = once(engine, '"P resume   ESC menu"', '"Press P or Resume"')
+    engine = once(engine, "hud('resume')", '"Press P or Resume"')
     engine = once(engine, 'if (this._ac && this._ac.state === "suspended") this._ac.resume();', 'if (this._ac && ["suspended","interrupted"].includes(this._ac.state)) this._ac.resume();')
     engine = once(engine, '      this.rewind.overlay(ctx, this.W, this.H);', "      if(this.rewind.active&&!settings.reduceMotion){ctx.fillStyle='rgba(160,123,255,.12)';ctx.fillRect(0,0,this.W,this.H);}")
     engine = section(engine, '      // best-score line under', '      // reward toasts', '')
-    engine = once(engine, "      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||'Assist',16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});", '')
-    engine = once(engine, '      text(ctx, `${rewards.cores()} cores`, this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });', '')
+    engine = once(engine, "      if(this.roundLabel||this.assisted)text(ctx,this.roundLabel||hud('assist'),16,this.H-(this.roundLabel?56:24),{size:14,color:palette.amber,glow:false});", '')
+    engine = once(engine, '      text(ctx, ui?.cores(\'count\',rewards.cores())??number(rewards.cores()), this.W - 16, this.H - 24, { size: 13, color: palette.lime, align: "right", glow: false });', '')
     engine = once(engine, '    ctx.font = `${bold ? "bold " : ""}${size}px Consolas, "SF Mono", ui-monospace, monospace`;', '    size=Math.max(size,12*ctx.canvas.width/(ctx.canvas.clientWidth||ctx.canvas.width));\n    ctx.font = `${bold ? "bold " : ""}${size}px Consolas, "SF Mono", ui-monospace, monospace`;')
     # Render ticks are fixed at 60 Hz: no jump-height changes on 144/165 Hz displays.
     engine = once(engine, '    current.frame(ctx, dt);\n    Input.clearPressed();', '    loop.debt=(loop.debt||0)+dt;\n    while(loop.debt>=1/60){current.frame(ctx,1/60);Input.clearPressed();loop.debt-=1/60;}')
@@ -151,7 +151,7 @@ def build_skyhop(output):
     game=read(WEB/'games/skyhop.js')
     # Only the renderer's HUD is replaced by accessible CSS-sized text outside play.
     game=section(game, '      // A rewound apex can be near', '    }\n  }\n  NE.register', '')
-    for marker, code in [('SETTINGS', settings), ('ENGINE', engine), ('GAME', game), ('SHELL', read(SOURCE/'skyhop.js'))]:
+    for marker, code in [('SETTINGS', settings), ('ENGINE', read(WEB/'arcade-messages.js')+'\n'+read(WEB/'locale.js')+'\n'+engine), ('GAME', game), ('SHELL', read(SOURCE/'skyhop.js'))]:
         html = once(html, '/* '+marker+' */', code)
     policy = "default-src 'none'; script-src " + ' '.join(sorted(hashes(html))) + "; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     html = once(html, '<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'">')

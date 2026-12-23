@@ -312,7 +312,7 @@
 
   /* ---- Sense of place (playbook 5.2) ---- */
   @view-transition{navigation:auto;}
-  .where{font-weight:900; color:var(--text); font-size:var(--t-xs); letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46vw;}
+  .where{font-weight:900; color:var(--text); font-size:var(--t-xs); letter-spacing:.04em; white-space:normal; max-width:46vw;}
   .where i{font-style:normal; color:var(--muted); margin:0 var(--s1);}
   body.touch .stagebar .where{margin-left:var(--s2); font-size:var(--t-xs); text-shadow:0 1px 6px #000;}
   ::view-transition-group(hero){animation-duration:.38s; animation-timing-function:var(--ease-drawer);}
@@ -907,7 +907,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     </div>
     <iframe id="gframe" title="Echo 3D" allow="fullscreen; autoplay"></iframe>
     <div class="rotate">&#8635; Turn your phone sideways for a bigger screen</div>
-    <div class="touchctl" id="touchctl">
+    <div class="touchctl" id="touchctl" dir="ltr">
       <div class="pad left">
         <div class="tbtn u"  data-code="ArrowUp">&#9650;</div>
         <div class="tbtn l"  data-code="ArrowLeft">&#9664;</div>
@@ -915,24 +915,24 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <div class="tbtn dn" data-code="ArrowDown">&#9660;</div>
       </div>
       <div class="side">
-        <div class="tbtn ps"  data-code="KeyP" title="Pause">II</div>
-        <div class="tbtn rw"  data-code="KeyR">REW</div>
-        <div class="tbtn big" data-code="Space">ACT</div>
+        <div class="tbtn ps"  data-code="KeyP" >II</div>
+        <div class="tbtn rw"  data-code="KeyR">↶</div>
+        <div class="tbtn big" data-code="Space">●</div>
       </div>
     </div>
     <div class="postbar" id="postbar" hidden>
       <span id="pb-percent" role="status"></span><span id="pb-breakdown" role="status"></span><span id="pb-text"></span>
-      <input id="pb-name" maxlength="14" placeholder="nickname" aria-label="Nickname for the rankings" autocomplete="nickname" spellcheck="false">
-      <button id="pb-post" class="btn btn-pop"> Post score</button>
+      <input id="pb-name" maxlength="14" autocomplete="nickname" spellcheck="false">
+      <button id="pb-post" class="btn btn-pop"><arcade-label msg="hud.post"></arcade-label></button>
       <span id="pb-msg"></span>
     </div>
     <div class="stagebar">
-      <button class="btn back" id="back" type="button" aria-label="Back to the arcade">&lsaquo; Arcade <span class="kbdhint">(Esc)</span></button>
-      <span class="where" id="where" aria-live="polite"></span>
-      <span>Move <kbd>WASD</kbd>/<kbd>&larr;&uarr;&darr;&rarr;</kbd></span>
-      <span>Act <kbd>Space</kbd>/<kbd>Click</kbd></span>
-      <span>Rewind <kbd>R</kbd>/<kbd>Shift</kbd></span>
-      <span>Pause <kbd>P</kbd></span>
+      <button class="btn back" id="back" type="button" >&lsaquo; <arcade-label msg="play.arcade"></arcade-label> <span class="kbdhint">(Esc)</span></button>
+      <span class="where" dir="auto" id="where" aria-live="polite"></span>
+      <span><arcade-label msg="hop.move"></arcade-label> <kbd>WASD</kbd>/<kbd>&larr;&uarr;&darr;&rarr;</kbd></span>
+      <span><arcade-label msg="hop.act"></arcade-label> <kbd>Space</kbd>/<kbd><arcade-label msg="hop.click"></arcade-label> </kbd></span>
+      <span><arcade-label msg="sky.rewind"></arcade-label> <kbd>R</kbd>/<kbd>Shift</kbd></span>
+      <span><arcade-label msg="sky.pause"></arcade-label> <kbd>P</kbd></span>
     </div>
   </div>
 
@@ -1162,7 +1162,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       Forkade.sfx.ensure(); if(id!=="rumble")phoneFullscreen(); if(id!=="rumble"){Forkade.board.begin(id); Forkade.stats.send("play", id);}
       stage.classList.toggle("rumble-stage",id==="rumble");gframe.title=GAME_NAMES()[id]||"3D game";
       const status = frameState.querySelector('span');
-      status.textContent = 'Loading ' + gframe.title + '…';
+      status.textContent = ArcadeText.t('hop.load',{game:gframe.title});
       frameState.hidden = false;
       fresh.onload = () => {
         if (fresh !== gframe) return;
@@ -1170,7 +1170,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         if (fresh.contentDocument?.URL === 'about:blank') return;
         const marker = {rumble:'#intro', rampage:'#notice', echo3d:'#banner'}[id];
         if (fresh.contentDocument?.querySelector(marker)) frameState.hidden = true;
-        else status.textContent = 'Could not load ' + fresh.title + '. Return to the arcade to try again.';
+        else status.textContent = ArcadeText.t('hop.fail',{game:fresh.title});
       };
       stage.classList.add("on", "d3"); document.body.classList.add("playing");
       // If the 3D page was inlined (single-file build), run it from srcdoc so it
@@ -1215,8 +1215,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         const again = stage.classList.contains("on");
         const hit = tapped && tapped.isConnected ? tapped : null; tapped = null;   // only a tapped card morphs; code-opened games start at once
         const card = hit || document.querySelector(`.card[data-game="${id}"]`);
-        { const w = document.getElementById("where"), sep = document.createElement("i"); sep.textContent = "\u203a";
-          w.replaceChildren("Arcade", sep, name(id)); }
+        document.getElementById("where").textContent = name(id);
         if (again) { run(); return; }
         from = card; y0 = scrollY;
         if (http) try {
@@ -1357,10 +1356,12 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
     /* ---------- touch controls ---------- */
     const isTouch = matchMedia("(pointer:coarse)").matches || "ontouchstart" in window;
-    if (isTouch) { document.getElementById("rewindtip").innerHTML = "&#9199; Mess up? Hold <b>REW</b> to rewind time.";
-      document.body.classList.add("touch"); document.getElementById("back").innerHTML = "&lsaquo; Arcade"; }
+    if (isTouch) { document.getElementById("rewindtip").textContent = ArcadeText.t('hop.undo');
+      document.body.classList.add("touch"); document.getElementById("back").textContent = ArcadeText.t("play.arcade"); }
     document.querySelectorAll("#touchctl .tbtn").forEach(btn => {
       const code = btn.dataset.code;
+      const key={KeyR:'sky.rewind',KeyP:'sky.pause',Space:'hop.act'}[code];
+      if(key)btn.title=ArcadeText.t(key);
       const down = e => { e.preventDefault(); Forkade.Input.hold(code, true); };
       const up   = e => { e.preventDefault(); Forkade.Input.hold(code, false); };
       btn.addEventListener("pointerdown", down);
@@ -1476,6 +1477,9 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     });
     // "post this score?" bar under the game, shown after a round ends
     const pb = document.getElementById("postbar"), pbName = document.getElementById("pb-name"), pbMsg = document.getElementById("pb-msg");
+    const scoreText=Forkade.hud;
+    pbName.placeholder=ArcadeText.t('settings.nick');
+    pbName.setAttribute('aria-label',pbName.placeholder);
     let posted = null, shownRound = null, posting = false;
     try { pbName.value = localStorage.getItem("neon-player") || ""; } catch (_) {}
     ["keydown", "keyup"].forEach(t => pbName.addEventListener(t, e => {
@@ -1490,13 +1494,13 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         shownRound = L;
         pb.classList.toggle('polished',!!Forkade.current()?.meta.polished);
         const percentile=document.getElementById('pb-percent');percentile.textContent='';
-        if(!L.assisted&&localStorage.getItem('forkade-pid'))B.top(L.id,'week').then(d=>{if(B.last===L&&d.me?.percent!=null)percentile.textContent="Your posted best beat "+d.me.percent+"% of this week's players";}).catch(()=>{});
-        pb.hidden = false; pbMsg.textContent = L.mode ? L.mode+" · local best only; no Post or badges" : L.assisted ? "Assisted rounds aren’t ranked" : "";
+        if(!L.assisted&&localStorage.getItem('forkade-pid'))B.top(L.id,'week').then(d=>{if(B.last===L&&d.me?.percent!=null)percentile.textContent=scoreText('percent',{percent:d.me.percent});}).catch(()=>{});
+        pb.hidden = false; pbMsg.textContent = L.mode ? L.mode+' · '+scoreText('local') : L.assisted ? scoreText('help') : "";
         document.getElementById("pb-post").hidden=!!L.assisted;pbName.hidden=!!L.assisted; pbMsg.className = "";
-        { const b = document.getElementById("pb-post"); UI.reset(b); b.innerHTML = " Post score"; }
+        { const b = document.getElementById("pb-post"); UI.reset(b); b.textContent = scoreText('post'); }
         const name = (rankGames().find(g => g.id === L.id) || {}).t || L.id;
-        document.getElementById("pb-text").textContent = `${name}: ${L.score} points${L.mode ? " · "+L.mode : L.assisted ? " · ASSIST" : ""}`;
-        document.getElementById("pb-breakdown").textContent=(R.breakdown||[]).map(p=>`${p[0]} +${p[1]}${p[2]?" ("+p[2]+")":""}`).join(" · ");
+        document.getElementById("pb-text").textContent = scoreText('score',{game:name,score:L.score})+(L.mode?' · '+L.mode:L.assisted?' · '+scoreText('assist'):'');
+        document.getElementById("pb-breakdown").textContent=(R.breakdown||[]).map(Forkade.rewardLine).join(" · ");
       } else if (!show) pb.hidden = true;
       if (!on) pb.hidden = true;
       document.body.classList.toggle("pb-open", !pb.hidden);
@@ -1508,19 +1512,19 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     document.getElementById("pb-post").addEventListener("click", async () => {
       const L = B.last; if (!L) return;
       const name = pbName.value.trim();
-      if (name.length < 2) { pbMsg.textContent = "Pick a nickname first (2-14 letters or numbers)."; pbMsg.className = "err"; pbName.focus(); return; }
+      if (name.length < 2) { pbMsg.textContent = scoreText('pick'); pbMsg.className = "err"; pbName.focus(); return; }
       try { localStorage.setItem("neon-player", name); } catch (_) {}
       { const pn = document.getElementById("playername"); if (pn) pn.value = name; }
       if (posting || posted === L) return;          // one tap, one post
       const btn = document.getElementById("pb-post"), label = btn.innerHTML;
-      posting = true; UI.busy(btn, "Posting\u2026");
+      posting = true; UI.busy(btn, scoreText('posting'));
       pbMsg.textContent = ""; pbMsg.className = "";
       try {
         const r = await B.post(L.id, L.score, name); posted = L;
-        pbMsg.textContent = r.pending ? r.message : `Posted! You're #${r.week.rank} this week and #${r.all.rank} all time (best ${r.all.best}).`;
-        if(r.week?.percent!=null)document.getElementById('pb-percent').textContent="You beat "+r.week.percent+"% of this week's players";
-        UI.done(btn, "Posted"); UI.burst(btn);      // stays locked for this round; Share stays available
-      } catch (err) { pbMsg.textContent = err.message; pbMsg.className = "err"; UI.reset(btn); btn.innerHTML = label; }
+        pbMsg.textContent = r.pending ? scoreText('pending') : scoreText('success',{week:r.week.rank,all:r.all.rank,best:r.all.best});
+        if(r.week?.percent!=null)document.getElementById('pb-percent').textContent=scoreText('percent',{percent:r.week.percent});
+        UI.done(btn, scoreText('posted')); UI.burst(btn);      // stays locked for this round; Share stays available
+      } catch (err) { pbMsg.textContent = scoreText('error'); pbMsg.className = "err"; UI.reset(btn); btn.innerHTML = label; }
       finally { posting = false; }
     });
 
