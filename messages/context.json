@@ -412,5 +412,12 @@
   "locker.new": "Player locker and rules, prize machine or reward details, ◆ means local cores — new",
   "locker.opening": "Player locker and rules, prize machine or reward details, ◆ means local cores — opening",
   "locker.bonus": "Player locker and rules, prize machine or reward details, ◆ means local cores — bonus",
-  "locker.free": "Player locker and rules, prize machine or reward details, ◆ means local cores — free"
+  "locker.free": "Player locker and rules, prize machine or reward details, ◆ means local cores — free",
+  "assist.offer": "Player offered an easier round after losing, offer",
+  "assist.yes": "Player offered an easier round after losing, yes",
+  "assist.no": "Player offered an easier round after losing, no",
+  "assist.enabled": "Player offered an easier round after losing, enabled",
+  "assist.effect": "Player offered an easier round after losing, effect",
+  "assist.saved": "Sky Hop start dialog, local echo setting, saved",
+  "assist.fixed": "Sky Hop start dialog, local echo setting, fixed"
 }

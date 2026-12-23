@@ -412,5 +412,12 @@
   "locker.new": "مظهر جديد · {name}",
   "locker.opening": "جارٍ الفتح…",
   "locker.bonus": "الجولات المتبقية اليوم بمكافأة كاملة: {n}",
-  "locker.free": "مجاني"
+  "locker.free": "مجاني",
+  "assist.offer": "تحتاج إلى مساعدة؟",
+  "assist.yes": "تفعيل المساعدة",
+  "assist.no": "لا، شكرًا",
+  "assist.enabled": "ستعمل المساعدة في جولتك التالية في {game}.",
+  "assist.effect": "المساعدة في {game}: {effect}",
+  "assist.saved": "حُفظ على هذا الجهاز",
+  "assist.fixed": "لا يمكنك تغيير هذا الإعداد أثناء الجولة."
 }

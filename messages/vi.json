@@ -412,5 +412,12 @@
   "locker.new": "Trang phục mới · {name}",
   "locker.opening": "Đang mở…",
   "locker.bonus": "Số lượt còn được nhận đủ thưởng hôm nay: {n}",
-  "locker.free": "Miễn phí"
+  "locker.free": "Miễn phí",
+  "assist.offer": "Cần giúp không?",
+  "assist.yes": "Bật trợ giúp",
+  "assist.no": "Không cần đâu",
+  "assist.enabled": "Đã bật trợ giúp cho lượt chơi {game} tiếp theo.",
+  "assist.effect": "Trợ giúp trong {game}: {effect}",
+  "assist.saved": "Đã lưu trên thiết bị này",
+  "assist.fixed": "Bạn không thể đổi cài đặt này trong lượt chơi."
 }

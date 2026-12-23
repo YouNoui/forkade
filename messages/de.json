@@ -412,5 +412,12 @@
   "locker.new": "Neues Design · {name}",
   "locker.opening": "Wird geöffnet …",
   "locker.bonus": "Heute noch mit vollem Bonus: {n}",
-  "locker.free": "Kostenlos"
+  "locker.free": "Kostenlos",
+  "assist.offer": "Brauchst du Hilfe?",
+  "assist.yes": "Hilfe einschalten",
+  "assist.no": "Nein danke",
+  "assist.enabled": "In deiner nächsten Runde {game} ist die Hilfe aktiv.",
+  "assist.effect": "Hilfe bei {game}: {effect}",
+  "assist.saved": "Auf diesem Gerät gespeichert",
+  "assist.fixed": "Während der Runde kannst du diese Einstellung nicht ändern."
 }

@@ -412,5 +412,12 @@
   "locker.new": "สกินใหม่ · {name}",
   "locker.opening": "กำลังเปิด…",
   "locker.bonus": "รอบที่ยังได้โบนัสเต็มวันนี้: {n}",
-  "locker.free": "ฟรี"
+  "locker.free": "ฟรี",
+  "assist.offer": "ให้ช่วยไหม?",
+  "assist.yes": "เปิดตัวช่วย",
+  "assist.no": "ไม่เป็นไร",
+  "assist.enabled": "เปิดตัวช่วยสำหรับ {game} รอบหน้าแล้ว",
+  "assist.effect": "ตัวช่วยใน {game}: {effect}",
+  "assist.saved": "บันทึกในอุปกรณ์นี้แล้ว",
+  "assist.fixed": "เปลี่ยนการตั้งค่านี้ระหว่างรอบไม่ได้"
 }

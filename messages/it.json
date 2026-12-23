@@ -412,5 +412,12 @@
   "locker.new": "Nuovo aspetto · {name}",
   "locker.opening": "Apertura…",
   "locker.bonus": "Turni rimasti oggi con bonus pieno: {n}",
-  "locker.free": "Gratis"
+  "locker.free": "Gratis",
+  "assist.offer": "Vuoi una mano?",
+  "assist.yes": "Attiva aiuto",
+  "assist.no": "No, grazie",
+  "assist.enabled": "L’aiuto sarà attivo nel prossimo turno di {game}.",
+  "assist.effect": "Aiuto in {game}: {effect}",
+  "assist.saved": "Salvato su questo dispositivo",
+  "assist.fixed": "Non puoi cambiare questa impostazione durante il turno."
 }

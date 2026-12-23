@@ -412,5 +412,12 @@
   "locker.new": "New skin · {name}",
   "locker.opening": "Opening…",
   "locker.bonus": "Full-bonus rounds left today: {n}",
-  "locker.free": "Free"
+  "locker.free": "Free",
+  "assist.offer": "Want a hand?",
+  "assist.yes": "Turn on assist",
+  "assist.no": "No thanks",
+  "assist.enabled": "Assist is on for your next round of {game}.",
+  "assist.effect": "Assist in {game}: {effect}",
+  "assist.saved": "Saved on this device",
+  "assist.fixed": "You can’t change this setting during a round."
 }

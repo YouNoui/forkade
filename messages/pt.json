@@ -412,5 +412,12 @@
   "locker.new": "Visual novo · {name}",
   "locker.opening": "Abrindo…",
   "locker.bonus": "Rodadas restantes com bônus total hoje: {n}",
-  "locker.free": "Grátis"
+  "locker.free": "Grátis",
+  "assist.offer": "Quer uma ajuda?",
+  "assist.yes": "Ativar ajuda",
+  "assist.no": "Agora não",
+  "assist.enabled": "A ajuda estará ativa na próxima rodada de {game}.",
+  "assist.effect": "Ajuda em {game}: {effect}",
+  "assist.saved": "Salvo neste dispositivo",
+  "assist.fixed": "Você não pode mudar essa opção durante a rodada."
 }

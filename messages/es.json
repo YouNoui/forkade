@@ -412,5 +412,12 @@
   "locker.new": "Aspecto nuevo · {name}",
   "locker.opening": "Abriendo…",
   "locker.bonus": "Rondas con bonificación completa que quedan hoy: {n}",
-  "locker.free": "Gratis"
+  "locker.free": "Gratis",
+  "assist.offer": "¿Te echo una mano?",
+  "assist.yes": "Activar ayuda",
+  "assist.no": "No, gracias",
+  "assist.enabled": "Tendrás ayuda en tu próxima ronda de {game}.",
+  "assist.effect": "Ayuda en {game}: {effect}",
+  "assist.saved": "Guardado en este dispositivo",
+  "assist.fixed": "No puedes cambiar este ajuste durante la ronda."
 }

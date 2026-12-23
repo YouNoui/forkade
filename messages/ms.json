@@ -412,5 +412,12 @@
   "locker.new": "Rupa baharu · {name}",
   "locker.opening": "Sedang dibuka…",
   "locker.bonus": "Baki pusingan dengan bonus penuh hari ini: {n}",
-  "locker.free": "Percuma"
+  "locker.free": "Percuma",
+  "assist.offer": "Mahu bantuan?",
+  "assist.yes": "Hidupkan bantuan",
+  "assist.no": "Tak perlu",
+  "assist.enabled": "Bantuan dihidupkan untuk pusingan {game} anda yang seterusnya.",
+  "assist.effect": "Bantuan dalam {game}: {effect}",
+  "assist.saved": "Disimpan pada peranti ini",
+  "assist.fixed": "Tetapan ini tidak boleh diubah semasa pusingan."
 }

@@ -412,5 +412,12 @@
   "locker.new": "新皮肤 · {name}",
   "locker.opening": "正在开启…",
   "locker.bonus": "今日剩余全额奖励局数：{n}",
-  "locker.free": "免费"
+  "locker.free": "免费",
+  "assist.offer": "需要帮忙吗？",
+  "assist.yes": "开启辅助",
+  "assist.no": "不用了",
+  "assist.enabled": "下一局《{game}》已开启辅助。",
+  "assist.effect": "《{game}》辅助效果：{effect}",
+  "assist.saved": "已保存在此设备上",
+  "assist.fixed": "对局中无法更改这项设置。"
 }

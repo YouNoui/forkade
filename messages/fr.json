@@ -412,5 +412,12 @@
   "locker.new": "Nouvelle apparence · {name}",
   "locker.opening": "Ouverture…",
   "locker.bonus": "Manches à bonus complet restantes aujourd’hui : {n}",
-  "locker.free": "Gratuit"
+  "locker.free": "Gratuit",
+  "assist.offer": "Besoin d’un coup de main ?",
+  "assist.yes": "Activer l’aide",
+  "assist.no": "Non merci",
+  "assist.enabled": "L’aide sera active à ta prochaine manche de {game}.",
+  "assist.effect": "Aide dans {game} : {effect}",
+  "assist.saved": "Enregistré sur cet appareil",
+  "assist.fixed": "Tu ne peux pas modifier ce réglage en cours de manche."
 }

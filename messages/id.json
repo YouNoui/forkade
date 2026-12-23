@@ -412,5 +412,12 @@
   "locker.new": "Skin baru · {name}",
   "locker.opening": "Membuka…",
   "locker.bonus": "Sisa ronde dengan bonus penuh hari ini: {n}",
-  "locker.free": "Gratis"
+  "locker.free": "Gratis",
+  "assist.offer": "Mau dibantu?",
+  "assist.yes": "Aktifkan bantuan",
+  "assist.no": "Tidak, terima kasih",
+  "assist.enabled": "Bantuan aktif untuk ronde {game} berikutnya.",
+  "assist.effect": "Bantuan di {game}: {effect}",
+  "assist.saved": "Disimpan di perangkat ini",
+  "assist.fixed": "Pengaturan ini tidak bisa diubah selama ronde berlangsung."
 }

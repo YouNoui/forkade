@@ -412,5 +412,12 @@
   "locker.new": "새 스킨 · {name}",
   "locker.opening": "여는 중…",
   "locker.bonus": "오늘 보너스를 전부 받을 수 있는 남은 라운드: {n}",
-  "locker.free": "무료"
+  "locker.free": "무료",
+  "assist.offer": "도와드릴까요?",
+  "assist.yes": "도움 켜기",
+  "assist.no": "괜찮아요",
+  "assist.enabled": "다음 {game} 라운드에 도움이 적용돼요.",
+  "assist.effect": "{game} 도움 효과: {effect}",
+  "assist.saved": "이 기기에 저장했어요",
+  "assist.fixed": "라운드 중에는 이 설정을 바꿀 수 없어요."
 }

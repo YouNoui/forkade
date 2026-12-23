@@ -414,7 +414,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "New skin · {name}",
     "locker.opening": "Opening…",
     "locker.bonus": "Full-bonus rounds left today: {n}",
-    "locker.free": "Free"
+    "locker.free": "Free",
+    "assist.offer": "Want a hand?",
+    "assist.yes": "Turn on assist",
+    "assist.no": "No thanks",
+    "assist.enabled": "Assist is on for your next round of {game}.",
+    "assist.effect": "Assist in {game}: {effect}",
+    "assist.saved": "Saved on this device",
+    "assist.fixed": "You can’t change this setting during a round."
   },
   "ms": {
     "picker.native": "Bahasa Melayu",
@@ -830,7 +837,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "Rupa baharu · {name}",
     "locker.opening": "Sedang dibuka…",
     "locker.bonus": "Baki pusingan dengan bonus penuh hari ini: {n}",
-    "locker.free": "Percuma"
+    "locker.free": "Percuma",
+    "assist.offer": "Mahu bantuan?",
+    "assist.yes": "Hidupkan bantuan",
+    "assist.no": "Tak perlu",
+    "assist.enabled": "Bantuan dihidupkan untuk pusingan {game} anda yang seterusnya.",
+    "assist.effect": "Bantuan dalam {game}: {effect}",
+    "assist.saved": "Disimpan pada peranti ini",
+    "assist.fixed": "Tetapan ini tidak boleh diubah semasa pusingan."
   },
   "id": {
     "picker.native": "Bahasa Indonesia",
@@ -1246,7 +1260,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "Skin baru · {name}",
     "locker.opening": "Membuka…",
     "locker.bonus": "Sisa ronde dengan bonus penuh hari ini: {n}",
-    "locker.free": "Gratis"
+    "locker.free": "Gratis",
+    "assist.offer": "Mau dibantu?",
+    "assist.yes": "Aktifkan bantuan",
+    "assist.no": "Tidak, terima kasih",
+    "assist.enabled": "Bantuan aktif untuk ronde {game} berikutnya.",
+    "assist.effect": "Bantuan di {game}: {effect}",
+    "assist.saved": "Disimpan di perangkat ini",
+    "assist.fixed": "Pengaturan ini tidak bisa diubah selama ronde berlangsung."
   },
   "zh": {
     "picker.native": "中文",
@@ -1662,7 +1683,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "新皮肤 · {name}",
     "locker.opening": "正在开启…",
     "locker.bonus": "今日剩余全额奖励局数：{n}",
-    "locker.free": "免费"
+    "locker.free": "免费",
+    "assist.offer": "需要帮忙吗？",
+    "assist.yes": "开启辅助",
+    "assist.no": "不用了",
+    "assist.enabled": "下一局《{game}》已开启辅助。",
+    "assist.effect": "《{game}》辅助效果：{effect}",
+    "assist.saved": "已保存在此设备上",
+    "assist.fixed": "对局中无法更改这项设置。"
   },
   "ja": {
     "picker.native": "日本語",
@@ -2078,7 +2106,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "新しいスキン · {name}",
     "locker.opening": "開封中…",
     "locker.bonus": "今日のボーナス満額まで残り{n}ラウンド",
-    "locker.free": "無料"
+    "locker.free": "無料",
+    "assist.offer": "少し手助けが必要？",
+    "assist.yes": "アシストをオン",
+    "assist.no": "今はいい",
+    "assist.enabled": "次の「{game}」でアシストが有効になります。",
+    "assist.effect": "「{game}」のアシスト：{effect}",
+    "assist.saved": "この端末に保存しました",
+    "assist.fixed": "ラウンド中はこの設定を変更できません。"
   },
   "ko": {
     "picker.native": "한국어",
@@ -2494,7 +2529,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "새 스킨 · {name}",
     "locker.opening": "여는 중…",
     "locker.bonus": "오늘 보너스를 전부 받을 수 있는 남은 라운드: {n}",
-    "locker.free": "무료"
+    "locker.free": "무료",
+    "assist.offer": "도와드릴까요?",
+    "assist.yes": "도움 켜기",
+    "assist.no": "괜찮아요",
+    "assist.enabled": "다음 {game} 라운드에 도움이 적용돼요.",
+    "assist.effect": "{game} 도움 효과: {effect}",
+    "assist.saved": "이 기기에 저장했어요",
+    "assist.fixed": "라운드 중에는 이 설정을 바꿀 수 없어요."
   },
   "th": {
     "picker.native": "ไทย",
@@ -2910,7 +2952,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "สกินใหม่ · {name}",
     "locker.opening": "กำลังเปิด…",
     "locker.bonus": "รอบที่ยังได้โบนัสเต็มวันนี้: {n}",
-    "locker.free": "ฟรี"
+    "locker.free": "ฟรี",
+    "assist.offer": "ให้ช่วยไหม?",
+    "assist.yes": "เปิดตัวช่วย",
+    "assist.no": "ไม่เป็นไร",
+    "assist.enabled": "เปิดตัวช่วยสำหรับ {game} รอบหน้าแล้ว",
+    "assist.effect": "ตัวช่วยใน {game}: {effect}",
+    "assist.saved": "บันทึกในอุปกรณ์นี้แล้ว",
+    "assist.fixed": "เปลี่ยนการตั้งค่านี้ระหว่างรอบไม่ได้"
   },
   "vi": {
     "picker.native": "Tiếng Việt",
@@ -3326,7 +3375,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "Trang phục mới · {name}",
     "locker.opening": "Đang mở…",
     "locker.bonus": "Số lượt còn được nhận đủ thưởng hôm nay: {n}",
-    "locker.free": "Miễn phí"
+    "locker.free": "Miễn phí",
+    "assist.offer": "Cần giúp không?",
+    "assist.yes": "Bật trợ giúp",
+    "assist.no": "Không cần đâu",
+    "assist.enabled": "Đã bật trợ giúp cho lượt chơi {game} tiếp theo.",
+    "assist.effect": "Trợ giúp trong {game}: {effect}",
+    "assist.saved": "Đã lưu trên thiết bị này",
+    "assist.fixed": "Bạn không thể đổi cài đặt này trong lượt chơi."
   },
   "ar": {
     "picker.native": "العربية",
@@ -3742,7 +3798,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "مظهر جديد · {name}",
     "locker.opening": "جارٍ الفتح…",
     "locker.bonus": "الجولات المتبقية اليوم بمكافأة كاملة: {n}",
-    "locker.free": "مجاني"
+    "locker.free": "مجاني",
+    "assist.offer": "تحتاج إلى مساعدة؟",
+    "assist.yes": "تفعيل المساعدة",
+    "assist.no": "لا، شكرًا",
+    "assist.enabled": "ستعمل المساعدة في جولتك التالية في {game}.",
+    "assist.effect": "المساعدة في {game}: {effect}",
+    "assist.saved": "حُفظ على هذا الجهاز",
+    "assist.fixed": "لا يمكنك تغيير هذا الإعداد أثناء الجولة."
   },
   "fr": {
     "picker.native": "Français",
@@ -4158,7 +4221,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "Nouvelle apparence · {name}",
     "locker.opening": "Ouverture…",
     "locker.bonus": "Manches à bonus complet restantes aujourd’hui : {n}",
-    "locker.free": "Gratuit"
+    "locker.free": "Gratuit",
+    "assist.offer": "Besoin d’un coup de main ?",
+    "assist.yes": "Activer l’aide",
+    "assist.no": "Non merci",
+    "assist.enabled": "L’aide sera active à ta prochaine manche de {game}.",
+    "assist.effect": "Aide dans {game} : {effect}",
+    "assist.saved": "Enregistré sur cet appareil",
+    "assist.fixed": "Tu ne peux pas modifier ce réglage en cours de manche."
   },
   "de": {
     "picker.native": "Deutsch",
@@ -4574,7 +4644,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "Neues Design · {name}",
     "locker.opening": "Wird geöffnet …",
     "locker.bonus": "Heute noch mit vollem Bonus: {n}",
-    "locker.free": "Kostenlos"
+    "locker.free": "Kostenlos",
+    "assist.offer": "Brauchst du Hilfe?",
+    "assist.yes": "Hilfe einschalten",
+    "assist.no": "Nein danke",
+    "assist.enabled": "In deiner nächsten Runde {game} ist die Hilfe aktiv.",
+    "assist.effect": "Hilfe bei {game}: {effect}",
+    "assist.saved": "Auf diesem Gerät gespeichert",
+    "assist.fixed": "Während der Runde kannst du diese Einstellung nicht ändern."
   },
   "es": {
     "picker.native": "Español",
@@ -4990,7 +5067,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "Aspecto nuevo · {name}",
     "locker.opening": "Abriendo…",
     "locker.bonus": "Rondas con bonificación completa que quedan hoy: {n}",
-    "locker.free": "Gratis"
+    "locker.free": "Gratis",
+    "assist.offer": "¿Te echo una mano?",
+    "assist.yes": "Activar ayuda",
+    "assist.no": "No, gracias",
+    "assist.enabled": "Tendrás ayuda en tu próxima ronda de {game}.",
+    "assist.effect": "Ayuda en {game}: {effect}",
+    "assist.saved": "Guardado en este dispositivo",
+    "assist.fixed": "No puedes cambiar este ajuste durante la ronda."
   },
   "pt": {
     "picker.native": "Português",
@@ -5406,7 +5490,14 @@ globalThis.ArcadeMessages = {
     "locker.new": "Visual novo · {name}",
     "locker.opening": "Abrindo…",
     "locker.bonus": "Rodadas restantes com bônus total hoje: {n}",
-    "locker.free": "Grátis"
+    "locker.free": "Grátis",
+    "assist.offer": "Quer uma ajuda?",
+    "assist.yes": "Ativar ajuda",
+    "assist.no": "Agora não",
+    "assist.enabled": "A ajuda estará ativa na próxima rodada de {game}.",
+    "assist.effect": "Ajuda em {game}: {effect}",
+    "assist.saved": "Salvo neste dispositivo",
+    "assist.fixed": "Você não pode mudar essa opção durante a rodada."
   },
   "it": {
     "picker.native": "Italiano",
@@ -5822,6 +5913,13 @@ globalThis.ArcadeMessages = {
     "locker.new": "Nuovo aspetto · {name}",
     "locker.opening": "Apertura…",
     "locker.bonus": "Turni rimasti oggi con bonus pieno: {n}",
-    "locker.free": "Gratis"
+    "locker.free": "Gratis",
+    "assist.offer": "Vuoi una mano?",
+    "assist.yes": "Attiva aiuto",
+    "assist.no": "No, grazie",
+    "assist.enabled": "L’aiuto sarà attivo nel prossimo turno di {game}.",
+    "assist.effect": "Aiuto in {game}: {effect}",
+    "assist.saved": "Salvato su questo dispositivo",
+    "assist.fixed": "Non puoi cambiare questa impostazione durante il turno."
   }
 };

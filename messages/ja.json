@@ -412,5 +412,12 @@
   "locker.new": "新しいスキン · {name}",
   "locker.opening": "開封中…",
   "locker.bonus": "今日のボーナス満額まで残り{n}ラウンド",
-  "locker.free": "無料"
+  "locker.free": "無料",
+  "assist.offer": "少し手助けが必要？",
+  "assist.yes": "アシストをオン",
+  "assist.no": "今はいい",
+  "assist.enabled": "次の「{game}」でアシストが有効になります。",
+  "assist.effect": "「{game}」のアシスト：{effect}",
+  "assist.saved": "この端末に保存しました",
+  "assist.fixed": "ラウンド中はこの設定を変更できません。"
 }
