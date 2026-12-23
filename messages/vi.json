@@ -498,5 +498,17 @@
   "promo.equipped": "Đang dùng: {name}",
   "promo.storage": "Không dùng được bộ nhớ thiết bị. Hãy bật bộ nhớ cục bộ và thử lại.",
   "release.version": "Phiên bản {version} · cập nhật ngày {date}",
-  "release.update": "Có phiên bản mới · chạm để cập nhật"
+  "release.update": "Có phiên bản mới · chạm để cập nhật",
+  "goal.rank": "Hạng {n}",
+  "goal.day": "Chuỗi chơi · ngày {n}",
+  "goal.tomorrow": "Ngày mai +◆ {n}",
+  "goal.return": "Ngày mai quay lại để chơi ngày thứ {day} liên tiếp và nhận ◆ {n}.",
+  "goal.starter": "Mục tiêu đầu tiên · thử 3 trò chơi khác nhau",
+  "goal.reward": "Hoàn thành để nhận ◆ {n}",
+  "goal.next": "Huy hiệu tiếp theo · {game} · {tier}",
+  "goal.best": "Điểm cao nhất hiện tại · thưởng ◆ {n}",
+  "goal.badge": "Huy hiệu · {tier}",
+  "goal.none": "Chưa có huy hiệu",
+  "flag.lock": "Đã khóa · thời gian chơi từ Marblepot",
+  "flag.changed": "Đã thay đổi"
 }

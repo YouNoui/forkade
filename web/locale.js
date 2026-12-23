@@ -53,6 +53,9 @@
   document.documentElement.dir=ui.dir;
   document.documentElement.dataset.world=ui.code;
   root.ArcadeText=ui;
+  const style=document.documentElement.style;
+  style.setProperty('--game-lock-label', JSON.stringify(ui.t('flag.lock')));
+  style.setProperty('--changed-label', JSON.stringify(ui.t('flag.changed')));
   // The parser constructs each label from its message key. Never read or rewrite page text.
   customElements.define('arcade-label', class extends HTMLElement {
     connectedCallback() {

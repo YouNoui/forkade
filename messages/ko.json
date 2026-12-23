@@ -498,5 +498,17 @@
   "promo.equipped": "장착 중: {name}",
   "promo.storage": "기기에 저장할 수 없어요. 로컬 저장소를 켜고 다시 시도하세요.",
   "release.version": "버전 {version} · {date} 업데이트",
-  "release.update": "새 버전 · 눌러서 업데이트"
+  "release.update": "새 버전 · 눌러서 업데이트",
+  "goal.rank": "등급 {n}",
+  "goal.day": "연속 플레이 {n}일째",
+  "goal.tomorrow": "내일 +◆ {n}",
+  "goal.return": "내일 다시 와서 연속 {day}일째 보상 ◆ {n}을 받으세요.",
+  "goal.starter": "첫 목표 · 서로 다른 게임 3개 해 보기",
+  "goal.reward": "달성 보상 ◆ {n}",
+  "goal.next": "다음 배지 · {game} · {tier}",
+  "goal.best": "현재 최고 점수 · 보상 ◆ {n}",
+  "goal.badge": "배지 · {tier}",
+  "goal.none": "아직 배지가 없어요",
+  "flag.lock": "잠김 · Marblepot 게임 시간",
+  "flag.changed": "변경됨"
 }

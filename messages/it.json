@@ -498,5 +498,17 @@
   "promo.equipped": "In uso: {name}",
   "promo.storage": "Memoria non disponibile. Attiva l’archiviazione locale e riprova.",
   "release.version": "Versione {version} · aggiornata il {date}",
-  "release.update": "Nuova versione · tocca per aggiornare"
+  "release.update": "Nuova versione · tocca per aggiornare",
+  "goal.rank": "Rango {n}",
+  "goal.day": "Serie · giorno {n}",
+  "goal.tomorrow": "Domani +◆ {n}",
+  "goal.return": "Torna domani per il giorno {day} della serie e guadagna ◆ {n}.",
+  "goal.starter": "Primo obiettivo · prova 3 giochi diversi",
+  "goal.reward": "Completa per ottenere ◆ {n}",
+  "goal.next": "Prossimo distintivo · {game} · {tier}",
+  "goal.best": "Miglior punteggio finora · premio ◆ {n}",
+  "goal.badge": "Distintivo · {tier}",
+  "goal.none": "Ancora nessun distintivo",
+  "flag.lock": "Bloccato · tempo di gioco Marblepot",
+  "flag.changed": "Modificato"
 }

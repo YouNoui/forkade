@@ -498,5 +498,17 @@
   "promo.equipped": "Dipakai: {name}",
   "promo.storage": "Penyimpanan perangkat tidak tersedia. Aktifkan penyimpanan lokal dan coba lagi.",
   "release.version": "Versi {version} · diperbarui {date}",
-  "release.update": "Versi baru · ketuk untuk memperbarui"
+  "release.update": "Versi baru · ketuk untuk memperbarui",
+  "goal.rank": "Peringkat {n}",
+  "goal.day": "Beruntun · hari ke-{n}",
+  "goal.tomorrow": "Besok +◆ {n}",
+  "goal.return": "Kembali besok untuk hari ke-{day} berturut-turut dan dapatkan ◆ {n}.",
+  "goal.starter": "Target awal · coba 3 permainan berbeda",
+  "goal.reward": "Selesaikan untuk mendapat ◆ {n}",
+  "goal.next": "Lencana berikutnya · {game} · {tier}",
+  "goal.best": "Skor terbaik sejauh ini · hadiah ◆ {n}",
+  "goal.badge": "Lencana · {tier}",
+  "goal.none": "Belum ada lencana",
+  "flag.lock": "Terkunci · waktu bermain Marblepot",
+  "flag.changed": "Diubah"
 }

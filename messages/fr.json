@@ -498,5 +498,17 @@
   "promo.equipped": "Accessoire équipé : {name}",
   "promo.storage": "Stockage indisponible. Active le stockage local et réessaie.",
   "release.version": "Version {version} · mise à jour le {date}",
-  "release.update": "Nouvelle version · touche pour mettre à jour"
+  "release.update": "Nouvelle version · touche pour mettre à jour",
+  "goal.rank": "Rang {n}",
+  "goal.day": "Série · jour {n}",
+  "goal.tomorrow": "Demain +◆ {n}",
+  "goal.return": "Reviens demain pour le jour {day} de ta série et gagne ◆ {n}.",
+  "goal.starter": "Premier objectif · essaie 3 jeux différents",
+  "goal.reward": "Termine pour gagner ◆ {n}",
+  "goal.next": "Prochain badge · {game} · {tier}",
+  "goal.best": "Meilleur score à ce jour · récompense ◆ {n}",
+  "goal.badge": "Badge · {tier}",
+  "goal.none": "Pas encore de badge",
+  "flag.lock": "Verrouillé · temps de jeu Marblepot",
+  "flag.changed": "Modifié"
 }

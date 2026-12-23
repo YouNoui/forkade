@@ -498,5 +498,17 @@
   "promo.equipped": "Angelegt: {name}",
   "promo.storage": "Gerätespeicher nicht verfügbar. Aktiviere den lokalen Speicher und versuche es erneut.",
   "release.version": "Version {version} · aktualisiert am {date}",
-  "release.update": "Neue Version · zum Aktualisieren tippen"
+  "release.update": "Neue Version · zum Aktualisieren tippen",
+  "goal.rank": "Rang {n}",
+  "goal.day": "Serie · Tag {n}",
+  "goal.tomorrow": "Morgen +◆ {n}",
+  "goal.return": "Komm morgen für Tag {day} deiner Serie zurück und hol dir ◆ {n}.",
+  "goal.starter": "Erstes Ziel · teste 3 verschiedene Spiele",
+  "goal.reward": "Zum Abschluss gibt es ◆ {n}",
+  "goal.next": "Nächstes Abzeichen · {game} · {tier}",
+  "goal.best": "Bisheriger Rekord · Belohnung ◆ {n}",
+  "goal.badge": "Abzeichen · {tier}",
+  "goal.none": "Noch kein Abzeichen",
+  "flag.lock": "Gesperrt · Spielzeit mit Marblepot",
+  "flag.changed": "Geändert"
 }

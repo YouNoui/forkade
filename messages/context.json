@@ -498,5 +498,17 @@
   "promo.equipped": "Player settings and locker, redeeming a gift code on this device — equipped",
   "promo.storage": "Player settings and locker, redeeming a gift code on this device — storage",
   "release.version": "Player settings version label and in-game update button — version",
-  "release.update": "Player settings version label and in-game update button — update"
+  "release.update": "Player settings version label and in-game update button — update",
+  "goal.rank": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — rank",
+  "goal.day": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — day",
+  "goal.tomorrow": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — tomorrow",
+  "goal.return": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — return",
+  "goal.starter": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — starter",
+  "goal.reward": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — reward",
+  "goal.next": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — next",
+  "goal.best": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — best",
+  "goal.badge": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — badge",
+  "goal.none": "Arcade player progress display, ◆ means local cores, day is a counter and tier is a medal — none",
+  "flag.lock": "Status shown after a locked game card or changed setting, for the player — lock",
+  "flag.changed": "Status shown after a locked game card or changed setting, for the player — changed"
 }

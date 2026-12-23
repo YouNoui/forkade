@@ -491,7 +491,7 @@
   button,.card{transition:transform 150ms var(--ease-out),opacity 150ms var(--ease-out)}button:active:not(:disabled){transform:translateY(1px) scale(.97)}
   .modal .sheet{animation-timing-function:var(--ease-drawer)}
   .rlist{height:300px;overflow:auto;overscroll-behavior:contain}.rlist button.rep,body.touch .ps{min-height:44px;min-width:44px}
-  .setting-help{display:block;color:var(--muted);font-size:var(--t-xs);line-height:1.45;margin:0 0 var(--s3)}#settings label[data-changed="true"]::after{content:"Changed";font-size:var(--t-xs);color:var(--brand)}
+  .setting-help{display:block;color:var(--muted);font-size:var(--t-xs);line-height:1.45;margin:0 0 var(--s3)}#settings label[data-changed="true"]::after{content:var(--changed-label);font-size:var(--t-xs);color:var(--brand)}
   @media(max-width:600px){body.hero-out:not(.playing) #gift-open:not([hidden]),body.hero-out:not(.playing):not(.gift-ready) .grid:has(.card.start) .card.start .play,body.hero-out:not(.playing):not(.gift-ready) .grid:not(:has(.card.start)) .daily .dplay{position:fixed;z-index:95;bottom:max(12px,env(safe-area-inset-bottom));left:20px;width:calc(100% - 40px);min-height:44px;justify-content:center;box-sizing:border-box;background:var(--pop);color:var(--pop-ink);border:2px solid var(--pop-ink);box-shadow:3px 3px 0 var(--brand)}body.playing #gift-open{display:none}.wrap{padding-bottom:calc(var(--s1) * 25)}}
   #more-games{display:flex;margin:var(--s4) auto}
   @media(max-width:600px){body:not(.playing) .toasts{bottom:calc(78px + env(safe-area-inset-bottom))!important}}
@@ -513,7 +513,7 @@
   .gt-clock{width:96px;height:96px;margin:var(--s6) auto 0;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--brand)}
   #gt-pill{position:fixed;bottom:max(var(--s1),env(safe-area-inset-bottom));right:var(--s2);z-index:250;min-height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--pop);color:var(--pop-ink);display:flex;align-items:center;font:700 var(--t-sm) ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
   #gt-warn{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s4);z-index:250;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--pop);border-radius:var(--r-lg);padding:var(--s4)}#gt-warn p{margin:0}
-  body.gt-locked .card[data-game]:not([data-game="skyhop"]){opacity:.72}body.gt-locked .card[data-game]:not([data-game="skyhop"])::after{content:"Locked \00B7 Marblepot game time";display:block;margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
+  body.gt-locked .card[data-game]:not([data-game="skyhop"]){opacity:.72}body.gt-locked .card[data-game]:not([data-game="skyhop"])::after{content:var(--game-lock-label);display:block;margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
   body.mp-session #pb-name,body.mp-session #pb-post,body.mp-session #pb-share,body.mp-session #open-ranks,body.mp-session #settings .nick{display:none!important}
   /* Play first: one clear action, with the full arcade a step away. */
   #pf-home[hidden],#pf-home [hidden],#skyhop-route [hidden],#pf-toast[hidden]{display:none!important}
@@ -840,9 +840,9 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       <div class="privacy-line"> No sign-ups, no ads. Only anonymous play counts — switch off in Settings. <a href="fair.html">Fair play</a></div>
       <div class="proof" id="proof" aria-label="FORKADE in numbers"></div>
       <div class="wallet" id="wallet">
-        <span>&#9670; <b id="w-cores">0</b> cores</span>
-        <span>RANK <b id="w-rank">1</b></span>
-        <span class="streak" id="w-streakbox" title=""><span> <b id="w-streak">0</b>-day streak</span><span class="sdots" id="w-sdots" aria-hidden="true"></span><span id="w-tmr" style="font-size:var(--t-xs)"></span></span>
+        <span>&#9670; <b id="w-cores"></b></span>
+        <span><b id="w-rank"></b></span>
+        <span class="streak" id="w-streakbox" title=""><span> <b id="w-streak"></b></span><span class="sdots" id="w-sdots" aria-hidden="true"></span><span id="w-tmr" style="font-size:var(--t-xs)"></span></span>
         <span class="wbtns"><button class="locker btn btn-sm" id="open-locker"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2"/><path d="M7 6h6M7 10h6m-6 4h2"/></svg><arcade-label msg="menu.locker"></arcade-label></button>
         <button class="locker ranks btn btn-sm" id="open-ranks"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V11h4v7m2 0V3h4v15m2 0V7h4v11"/></svg><arcade-label msg="menu.ranks"></arcade-label></button></span>
       </div>
@@ -1033,8 +1033,8 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       let name, num, frac, hint = "";
       if (!localStorage.getItem("forkade-starter")) {
         const n = Math.min(3, R.tried());            // opening the arcade already counts as step 1 of 4
-        name = "<b>Starter goal</b> &middot; try 3 different games"; num = `${n + 1} / 4`; frac = (n + 1) / 4;
-        hint = `&#9670; +${R.STARTER} cores when done`;
+        name = ArcadeText.t("goal.starter"); num = [n+1,4].map(ArcadeText.number).join(" / "); frac = (n + 1) / 4;
+        hint = ArcadeText.t('goal.reward',{n:R.STARTER});
       } else {
         let best = null;
         for (const id of Object.keys(names)) {
@@ -1043,32 +1043,32 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
           if (have > 0 && f < 1 && (!best || f > best.f)) best = { id, t, goal: g[t], have, f };
         }
         if (!best) { box.hidden = true; return; }
-        name = `<b>Next badge</b> &middot; ${names[best.id]} ${R.TIERS[best.t].name.toLowerCase()}`;
-        num = `${best.have.toLocaleString()} / ${best.goal.toLocaleString()}`; frac = best.f;
-        hint = `best score so far &middot; &#9670; +${R.TIERS[best.t].cores} cores`;
+        name = ArcadeText.t('goal.next',{game:names[best.id],tier:ArcadeText.t('locker.'+R.TIERS[best.t].name.toLowerCase())});
+        num = `${ArcadeText.number(best.have)} / ${ArcadeText.number(best.goal)}`; frac = best.f;
+        hint = ArcadeText.t('goal.best',{n:R.TIERS[best.t].cores});
       }
       box.hidden = false;
-      document.getElementById("g-name").innerHTML = name; document.getElementById("g-num").textContent = num;
-      document.getElementById("g-hint").innerHTML = hint;
+      document.getElementById("g-name").textContent = name; document.getElementById("g-num").textContent = num;
+      document.getElementById("g-hint").textContent = hint;
       const pct = Math.round(Math.max(0, Math.min(1, frac)) * 100);
       document.getElementById("g-bar").setAttribute("aria-valuenow", pct);
       requestAnimationFrame(() => { document.getElementById("g-fill").style.width = pct + "%"; });
     }
     function refreshRewards() {
-      roll(document.getElementById("w-cores"), R.cores());
-      document.getElementById("w-rank").textContent = R.rank();
+      roll(document.getElementById("w-cores"), R.cores(), n=>ArcadeText.cores('count',n));
+      document.getElementById("w-rank").textContent = ArcadeText.t('goal.rank',{n:R.rank()});
       const sn = R.streak();
-      document.getElementById("w-streak").textContent = sn;
+      document.getElementById("w-streak").textContent = ArcadeText.t('goal.day',{n:sn});
       // last 7 days: filled = played, dashed = tomorrow (what you'd lose by skipping)
       const on = Math.min(6, sn);
       document.getElementById("w-sdots").innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < on ? "on" : i === on ? "next" : ""}"></i>`).join("");
-      document.getElementById("w-tmr").textContent = `tomorrow +${10 * Math.min(7, sn + 1)}`;
-      document.getElementById("w-streakbox").title = `Come back tomorrow to make it ${sn + 1} days: +${10 * Math.min(7, sn + 1)} cores`;
+      document.getElementById("w-tmr").textContent = ArcadeText.t('goal.tomorrow',{n:10*Math.min(7,sn+1)});
+      document.getElementById("w-streakbox").title = ArcadeText.t('goal.return',{day:sn+1,n:10*Math.min(7,sn+1)});
       try { refreshGoal(); } catch (_) {}
       document.querySelectorAll(".stars[data-id]").forEach(el => {
         const t = R.tierOf(el.dataset.id);
         el.innerHTML = [0, 1, 2].map(k => `<span class="${k < t ? "on" : "off"}">&#9733;</span>`).join("");
-        el.title = t ? R.TIERS[t - 1].name + " badge" : "no badge yet";
+        el.title = t ? ArcadeText.t('goal.badge',{tier:ArcadeText.t('locker.'+R.TIERS[t-1].name.toLowerCase())}) : ArcadeText.t('goal.none');
       });
       if (!document.getElementById("locker").hidden) renderLocker();
     }

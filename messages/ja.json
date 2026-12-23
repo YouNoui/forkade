@@ -498,5 +498,17 @@
   "promo.equipped": "装備中：{name}",
   "promo.storage": "端末に保存できません。ローカルストレージを有効にして再度お試しください。",
   "release.version": "バージョン {version} · {date}更新",
-  "release.update": "新しいバージョン · タップして更新"
+  "release.update": "新しいバージョン · タップして更新",
+  "goal.rank": "ランク {n}",
+  "goal.day": "連続プレイ{n}日目",
+  "goal.tomorrow": "明日 +◆ {n}",
+  "goal.return": "明日も遊んで連続{day}日目の報酬 ◆ {n} を受け取ろう。",
+  "goal.starter": "最初の目標 · 3種類のゲームで遊ぼう",
+  "goal.reward": "達成で ◆ {n} を獲得",
+  "goal.next": "次のバッジ · {game} · {tier}",
+  "goal.best": "これまでの最高得点 · 報酬 ◆ {n}",
+  "goal.badge": "バッジ · {tier}",
+  "goal.none": "バッジはまだありません",
+  "flag.lock": "ロック中 · Marblepotのプレイ時間",
+  "flag.changed": "変更済み"
 }

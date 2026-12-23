@@ -498,5 +498,17 @@
   "promo.equipped": "Equipped: {name}",
   "promo.storage": "Device storage unavailable. Enable local storage and try again.",
   "release.version": "Version {version} · updated {date}",
-  "release.update": "New version · tap to update"
+  "release.update": "New version · tap to update",
+  "goal.rank": "Rank {n}",
+  "goal.day": "Streak · day {n}",
+  "goal.tomorrow": "Tomorrow +◆ {n}",
+  "goal.return": "Come back tomorrow for day {day} of your streak and earn ◆ {n}.",
+  "goal.starter": "Starter goal · try 3 different games",
+  "goal.reward": "Finish to earn ◆ {n}",
+  "goal.next": "Next badge · {game} · {tier}",
+  "goal.best": "Best score so far · reward ◆ {n}",
+  "goal.badge": "Badge · {tier}",
+  "goal.none": "No badge yet",
+  "flag.lock": "Locked · Marblepot game time",
+  "flag.changed": "Changed"
 }

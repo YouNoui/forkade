@@ -498,5 +498,17 @@
   "promo.equipped": "قيد الاستخدام: {name}",
   "promo.storage": "تخزين الجهاز غير متاح. فعّل التخزين المحلي وحاول مجددًا.",
   "release.version": "الإصدار {version} · آخر تحديث في {date}",
-  "release.update": "إصدار جديد · اضغط للتحديث"
+  "release.update": "إصدار جديد · اضغط للتحديث",
+  "goal.rank": "الرتبة {n}",
+  "goal.day": "سلسلة اللعب · اليوم {n}",
+  "goal.tomorrow": "غدًا +◆ {n}",
+  "goal.return": "عُد غدًا لليوم رقم {day} من سلسلتك واكسب ◆ {n}.",
+  "goal.starter": "هدف البداية · جرّب 3 ألعاب مختلفة",
+  "goal.reward": "أكمل الهدف لتكسب ◆ {n}",
+  "goal.next": "الشارة التالية · {game} · {tier}",
+  "goal.best": "أفضل نتيجة حتى الآن · المكافأة ◆ {n}",
+  "goal.badge": "الشارة · {tier}",
+  "goal.none": "لا شارات بعد",
+  "flag.lock": "مقفل · وقت اللعب من Marblepot",
+  "flag.changed": "تم التغيير"
 }

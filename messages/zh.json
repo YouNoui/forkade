@@ -498,5 +498,17 @@
   "promo.equipped": "已装备：{name}",
   "promo.storage": "设备存储不可用。请启用本地存储后重试。",
   "release.version": "版本 {version} · 更新于{date}",
-  "release.update": "有新版本 · 点按更新"
+  "release.update": "有新版本 · 点按更新",
+  "goal.rank": "等级 {n}",
+  "goal.day": "连续游玩第 {n} 天",
+  "goal.tomorrow": "明天 +◆ {n}",
+  "goal.return": "明天回来连续游玩第 {day} 天，获得 ◆ {n}。",
+  "goal.starter": "新手目标 · 试玩 3 款不同的游戏",
+  "goal.reward": "完成可获 ◆ {n}",
+  "goal.next": "下一枚徽章 · {game} · {tier}",
+  "goal.best": "当前最高分 · 奖励 ◆ {n}",
+  "goal.badge": "徽章 · {tier}",
+  "goal.none": "尚无徽章",
+  "flag.lock": "已锁定 · Marblepot 游戏时间",
+  "flag.changed": "已更改"
 }

@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 500 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 512 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -56,6 +56,27 @@ The local fixture contains a duplicate skin, a 25-core refund and a guaranteed s
 ## Gift codes and updates
 
 390px [Arabic](ar-redeem.png) and [German](de-redeem.png) gift receipts. Tested local fixtures for a mixed gift, redeemed receipt, invalid code, exhausted code, timeout on attempts (429) and expiry in German, Arabic, Japanese and Thai. All gift requests were intercepted. No real codes were redeemed. The version date uses the selected locale.
+
+## Direct game URLs
+
+All 14 entry routes opened in Chrome at 390px using local rewrite rules and the script policy. Each locale showed the selected game-time label, with no page errors or horizontal overflow. This proves the entry and lock states only. Unlocked gameplay remains under review.
+
+|Route|Arabic|German|
+|---|---|---|
+|/breaker|[ar](ar-entry-breaker.png)|[de](de-entry-breaker.png)|
+|/demo|[ar](ar-entry-demo.png)|[de](de-entry-demo.png)|
+|/drift|[ar](ar-entry-drift.png)|[de](de-entry-drift.png)|
+|/glass|[ar](ar-entry-glass.png)|[de](de-entry-glass.png)|
+|/match|[ar](ar-entry-match.png)|[de](de-entry-match.png)|
+|/prism|[ar](ar-entry-prism.png)|[de](de-entry-prism.png)|
+|/skyhop|[ar](ar-entry-skyhop.png)|[de](de-entry-skyhop.png)|
+|/striker|[ar](ar-entry-striker.png)|[de](de-entry-striker.png)|
+|/swarm|[ar](ar-entry-swarm.png)|[de](de-entry-swarm.png)|
+|/trail|[ar](ar-entry-trail.png)|[de](de-entry-trail.png)|
+|/wrecker|[ar](ar-entry-wrecker.png)|[de](de-entry-wrecker.png)|
+|/echo3d|[ar](ar-entry-echo3d.png)|[de](de-entry-echo3d.png)|
+|/rumble|[ar](ar-entry-rumble.png)|[de](de-entry-rumble.png)|
+|/rampage|[ar](ar-entry-rampage.png)|[de](de-entry-rampage.png)|
 
 ## Remaining
 
