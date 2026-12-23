@@ -851,8 +851,8 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <span>&#9670; <b id="w-cores">0</b> cores</span>
         <span>RANK <b id="w-rank">1</b></span>
         <span class="streak" id="w-streakbox" title=""><span> <b id="w-streak">0</b>-day streak</span><span class="sdots" id="w-sdots" aria-hidden="true"></span><span id="w-tmr" style="font-size:var(--t-xs)"></span></span>
-        <span class="wbtns"><button class="locker btn btn-sm" id="open-locker"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2"/><path d="M7 6h6M7 10h6m-6 4h2"/></svg>Locker</button>
-        <button class="locker ranks btn btn-sm" id="open-ranks"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V11h4v7m2 0V3h4v15m2 0V7h4v11"/></svg>Rankings</button></span>
+        <span class="wbtns"><button class="locker btn btn-sm" id="open-locker"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2"/><path d="M7 6h6M7 10h6m-6 4h2"/></svg><arcade-label msg="menu.locker"></arcade-label></button>
+        <button class="locker ranks btn btn-sm" id="open-ranks"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V11h4v7m2 0V3h4v15m2 0V7h4v11"/></svg><arcade-label msg="menu.ranks"></arcade-label></button></span>
       </div>
       <div class="goal" id="goal" hidden><div class="g-t"><span id="g-name"></span><span id="g-num"></span></div><div class="g-bar" role="progressbar" aria-labelledby="g-name" id="g-bar"><i id="g-fill"></i></div><div id="g-hint" style="margin-top:var(--s1)"></div></div>
     </div>
@@ -874,12 +874,12 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
   <div class="modal" id="locker" hidden>
     <div class="sheet">
-      <button class="x btn" id="close-locker" aria-label="Close">&times;</button>
-      <h2>Locker</h2>
-      <p class="hint">Earn cores in every game: finish rounds, clear levels, beat your best and win badges. Spend them on ECHO skins that show up in every game.</p>
-      <p class="hint fairnote">&#9878; Original skins have fixed prices. Machine chances are shown before you spin. No ads; cores cannot be bought. <a href="fair.html">Every number</a></p>
+      <button class="x btn" id="close-locker">&times;</button>
+      <h2><arcade-label msg="menu.locker"></arcade-label></h2>
+      <p class="hint"><arcade-label msg="locker.earn"></arcade-label></p>
+      <p class="hint fairnote">&#9878; <arcade-label msg="locker.fair"></arcade-label> <a href="fair.html"><arcade-label msg="locker.rules"></arcade-label></a></p>
       <div class="skins" id="skins"></div>
-      <h2>BADGES <span id="badge-count"></span></h2>
+      <h2><arcade-label msg="menu.badges"></arcade-label> <span id="badge-count"></span></h2>
       <div class="badges" id="badges"></div>
     </div>
   </div>
@@ -1080,22 +1080,23 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       });
       if (!document.getElementById("locker").hidden) renderLocker();
     }
+    document.getElementById("close-locker").setAttribute("aria-label",ArcadeText.t("picker.close"));
     function renderLocker() {
       const own = R.owned(), eq = R.skin().id, cores = R.cores();
       document.getElementById("skins").innerHTML = R.SKINS.map(sk => {
         const has = own.includes(sk.id), bg = sk.color === "rainbow"
           ? "linear-gradient(135deg,#ff3ea5,#ffb23f,#9dff57,#22e4ff,#a07bff)" : sk.color;   /* skin = game colour, not UI */
-        const btn = sk.id === eq ? `<button class="btn done" disabled>&#10003; Equipped</button>`
-          : has ? `<button class="btn" data-skin="${sk.id}">Equip</button>`
-          : sk.machineOnly ? `<span class="why">Prize machine only</span>`
-          : cores < sk.cost ? `<button class="btn" disabled aria-describedby="why-${sk.id}">Buy · ${sk.cost} cores</button><small class="why" id="why-${sk.id}">Need ${sk.cost - cores} more cores</small>`
-          : `<button class="btn" data-skin="${sk.id}">Buy · ${sk.cost} cores</button>`;
-        return `<div class="skin ${sk.id === eq ? "eq" : ""}"><div class="sw" style="background:${bg};color:${sk.color === "rainbow" ? "#a07bff" : sk.color}"></div>${sk.name}${btn}</div>`;
+        const btn = sk.id === eq ? `<button class="btn done" disabled>&#10003; <arcade-label msg="locker.equipped"></arcade-label></button>`
+          : has ? `<button class="btn" data-skin="${sk.id}"><arcade-label msg="locker.equip"></arcade-label></button>`
+          : sk.machineOnly ? `<span class="why"><arcade-label msg="locker.only"></arcade-label></span>`
+          : cores < sk.cost ? `<button class="btn" disabled aria-describedby="why-${sk.id}">${ArcadeText.t("locker.buy",{cost:sk.cost})}</button><small class="why" id="why-${sk.id}">${ArcadeText.t("locker.need",{n:sk.cost-cores})}</small>`
+          : `<button class="btn" data-skin="${sk.id}">${ArcadeText.t("locker.buy",{cost:sk.cost})}</button>`;
+        return `<div class="skin ${sk.id === eq ? "eq" : ""}"><div class="sw" style="background:${bg};color:${sk.color === "rainbow" ? "#a07bff" : sk.color}"></div>${ArcadeText.t("locker."+sk.id)}${btn}</div>`;
       }).join("");
       const names = GAME_NAMES(); let total = 0;
       document.getElementById("badges").innerHTML = Object.keys(names).map(id => {
         const t = R.tierOf(id), g = R.goals(id, (Forkade.registry.find(x => x.id === id) || {}).meta); total += t;
-        const next = t < 3 ? `next: ${R.TIERS[t].name.toLowerCase()} at ${g[t]} pts (+${R.TIERS[t].cores} cores)` : "all badges won";
+        const next = t < 3 ? ArcadeText.t('locker.next',{tier:ArcadeText.t('locker.'+R.TIERS[t].name.toLowerCase()),score:g[t],reward:R.TIERS[t].cores}) : ArcadeText.t('locker.won');
         const stars = [0, 1, 2].map(k => `<span style="color:${k < t ? "var(--brand)" : "rgba(141,146,189,.35)"}">&#9733;</span>`).join("");
         return `<div class="badge"><div>${names[id]}<small>${next}</small></div><div>${stars}</div></div>`;
       }).join("");
@@ -1115,7 +1116,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     document.getElementById("locker").addEventListener("click", e => {
       if (e.target.id === "locker") e.currentTarget.hidden = true;
       const id = e.target.dataset && e.target.dataset.skin; if (!id) return;
-      if (R.buy(id)) { Forkade.sfx.pickup(); toast("ECHO is now " + R.SKINS.find(s => s.id === id).name + "!"); }
+      if (R.buy(id)) { Forkade.sfx.pickup(); toast(ArcadeText.t("locker.changed",{name:ArcadeText.t("locker."+id)})); }
       refreshRewards(); renderLocker();
     });
 

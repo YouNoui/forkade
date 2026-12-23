@@ -135,9 +135,9 @@
     row("Daily streak", "Opening FORKADE on day N of a streak pays 10 &times; N, capped at day 7.", "10&ndash;70"),
   ].join("");
   $("rankrule").innerHTML = `Your rank is <span class="formula">1 + &lfloor;&radic;(lifetime cores &divide; 25)&rfloor;</span>. Spending cores on skins never lowers it.`;
-  T.forEach((t, i) => $("t" + i).textContent = t.name);
-  $("badges").tBodies[0].innerHTML = Object.keys(R.GOALS).map(id => `<tr><td>${esc(NAMES[id] || id)}</td>${R.GOALS[id].map(v => `<td class="n">${v.toLocaleString("en")}</td>`).join("")}</tr>`).join("");
-  $("skins").tBodies[0].innerHTML = R.SKINS.map(s => `<tr><td>${esc(s.name)}</td><td class="n">${s.machineOnly ? "Machine only" : s.cost ? "&#9670; " + s.cost.toLocaleString("en") : "Free"}</td></tr>`).join("");
+  T.forEach((t, i) => $("t" + i).textContent = ArcadeText.t("locker."+t.name.toLowerCase()));
+  $("badges").tBodies[0].innerHTML = Object.keys(R.GOALS).map(id => `<tr><td>${esc(NAMES[id] || id)}</td>${R.GOALS[id].map(v => `<td class="n">${ArcadeText.number(v)}</td>`).join("")}</tr>`).join("");
+  $("skins").tBodies[0].innerHTML = R.SKINS.map(s => `<tr><td>${esc(ArcadeText.t("locker."+s.id))}</td><td class="n">${s.machineOnly ? ArcadeText.t("locker.only") : s.cost ? "&#9670; " + ArcadeText.number(s.cost) : ArcadeText.t("locker.free")}</td></tr>`).join("");
   const D = window.ForkadeDaily, c = D.challenge();
   $("daily").innerHTML = `One game a day, the same game and the same level for everyone: the level is built from the date (today's seed is <span class="formula">${esc(c.seed)}</span>). It rotates through ${D.games.map(g => esc(NAMES[g] || g)).join(", ")} and resets at midnight Singapore time.`;
 })();

@@ -2,7 +2,7 @@
 (function () {
   const F = Forkade, S = F.settings, D = ForkadeDaily;
   const bonusLeft=document.createElement('p');bonusLeft.id='bonus-left';bonusLeft.className='hint';document.querySelector('.wallet').appendChild(bonusLeft);
-  function paintBonus(){const left=F.bonus.left();bonusLeft.hidden=left>=10;bonusLeft.textContent='Full-bonus rounds left today: '+left;}
+  function paintBonus(){const left=F.bonus.left();bonusLeft.hidden=left>=10;bonusLeft.textContent=ArcadeText.t('locker.bonus',{n:left});}
   F.rewards.listeners.push(paintBonus);paintBonus();setInterval(paintBonus,1000);
   let gifting=false,giftNext=0;
   async function autoGift(){if(gifting||document.hidden||Date.now()<giftNext||!F.gifts.ready())return;try{localStorage.getItem('forkade-gifts');}catch(_){return;}gifting=true;try{
@@ -11,18 +11,29 @@
   }finally{gifting=false;}}
   setTimeout(autoGift,0);setInterval(autoGift,1000);addEventListener('storage',autoGift);document.addEventListener('visibilitychange',autoGift);
   const machine=document.createElement('section');machine.id='prize-machine';machine.className='gift-card';
-  machine.innerHTML='<h3>Prize machine</h3><p id="machine-odds"></p><button class="btn btn-pop" id="machine-spin">Spin — 100 cores</button><button class="btn" id="machine-reroll" hidden>Re-roll — 60 cores</button><p id="machine-hint"></p><p id="machine-result" role="status"></p><a href="fair.html#chances">All chances and rules</a>';
+  const rewardText=(key,args)=>ArcadeText.t('locker.'+key,args);
+  machine.innerHTML='<h3><arcade-label msg="menu.machine"></arcade-label></h3><p id="machine-odds"></p><button class="btn btn-pop" id="machine-spin"></button><button class="btn" id="machine-reroll" hidden></button><p id="machine-hint"></p><p id="machine-result" role="status"></p><a href="fair.html#chances"><arcade-label msg="locker.rules"></arcade-label></a>';
+  machine.querySelector('#machine-spin').textContent=rewardText('spin',{cost:F.machine.rules.cost});
+  machine.querySelector('#machine-reroll').textContent=rewardText('retry',{cost:F.machine.rules.rerollCost});
   document.getElementById('skins').before(machine);
   let revealing=false;
   function paintMachine(){const M=F.machine,st=M.state(),complete=F.rewards.owned().length===F.rewards.SKINS.length;
-    machine.querySelector('#machine-odds').textContent=complete?'Collection complete — no more spins.':'Chance of a NEW skin: '+M.chance()+'%';
+    machine.querySelector('#machine-odds').textContent=complete?rewardText('complete'):rewardText('odds',{chance:M.chance()});
     const spin=machine.querySelector('#machine-spin'),reroll=machine.querySelector('#machine-reroll');
     spin.disabled=revealing||complete||F.rewards.cores()<M.rules.cost;reroll.hidden=!st.last?.duplicate||complete;
     reroll.disabled=revealing||F.rewards.cores()<M.rules.rerollCost;
-    machine.querySelector('#machine-hint').textContent=complete?'All skins owned.':st.last?.duplicate?'Re-roll for 60 — 2nd re-roll in a row is guaranteed new. Next re-roll: '+(st.rerolls===2?100:st.chance)+'% new.':F.rewards.cores()<M.rules.cost?'Need '+(M.rules.cost-F.rewards.cores())+' more cores.':'Duplicates refund '+M.rules.refund+' cores. No ads or money.';
-    if(!revealing)machine.querySelector('#machine-result').textContent=st.last?(st.last.duplicate?'Duplicate: ':'New skin: ')+st.last.name+(st.last.duplicate?' · +25 cores refunded':''):'';
+    machine.querySelector('#machine-hint').textContent=complete?rewardText('all')
+      :st.last?.duplicate?rewardText('guarantee',{chance:st.rerolls===M.rules.guarantee?100:st.chance})
+      :F.rewards.cores()<M.rules.cost?rewardText('need',{n:M.rules.cost-F.rewards.cores()})
+      :rewardText('refund',{refund:M.rules.refund});
+    if(!revealing){
+      const last=st.last;
+      const known=last&&F.rewards.SKINS.some(s=>s.id===last.skin);
+      machine.querySelector('#machine-result').textContent=known
+        ?rewardText(last.duplicate?'duplicate':'new',{name:rewardText(last.skin),refund:last.refund??M.rules.refund}):'';
+    }
   }
-  async function spinMachine(reroll){if(revealing)return;revealing=true;paintMachine();machine.querySelector('#machine-result').textContent='Opening…';
+  async function spinMachine(reroll){if(revealing)return;revealing=true;paintMachine();machine.querySelector('#machine-result').textContent=rewardText('opening');
     const act=()=>F.machine.spin(reroll);let result;try{result=navigator.locks?await navigator.locks.request('forkade-machine',act):act();
       if(!F.settings.reduceMotion)await new Promise(r=>setTimeout(r,1000));
     }finally{revealing=false;paintMachine();refreshRewards();}if(result)UI.burst(machine);}

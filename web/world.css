@@ -437,3 +437,8 @@ html[data-world] #admin-nav button {
   padding-inline:12px;
 }
 html[data-world] .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); }
+
+html[dir=rtl] .sheet .x { right:auto; left:8px; }
+#locker .sheet > h2:first-of-type { padding-inline-end:48px; }
+#locker .skin button { padding-inline:6px !important; }
+#prize-machine button { margin-block:4px; margin-inline-end:4px; }
