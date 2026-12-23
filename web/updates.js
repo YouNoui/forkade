@@ -1,6 +1,6 @@
 /* Version-aware update recovery. No cookies, no telemetry. */
 (()=>{'use strict';
- const version='v79';
+ const version='v80';
  const updated=new Intl.DateTimeFormat(ArcadeText.lang,{month:'short',day:'numeric',numberingSystem:'latn',timeZone:'Asia/Singapore'}).format(Date.UTC(2026,11,23));
  window.ForkadeVersion={version,updated};
  const label=document.createElement('p');label.id='app-version';label.className='hint';label.textContent=ArcadeText.t('release.version',{version,date:updated});document.querySelector('#settings .sheet')?.append(label);

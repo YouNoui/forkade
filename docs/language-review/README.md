@@ -1,8 +1,8 @@
-# Forkade language review in progress
+# Forkade language review
 
-Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
+Ready for Claude. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 971 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The catalogue covers 1228 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -59,7 +59,7 @@ The local fixture contains a duplicate skin, a 25-core refund and a guaranteed s
 
 ## Direct game URLs
 
-All 14 entry routes opened in Chrome at 390px using local rewrite rules and the script policy. Each locale showed the selected game-time label, with no page errors or horizontal overflow. This proves the entry and lock states only. Unlocked gameplay remains under review.
+All 14 entry routes opened in Chrome at 390px using local rewrite rules and the script policy. Each locale showed the selected game-time label, with no page errors or horizontal overflow. These captures show the game-time gate. Unlocked screens follow below.
 
 |Route|Arabic|German|
 |---|---|---|
@@ -166,6 +166,30 @@ ar | [islands](ar-echo3d-game.png) | [city](ar-rampage-game.png)
 ja | [islands](ja-echo3d-game.png) | [city](ja-rampage-game.png)
 th | [islands](th-echo3d-game.png) | [city](th-rampage-game.png)
 
-## Remaining
+## Rumble and Forge
+Local software WebGL and simulated accounts. No live sharing or publication. Wide captures use 1280px.
 
-Finish gameplay, remaining dialogs and canvas text. Refresh offline artifacts after those changes. Translate remaining screens as complete sets before marking this PR ready. Keep legal bodies in English with the localized notice.
+View | German | Arabic | Japanese | Thai
+---|---|---|---|---
+rumble-game | [view](de-rumble-game.png) | [view](ar-rumble-game.png) | [view](ja-rumble-game.png) | [view](th-rumble-game.png)
+rumble-collection | [view](de-rumble-collection.png) | [view](ar-rumble-collection.png) | [view](ja-rumble-collection.png) | [view](th-rumble-collection.png)
+rumble-lesson | [view](de-rumble-lesson.png) | [view](ar-rumble-lesson.png) | [view](ja-rumble-lesson.png) | [view](th-rumble-lesson.png)
+rumble-fight | [view](de-rumble-fight.png) | [view](ar-rumble-fight.png) | [view](ja-rumble-fight.png) | [view](th-rumble-fight.png)
+forge | [view](de-forge.png) | [view](ar-forge.png) | [view](ja-forge.png) | [view](th-forge.png)
+publish | [view](de-publish.png) | [view](ar-publish.png) | [view](ja-publish.png) | [view](th-publish.png)
+
+- coop · [ar](ar-coop.png) · [de](de-coop.png)
+- preset · [ar](ar-preset.png) · [de](de-preset.png)
+- admin-lock · [ar](ar-admin-lock.png) · [de](de-admin-lock.png)
+- starter · [ar](ar-starter.png) · [de](de-starter.png)
+- wide · [ar](ar-wide.png) · [de](de-wide.png)
+- wide-play · [ar](ar-wide-play.png) · [de](de-wide-play.png)
+
+## Route checks
+- [x] / and /index.html, /playground.html, /fair.html, /download/forkade.html
+- [x] /admin and /admin.html, /stats and /stats.html redirect
+- [x] /delete.html, /terms.html, /privacy.html, /guidelines.html
+- [x] /r/coop/:code and /r/:code with a local test code
+- [x] All 14 game URLs in the gallery above and their entries/*.html targets, including embedded games3d/echo3d.html, games3d/rampage.html and games3d/rumble.html
+
+Review sensitive copy in [high-care.md](high-care.md). The official legal bodies stay English with local notices. Game and hero names, player text, code examples, key names and external share payloads are preserved. The static web and portal builds completed locally.

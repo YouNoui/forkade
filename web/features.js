@@ -139,8 +139,8 @@
     const name = GAME_NAMES()[L.id] || L.id, url = 'https://playforkade.com/' + L.id;
     const text = `I scored ${L.score} in ${name} on FORKADE — beat me 👉 ${url}`;
     try { if (navigator.share) await navigator.share({ title: name + ' on FORKADE', text });
-      else { await navigator.clipboard.writeText(text); toast('Score link copied!'); }
-    } catch (e) { if (e.name !== 'AbortError') toast('Could not share. Copy this link: ' + url); }
+      else { await navigator.clipboard.writeText(text); toast(ArcadeText.t('arcade.copied')); }
+    } catch (e) { if (e.name !== 'AbortError') toast(ArcadeText.t('arcade.copy',{url})); }
   };
   const dailyCard = document.createElement('button'); dailyCard.className='btn card card-btn daily'; dailyCard.id='daily-challenge'; dailyCard.style.setProperty('--c','var(--brand)');
   grid.prepend(dailyCard);
@@ -184,7 +184,7 @@
   const more=document.createElement('button');more.id='more-games';more.className='btn';more.textContent=ArcadeText.t('daily.more');grid.after(more);
   let expanded=false;try{expanded=localStorage.getItem('forkade-more-games')==='1';}catch(_){}
   const extra=[...grid.querySelectorAll('.card')].filter(c=>!c.classList.contains('daily')).slice(4);
-  function paintMore(){extra.forEach(c=>c.hidden=!expanded);more.textContent=expanded?'Fewer games':'More games ('+extra.length+')';more.setAttribute('aria-expanded',String(expanded));}
+  function paintMore(){extra.forEach(c=>c.hidden=!expanded);more.textContent=expanded?ArcadeText.t('arcade.less'):ArcadeText.t('arcade.more',{n:extra.length});more.setAttribute('aria-expanded',String(expanded));}
   more.onclick=()=>{expanded=!expanded;try{localStorage.setItem('forkade-more-games',expanded?'1':'0');}catch(_){}paintMore();};paintMore();
   const rumble=document.createElement('button');rumble.className='btn card card-btn rumble-hero';rumble.dataset.game='rumble';rumble.style.setProperty('--c','var(--brand)');
   rumble.innerHTML=`<span class="genre">Echo Rumble 2 (beta)</span><h3 class="name">Echo Rumble</h3><video id="rumble-loop" muted loop playsinline preload="none" poster="media/rumble-poster.jpg" aria-label="${ArcadeText.t('gallery.footage')}"></video><p class="desc">${ArcadeText.t('menu.rumble')}</p><span class="rumble-look"><b aria-hidden="true">••</b>${ArcadeText.t('gallery.hero')}</span>`;

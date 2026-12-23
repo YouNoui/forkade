@@ -15,7 +15,7 @@ window.RumbleToys=(T,scene)=>{
     const cape=part(root,box,0xe44d86,0,1,-.65,1.3,1.5,.08);cape.rotation.x=-.2;
     const feet=[-1,1].map(x=>part(root,box,0x253149,x*.43,.3,.1,.47,.6,.65)),arms=[-1,1].map(x=>part(root,ball,tint,x*.85,1.1,0,.25,.6,.25));
     const badge=label('#'+index,'#182336','#92ffe0');badge.position.set(0,3.7,0);badge.visible=!!index;root.add(badge);
-    const bubble=label(index%2?'got you!':'me again');bubble.position.set(0,4.6,0);root.add(bubble);bubble.visible=false;
+    const bubble=label(ArcadeText.t(index%2?'combat.got':'combat.me'));bubble.position.set(0,4.6,0);root.add(bubble);bubble.visible=false;
     const stars=new T.Group();root.add(stars);for(let n=0;n<3;n++){const a=n*Math.PI*2/3;part(stars,ball,0xffd84d,Math.sin(a)*1.2,3.3,Math.cos(a)*1.2,.16,.16,.16);}
     return {root,body,head,skull,eyes,brows,mouth,moustache,toast,traffic,puff,crown,toast2,cape,feet,arms,badge,bubble,stars,index,helpUntil:0};
   }

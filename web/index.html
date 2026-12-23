@@ -830,15 +830,15 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   <div class="wrap">
     <div class="head">
       <h1 class="title">FORKADE</h1>
-      <p class="promise"><b>Play it.</b> <b class="hl">Rewind it.</b> <b>Fork it.</b></p>
-      <div class="sub" id="hero-sub">Free arcade games in your browser &middot; no sign-ups</div>
+      <p class="promise"><b><arcade-label msg="arcade.play"></arcade-label></b> <b class="hl"><arcade-label msg="arcade.rewind"></arcade-label></b> <b><arcade-label msg="arcade.fork"></arcade-label></b></p>
+      <div class="sub" id="hero-sub"><arcade-label msg="arcade.browser"></arcade-label></div>
       <div class="hero-cta">
-        <button class="btn btn-pop" id="hero-play" type="button">&#9654; Play now</button>
-        <a class="btn btn-link" id="hero-build" href="playground.html">Build your own game &rsaquo;</a>
+        <button class="btn btn-pop" id="hero-play" type="button"></button>
+        <a class="btn btn-link" id="hero-build" href="playground.html"><arcade-label msg="arcade.make"></arcade-label> &rsaquo;</a>
       </div>
-      <div class="chip" id="rewindtip">&#9199; Mess up? Hold <b>R</b> or <b>Shift</b> to rewind time.</div>
-      <div class="privacy-line"> No sign-ups, no ads. Only anonymous play counts — switch off in Settings. <a href="fair.html">Fair play</a></div>
-      <div class="proof" id="proof" aria-label="FORKADE in numbers"></div>
+      <div class="chip" id="rewindtip"><arcade-label msg="gallery.keys"></arcade-label></div>
+      <div class="privacy-line"> <arcade-label msg="arcade.privacy"></arcade-label> <a href="fair.html"><arcade-label msg="menu.fair"></arcade-label></a></div>
+      <arcade-label hidden id="proof-label" msg="arcade.stats"></arcade-label><div class="proof" id="proof" aria-labelledby="proof-label"></div>
       <div class="wallet" id="wallet">
         <span>&#9670; <b id="w-cores"></b></span>
         <span><b id="w-rank"></b></span>
@@ -850,9 +850,9 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     </div>
     <h2 class="gallery-title"></h2>
     <div class="grid" id="grid"></div>
-    <section class="closing" aria-label="Start playing">
-      <p class="closing-line">One tap, no account, and every mistake can be rewound. <span>Go on, have a go.</span></p>
-      <button class="btn" id="closing-play" type="button">&#9654; Play now</button>
+    <section class="closing" aria-labelledby="closing-play">
+      <p class="closing-line"><arcade-label msg="arcade.try"></arcade-label></p>
+      <button class="btn" id="closing-play" type="button"></button>
     </section>
     <div class="offline">
       <button class="btn install show" id="install"></button>
@@ -895,7 +895,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     <canvas id="game" width="900" height="560" tabindex="0"></canvas>
     <div id="frame-state" hidden>
       <span role="status"></span>
-      <button class="btn" type="button">Back to arcade</button>
+      <button class="btn" type="button"><arcade-label msg="arcade.back"></arcade-label></button>
     </div>
     <iframe id="gframe" title="Echo 3D" allow="fullscreen; autoplay"></iframe>
     <div class="rotate">&#8635; <arcade-label msg="hop.rotate"></arcade-label></div>
@@ -1292,7 +1292,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <div class="genre">${ArcadeText.t('gallery.'+g.id)}</div>
         <p class="desc">${ArcadeText.t('gallery.'+g.id+'Info')}</p>
         <span class="play">&#9654; ${ArcadeText.t('gallery.play')}</span>
-        <div class="best" data-id="${g.id}">${ArcadeText.t('gallery.best')} <b>${Forkade.scores.get(g.id)}</b></div>
+        <div class="best" data-id="${g.id}">${ArcadeText.t('gallery.best')} <b>${ArcadeText.number(Forkade.scores.get(g.id))}</b></div>
         <div class="stars" data-id="${g.id}"></div>`;
       card.dataset.game = g.id;
       if (isNew && g.id === START_ID) { card.classList.add("start"); card.insertAdjacentHTML("afterbegin", '<span class="starttag">'+ArcadeText.t('gallery.first')+'</span>'); }
@@ -1313,7 +1313,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         <div class="genre">${ArcadeText.t('gallery.echo3d')}</div>
         <p class="desc">${ArcadeText.t('gallery.echo3dInfo')}</p>
         <span class="play">&#9654; ${ArcadeText.t('gallery.play')}</span>
-        <div class="best" data-id="echo3d">${ArcadeText.t('gallery.best')} <b>${Forkade.scores.get("echo3d")}</b></div>
+        <div class="best" data-id="echo3d">${ArcadeText.t('gallery.best')} <b>${ArcadeText.number(Forkade.scores.get("echo3d"))}</b></div>
         <div class="stars" data-id="echo3d"></div>`;
       card.dataset.game = "echo3d";
       card.addEventListener("click", open3D);
@@ -1589,14 +1589,13 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     // ---- Landing anatomy (playbook §18): hero, real numbers, closing band. Real data only. ----
     (function landing() {
       const N3D = 3, total = Forkade.registry.length + N3D;
-      document.getElementById("hero-sub").innerHTML = `${total} free arcade games in your browser &middot; no sign-ups`;
       // proof: only numbers that are true for everyone, right now (no ratings or reviews exist yet, so none are shown)
-      document.getElementById("proof").innerHTML = [[total, "GAMES"], [N3D, "IN 3D"], [0, "SIGN-UPS"], [0, "ADS"]]
-        .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+      document.getElementById("proof").innerHTML = [[total, "games"], [N3D, "three"], [0, "signup"], [0, "ads"]]
+        .map(([v, l]) => `<div><b>${ArcadeText.number(v)}</b><span>${ArcadeText.t('arcade.'+l)}</span></div>`).join("");
       const start = () => document.querySelector(".card.start");
-      const label = () => start() ? "▶ Play " + start().querySelector(".name").textContent.trim() : "▶ Play today's challenge";
+      const label = () => start() ? "▶ "+ArcadeText.t("arcade.start",{game:start().querySelector(".name").textContent.trim()}) : "▶ "+ArcadeText.t("menu.daily");
       const play = () => { const s = start(); if (s) return s.click(); const d = document.getElementById("daily-challenge"); if (d) d.click(); else requestGame(Forkade.registry[0].id); };
-      for (const id of ["hero-play", "closing-play"]) { const b = document.getElementById(id); b.textContent = id==="hero-play"?"▶ Play Echo Rumble":label(); b.addEventListener("click", id==="hero-play"?()=>open3D("rumble"):play); }
+      for (const id of ["hero-play", "closing-play"]) { const b = document.getElementById(id); b.textContent = id==="hero-play"?"▶ "+ArcadeText.t("arcade.start",{game:"Echo Rumble"}):label(); b.addEventListener("click", id==="hero-play"?()=>open3D("rumble"):play); }
       // the cards' Play becomes the (sticky) main action once the hero's Play has scrolled away: one yellow button on screen
       if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => document.body.classList.toggle("hero-out", !e.isIntersecting))
         .observe(document.getElementById("hero-play"));

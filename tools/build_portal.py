@@ -79,7 +79,7 @@ def build(output):
         if game == 'rumble':
             child = once(child, '<script>' + read(WEB / 'games3d/rumble-online.js') + '</script>', '<script>' + read(SOURCE / 'rumble-local.js') + '</script>')
             child = once(child, '<script>' + read(WEB / 'games3d/rumble-coop.js') + '</script>', '')
-            child = once(child, '<p id="local">Progress stays here. Only Post shares your preset name, score, look and anonymous replay. No accounts, cookies or trackers.</p>', '<p id="local">Progress stays on this device. No accounts, no ads of our own, no trackers.</p>')
+            child = once(child, 'msg="rumble.privacy"', 'msg="ghost.local"')
             child = child.replace('</head>', '<style>' + RUMBLE_HIDDEN + '{display:none!important}</style></head>')
         embedded_hashes |= hashes(child)
         html = html[:match.start()] + '<script>window.__' + variable + '_HTML__ = ' + json.dumps(child).replace('</','<\\/') + ';</script>' + html[match.end():]

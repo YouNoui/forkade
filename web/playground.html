@@ -146,16 +146,16 @@ const TEMPLATE = `/* MY GAME - DODGE RAIN : a tiny starter game. Change anything
     render(ctx) {
       for (const d of this.drops) NE.glowRect(ctx, P.magenta, d.x - 6, d.y - 16, 12, 32, 6);
       NE.drawEcho(ctx, this.x, this.H - 60, 16, P.cyan, 1, this.t);
-      NE.text(ctx, String(this.score), 20, 16, { size: 40 });
+      NE.text(ctx, NE.number(this.score), 20, 16, { size: 40 });
       if (this.state === "over")
-        NE.banner(ctx, this.W, this.H, "SPLASHED", \`score \${this.score}   -   ENTER retry\`);
+        NE.banner(ctx, this.W, this.H, ArcadeText.t('play.drop'), ArcadeText.t('play.retry', {n:this.score}));
     }
   }
 
   // id, card info, class. Pick a unique id for your game.
   NE.register("mygame",
-    { title: "DODGE RAIN", genre: "Starter game", color: P.cyan,
-      desc: "Dodge the neon rain. Got hit? Rewind." },
+    { title: "DODGE RAIN", genre: ArcadeText.t('play.starter'), color: P.cyan,
+      desc: ArcadeText.t('play.rain') },
     Dodge);
 })();
 `;
