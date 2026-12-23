@@ -4,7 +4,7 @@ const CACHE = "forkade-v79";
 const ASSETS = [
   "./",
   "./index.html", "./arcade-messages.js", "./locale.js", "./world.js", "./world.css",
-  "./playground.html",
+  "./playground.html", "./fair.html",
   "./terms.html",
   "./privacy.html",
   "./guidelines.html",

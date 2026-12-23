@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 563 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 632 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -106,6 +106,12 @@ The timer uses a complete localized message on every tick. The calendar still us
 |ja|[timer](ja-daily.png)|[install](ja-install.png)|
 |th|[timer](th-daily.png)|[install](th-install.png)|
 
+## Fair Play
+
+/fair.html opened at 390px for all 14 languages. Checked table widths, 14 game rows, 13 skins and the difficulty readout. Corrected a 6px overflow in Spanish and Italian. Verified the separate local portal archive has no online-only sections and opens offline.
+
+[de](de-fair.png) · [ar](ar-fair.png) · [ja](ja-fair.png) · [th](th-fair.png)
+
 ## Remaining
 
-Inventory the remaining game interfaces and standalone downloads, rules, rewards and other pages. Translate remaining screens as complete sets before marking this PR ready. Keep legal bodies in English with the localized notice.
+Finish gameplay, remaining dialogs and canvas text. Refresh offline artifacts after those changes. Translate remaining screens as complete sets before marking this PR ready. Keep legal bodies in English with the localized notice.
