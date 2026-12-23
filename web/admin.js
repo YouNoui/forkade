@@ -53,7 +53,15 @@ function showOwnerCounts(counts) {
     card.className='card';
     for(const [tag,text] of [['i',icon],['b',value],['span',label],['small',detail]]){
       const field=document.createElement(tag);
-      field.textContent=text;
+      if(tag==='i'){
+        const ns='http://www.w3.org/2000/svg';
+        const svg=document.createElementNS(ns,'svg'), use=document.createElementNS(ns,'use');
+        field.setAttribute('aria-hidden','true');
+        svg.setAttribute('viewBox','0 0 24 24');
+        use.setAttribute('href','#stat-'+icon);
+        svg.append(use);
+        field.append(svg);
+      }else field.textContent=text;
       card.append(field);
       if(tag==='b'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
         const start=performance.now();
@@ -67,8 +75,8 @@ function showOwnerCounts(counts) {
     return card;
   }
   byId('period-counts').replaceChildren(
-    ...counts.visits.map((value,i)=>tile(['📅','🗓️','📈'][i],'Visits · '+['today','7 days','30 days'][i],value,'Anonymous visits including today, SGT.')),
-    tile('🚩','Reports waiting',counts.reports,'One per reported nickname awaiting review.')
+    ...counts.visits.map((value,i)=>tile(['calendar','week','trend'][i],'Visits · '+['today','7 days','30 days'][i],value,'Anonymous visits including today, SGT.')),
+    tile('flag','Reports waiting',counts.reports,'One per reported nickname awaiting review.')
   );
-  byId('best-counts').replaceChildren(...counts.games.map(g=>tile('🏆',g.game,g.bests,'Retained bests · all time')));
+  byId('best-counts').replaceChildren(...counts.games.map(g=>tile('cup',g.game,g.bests,'Retained bests · all time')));
 }
