@@ -1,27 +1,28 @@
-# Language review
+# Forkade language review in progress
 
-The launcher has no signed-in dashboard. Its player menu is the main-screen equivalent. Canvas text, game-specific instructions and offline loading need more coverage.
+Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The English catalogue contains 1256 candidate UI strings. The other catalogues combine hand-edited labels and local machine translation. Counts are dictionary entries, not verified screen coverage. Native translations may resolve before the browser lookup. Names, user input and product names should stay unchanged. Exact matches can still collide with user content. Interpolated messages, uncommon errors, aria labels and in-app notices need an application-level review. A translation may briefly show its source during loading. Review the language with fluent speakers before release.
+The first pass covers 153 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
-| Locale | Entries | English fallbacks |
-| --- | ---: | ---: |
-| ms | 795 | 461 |
-| id | 881 | 375 |
-| zh | 989 | 267 |
-| ja | 805 | 451 |
-| ko | 749 | 507 |
-| th | 802 | 454 |
-| vi | 738 | 518 |
-| ar | 686 | 570 |
-| fr | 875 | 381 |
-| de | 967 | 289 |
-| es | 908 | 348 |
-| pt | 945 | 311 |
-| it | 891 | 365 |
+[Language picker](picker.png) · [Review table](high-care.md)
 
-The picker uses 28 countries plus Another country and 14 languages. The hint is separate from the saved selection. The app keeps the explicit choice locally in a cookie and localStorage. Legal body text is intended to stay English with a localized notice. Delivery channels, accounts, payments, public URLs and sharing are outside this change.
+| Language | Home | Menu | Settings | Sky Hop |
+| --- | --- | --- | --- | --- |
+| en | [home](en-home.png) | [menu](en-menu.png) | [settings](en-settings.png) | [sky](en-sky.png) |
+| ms | [home](ms-home.png) | [menu](ms-menu.png) | [settings](ms-settings.png) | [sky](ms-sky.png) |
+| id | [home](id-home.png) | [menu](id-menu.png) | [settings](id-settings.png) | [sky](id-sky.png) |
+| zh | [home](zh-home.png) | [menu](zh-menu.png) | [settings](zh-settings.png) | [sky](zh-sky.png) |
+| ja | [home](ja-home.png) | [menu](ja-menu.png) | [settings](ja-settings.png) | [sky](ja-sky.png) |
+| ko | [home](ko-home.png) | [menu](ko-menu.png) | [settings](ko-settings.png) | [sky](ko-sky.png) |
+| th | [home](th-home.png) | [menu](th-menu.png) | [settings](th-settings.png) | [sky](th-sky.png) |
+| vi | [home](vi-home.png) | [menu](vi-menu.png) | [settings](vi-settings.png) | [sky](vi-sky.png) |
+| ar | [home](ar-home.png) | [menu](ar-menu.png) | [settings](ar-settings.png) | [sky](ar-sky.png) |
+| fr | [home](fr-home.png) | [menu](fr-menu.png) | [settings](fr-settings.png) | [sky](fr-sky.png) |
+| de | [home](de-home.png) | [menu](de-menu.png) | [settings](de-settings.png) | [sky](de-sky.png) |
+| es | [home](es-home.png) | [menu](es-menu.png) | [settings](es-settings.png) | [sky](es-sky.png) |
+| pt | [home](pt-home.png) | [menu](pt-menu.png) | [settings](pt-settings.png) | [sky](pt-sky.png) |
+| it | [home](it-home.png) | [menu](it-menu.png) | [settings](it-settings.png) | [sky](it-sky.png) |
 
-## Proof
+## Remaining
 
-These local 390 × 844 captures use no production accounts. The harness supplied local catalogues and simulated host headers. German was also inspected for overflow. Check the real host's header and cache behavior before merge.
+Inventory the full gallery, game interfaces and standalone downloads, admin, rules, playground, rewards and other pages. Translate remaining screens as complete sets before marking this PR ready. Keep legal bodies in English with the localized notice.

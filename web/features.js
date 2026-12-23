@@ -7,7 +7,7 @@
   let gifting=false,giftNext=0;
   async function autoGift(){if(gifting||document.hidden||Date.now()<giftNext||!F.gifts.ready())return;try{localStorage.getItem('forkade-gifts');}catch(_){return;}gifting=true;try{
     const claim=()=>F.gifts.claim(),result=navigator.locks?await navigator.locks.request('forkade-gift',claim):claim();
-    if(result){giftNext=result.next;if(F.gifts.state().count!==result.count)return;F.playFirst?.notify('Gift added · +'+result.amount+' cores');refreshRewards();}
+    if(result){giftNext=result.next;if(F.gifts.state().count!==result.count)return;F.playFirst?.notify(ArcadeText.cores('gift',result.amount));refreshRewards();}
   }finally{gifting=false;}}
   setTimeout(autoGift,0);setInterval(autoGift,1000);addEventListener('storage',autoGift);document.addEventListener('visibilitychange',autoGift);
   const machine=document.createElement('section');machine.id='prize-machine';machine.className='gift-card';
@@ -30,37 +30,37 @@
   F.rewards.listeners.push(paintMachine);paintMachine();addEventListener('storage',paintMachine);
   const settings = document.createElement('div'); settings.className = 'modal'; settings.id = 'settings'; settings.hidden = true;
   settings.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-    <button class="x btn" id="close-settings" aria-label="Close settings">×</button><h2 id="settings-title">Settings</h2><div data-world-row=""></div>
-    <p class="hint">Your progress and settings stay on this device. No tracking cookies, ads or third-party trackers. Only Post shares a nickname and score, plus a Rumble replay; only Publish shares Forge presets.</p>
-    <label class="nick">Nickname <input id="playername" maxlength="14" placeholder="ECHO" autocomplete="nickname" spellcheck="false"></label>
-    <label><input type="checkbox" data-setting="vibration"> Vibration</label>
-    <label><input type="checkbox" data-setting="mute"> Mute sound</label>
-    <label>Volume <input aria-label="Volume" type="range" min="0" max="1" step="0.05" data-setting="volume"></label>
-    <label><input type="checkbox" data-setting="reduceMotion"> Reduce motion, shake and flashes</label>
-    <label><input type="checkbox" data-setting="colourBlind"> Colour-blind symbols ● ■ ▲ ◆ ★ +</label>
-    <label><input type="checkbox" data-setting="analytics"> Count my visits anonymously (helps us see which games people like)</label>
-    <p class="hint">First-party visits and game counts only, no raw IP storage. Always off with Do Not Track or Global Privacy Control.</p>
+    <button class="x btn" id="close-settings" aria-label="${ArcadeText.t('settings.close')}">×</button><h2 id="settings-title">${ArcadeText.t('menu.settings')}</h2><div data-world-row=""></div>
+    <p class="hint">${ArcadeText.t('settings.privacy')}</p>
+    <label class="nick">${ArcadeText.t('settings.nick')} <input id="playername" maxlength="14" placeholder="ECHO" autocomplete="nickname" spellcheck="false"></label>
+    <label><input type="checkbox" data-setting="vibration"> ${ArcadeText.t('settings.vibrate')}</label>
+    <label><input type="checkbox" data-setting="mute"> ${ArcadeText.t('settings.mute')}</label>
+    <label>${ArcadeText.t('settings.volume')} <input aria-label="${ArcadeText.t('settings.volume')}" type="range" min="0" max="1" step="0.05" data-setting="volume"></label>
+    <label><input type="checkbox" data-setting="reduceMotion"> ${ArcadeText.t('settings.reduce')}</label>
+    <label><input type="checkbox" data-setting="colourBlind"> ${ArcadeText.t('settings.symbols')} ● ■ ▲ ◆ ★ +</label>
+    <label><input type="checkbox" data-setting="analytics"> ${ArcadeText.t('settings.analytics')}</label>
+    <p class="hint">${ArcadeText.t('settings.data')}</p>
   </section>`;
   document.body.appendChild(settings);
-  const settingHelp={vibration:'Only this device — brief feedback on supported phones; off in Reduce motion.',mute:'Only this device — turns all game sounds off.',volume:'Only this device — adjusts every game sound.',reduceMotion:'Only this device — removes shake, flashes and UI animation.',colourBlind:'Only this device — adds distinct symbols to Match and Prism.',analytics:'Anonymous counts leave this device while enabled; turn off to stop future counts.'};
+  const settingHelp={vibration:ArcadeText.t('settings.vibrateHelp'),mute:ArcadeText.t('settings.muteHelp'),volume:ArcadeText.t('settings.volumeHelp'),reduceMotion:ArcadeText.t('settings.reduceHelp'),colourBlind:ArcadeText.t('settings.symbolsHelp'),analytics:ArcadeText.t('settings.analyticsHelp')};
   for(const el of settings.querySelectorAll('[data-setting]')){const help=document.createElement('small');help.className='setting-help';help.textContent=settingHelp[el.dataset.setting];el.closest('label').after(help);}
-  const nickHelp=document.createElement('p');nickHelp.className='hint';nickHelp.textContent='Nickname stays here until you tap Post; then it is public on rankings.';settings.querySelector('.nick').after(nickHelp);
-  const resetSettings=document.createElement('button');resetSettings.className='btn';resetSettings.textContent='Reset settings';resetSettings.onclick=()=>{S.motionOverride=false;Object.assign(S,{mute:false,volume:.6,reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,colourBlind:false,vibration:true,analytics:true});S.save();showSettings();toast('Settings reset on this device. Anonymous counts are on.');};settings.querySelector('.sheet').appendChild(resetSettings);
+  const nickHelp=document.createElement('p');nickHelp.className='hint';nickHelp.textContent=ArcadeText.t('settings.nickHelp');settings.querySelector('.nick').after(nickHelp);
+  const resetSettings=document.createElement('button');resetSettings.className='btn';resetSettings.textContent=ArcadeText.t('settings.reset');resetSettings.onclick=()=>{S.motionOverride=false;Object.assign(S,{mute:false,volume:.6,reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,colourBlind:false,vibration:true,analytics:true});S.save();showSettings();toast(ArcadeText.t('settings.resetDone'));};settings.querySelector('.sheet').appendChild(resetSettings);
   const defaults={mute:false,volume:.6,reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,colourBlind:false,vibration:true,analytics:true};
   function markSettings(){for(const el of settings.querySelectorAll('[data-setting]')){const label=el.closest('label');label.dataset.changed=String(S[el.dataset.setting]!==defaults[el.dataset.setting]);}}
   addEventListener('forkade-settings',markSettings);markSettings();
-  const assistRow=document.createElement('div');assistRow.innerHTML='<h3>Assist — this device</h3><label>Game <select id="assist-game"></select></label><label><input type="checkbox" id="assist-toggle"> Assist next round</label><p class="hint" id="assist-description"></p><p class="hint">Assisted rounds earn cores, but cannot post scores or unlock badges. Never applies to Daily challenges. Changes apply next round.</p><span id="assist-saved" role="status"></span>';
+  const assistRow=document.createElement('div');assistRow.innerHTML=`<h3> ${ArcadeText.t('settings.assist')} </h3><label> ${ArcadeText.t('settings.game')} <select id="assist-game"></select></label><label><input type="checkbox" id="assist-toggle"> ${ArcadeText.t('settings.next')} </label><p class="hint" id="assist-description"></p><p class="hint"> ${ArcadeText.t('settings.limits')} </p><span id="assist-saved" role="status"></span>`;
   settings.querySelector('.sheet').appendChild(assistRow);
   const assistSelect=assistRow.querySelector('select'),assistToggle=assistRow.querySelector('input');
   for(const [id,knob] of Object.entries(F.assistMode.rules)){const o=document.createElement('option');o.value=id;o.textContent=GAME_NAMES()[id]||id;assistSelect.appendChild(o);}
-  function paintAssist(){assistToggle.checked=F.assistMode.preference(assistSelect.value);document.getElementById('assist-description').textContent=F.assistMode.rules[assistSelect.value];}
-  assistSelect.onchange=paintAssist;assistToggle.onchange=()=>{F.assistMode.set(assistSelect.value,assistToggle.checked);document.getElementById('assist-saved').textContent='Saved ✓ — next round, only on this device';};paintAssist();
+  function paintAssist(){assistToggle.checked=F.assistMode.preference(assistSelect.value);document.getElementById('assist-description').textContent=ArcadeText.t('settings.'+({skyhop:'short',match:'moves',demo:'charge'}[assistSelect.value] || 'slow'));}
+  assistSelect.onchange=paintAssist;assistToggle.onchange=()=>{F.assistMode.set(assistSelect.value,assistToggle.checked);document.getElementById('assist-saved').textContent=ArcadeText.t('settings.saved');};paintAssist();
   const timeGapsRow=document.createElement('div');
-  timeGapsRow.innerHTML='<h3>Sky Hop — this device</h3><label><input type="checkbox" id="skyhop-time-gaps" aria-describedby="skyhop-time-gaps-help"> Time Gaps (beta)</label><p class="hint" id="skyhop-time-gaps-help">Rewind a high jump to leave an echo you can land on. Changes apply next round. Earn normal cores and a separate local best; no Post or badges. Daily stays classic.</p><span id="skyhop-time-gaps-saved" role="status"></span>';
+  timeGapsRow.innerHTML=`<h3> ${ArcadeText.t('settings.sky')} </h3><label><input type="checkbox" id="skyhop-time-gaps" aria-describedby="skyhop-time-gaps-help"> ${ArcadeText.t('settings.gaps')} </label><p class="hint" id="skyhop-time-gaps-help"> ${ArcadeText.t('settings.how')} </p><span id="skyhop-time-gaps-saved" role="status"></span>`;
   settings.querySelector('.sheet').appendChild(timeGapsRow);
   const timeGapsToggle=timeGapsRow.querySelector('input');
   timeGapsToggle.checked=F.skyhopTimeGaps.preference();
-  timeGapsToggle.onchange=()=>{F.skyhopTimeGaps.set(timeGapsToggle.checked);document.getElementById('skyhop-time-gaps-saved').textContent='Next round on this device';};
+  timeGapsToggle.onchange=()=>{F.skyhopTimeGaps.set(timeGapsToggle.checked);document.getElementById('skyhop-time-gaps-saved').textContent=ArcadeText.t('settings.later');};
   const skyhopStart=document.createElement('div');skyhopStart.className='modal';skyhopStart.id='skyhop-start';skyhopStart.hidden=true;
   skyhopStart.innerHTML='<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="skyhop-start-title"><button class="x btn" aria-label="Close Sky Hop start">×</button><h2 id="skyhop-start-title">Sky Hop</h2><p>Climb the islands. Rewind a fall.</p><label><input type="checkbox" id="skyhop-start-time-gaps" aria-describedby="skyhop-start-help"> Time Gaps (beta)</label><p class="hint" id="skyhop-start-help">Rewind a jump to leave an echo you can land on.</p><p class="hint">This device · fixed for the round. Normal cores, separate local best; no Post or badges. Daily stays classic.</p><p class="hint" id="skyhop-start-saved" role="status"></p><button class="btn btn-pop" id="skyhop-start-play">Play Sky Hop</button></section>';document.body.appendChild(skyhopStart);
   const startToggle=skyhopStart.querySelector('input'),startPlay=skyhopStart.querySelector('#skyhop-start-play');let startAction,startFocus,startPaused;
@@ -132,7 +132,7 @@
   };
   const dailyCard = document.createElement('button'); dailyCard.className='btn card card-btn daily'; dailyCard.id='daily-challenge'; dailyCard.style.setProperty('--c','var(--brand)');
   grid.prepend(dailyCard);
-  const claim = document.createElement('button'); claim.className='btn'; claim.id='daily-claim'; claim.textContent="Claim yesterday's top-10 bonus"; dailyCard.after(claim);
+  const claim = document.createElement('button'); claim.className='btn'; claim.id='daily-claim'; claim.textContent=ArcadeText.t('menu.claim'); dailyCard.after(claim);
   // only players who have posted can be in a top 10: hide the button for everyone else
   try { if (!localStorage.getItem('forkade-pid')) claim.hidden = true; } catch (_) {}
   // first visit: the Start here card comes before everything else

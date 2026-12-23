@@ -1,0 +1,45 @@
+// Select the dictionary synchronously, before the launcher creates any controls.
+(function(root) {
+  function language(packs, cookie, saved) {
+    const value = /(?:^|;\s*)world_v1=([^;]+)/.exec(cookie)?.[1] || saved || '';
+    const code = value.split('.')[0];
+    return Object.hasOwn(packs, code) ? code : 'en';
+  }
+  function create(packs, code) {
+    const lang = code === 'zh' ? 'zh-CN' : code;
+    const dir = code === 'ar' ? 'rtl' : 'ltr';
+    const numbers = new Intl.NumberFormat(lang, {numberingSystem:'latn'});
+    const counts = new Intl.PluralRules(lang);
+    const number = n => numbers.format(n);
+    const messages = packs[code];
+    function t(key, values={}) {
+      if (!Object.hasOwn(messages,key)) throw Error('Missing arcade message ' + key);
+      return messages[key].replace(/\{(\w+)\}/g, (_,name) => {
+        const value = values[name];
+        if (value === undefined) throw Error('Missing variable '+name+' for '+key);
+        return typeof value === 'number' ? number(value) : String(value);
+      });
+    }
+    function cores(key,n) {
+      const form = counts.select(n);
+      const suffix = form === 'other' ? '' : form[0].toUpperCase()+form.slice(1);
+      return t('wallet.'+key+suffix,{n});
+    }
+    const picker = Object.fromEntries(Object.entries(packs).map(([c,pack])=>
+      [c,Object.keys(pack).filter(k=>k.startsWith('picker.')).map(k=>pack[k])]));
+    return {code,lang,dir,t,number,cores,picker};
+  }
+  if(typeof document==='undefined') {
+    module.exports={create,language};
+    return;
+  }
+  let cookie='', saved='';
+  try { cookie=document.cookie; } catch {}
+  try { saved=localStorage.getItem('world_v1'); } catch {}
+  const packs=root.ArcadeMessages;
+  const ui=create(packs,language(packs,cookie,saved));
+  document.documentElement.lang=ui.lang;
+  document.documentElement.dir=ui.dir;
+  document.documentElement.dataset.world=ui.code;
+  root.ArcadeText=ui;
+})(globalThis);

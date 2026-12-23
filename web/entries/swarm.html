@@ -815,7 +815,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Neon Swarm - FORKADE">
 <meta name="twitter:image" content="https://playforkade.com/og/swarm.png">
-<link href="/world.css" rel="stylesheet"><script src="/world.js" defer></script></head>
+<link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head>
 <body>
   <!-- install bar (playbook section 11): slim, pushes the page down, menu only -->
   <div class="installbar" id="installbar" role="region" aria-label="Install FORKADE" hidden>
@@ -863,10 +863,10 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       <button class="btn" id="closing-play" type="button">&#9654; Play now</button>
     </section>
     <div class="offline">
-      <button class="btn install show" id="install"> Play offline / install</button>
+      <button class="btn install show" id="install"></button>
       <div class="dlbox" id="dlbox" hidden>
         <div id="dlmsg"></div>
-        <a class="dlfile" href="download/forkade.html" download="forkade.html"> Download as one file (plays offline, double-click to open)</a>
+        <a class="dlfile" href="download/forkade.html" download="forkade.html"></a>
       </div>
     </div>
     <div class="foot">
@@ -1023,7 +1023,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       cancelAnimationFrame(+el.dataset.raf || 0);
       const still = () => Forkade.settings.reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches ||
         document.body.classList.contains("playing") || !el.getClientRects().length;
-      const show = n => { el.textContent = n + suffix; };
+      const show = n => { el.textContent = typeof suffix === 'function' ? suffix(n) : ArcadeText.number(n) + suffix; };
       if (from === to || still()) { show(to); return; }
       const start = performance.now();
       function tick(now) {
@@ -1398,7 +1398,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         if (/BADGE|STARTER|TOP 10/i.test(text)) UI.burst(document.querySelector("#toasts .toast:last-child, #pf-toast:not([hidden])")); }
       if (!text) refreshRewards();                                         // cores changed: roll the wallet
     });
-    { const d = R.daily(); if (d && d.cores) setTimeout(() => (Forkade.playFirst?.notify || toast)(`Day ${d.streak} streak! +${d.cores} cores`), 600); }
+    { const d = R.daily(); if (d && d.cores) setTimeout(() => (Forkade.playFirst?.notify || toast)(ArcadeText.t('settings.streak',{day:d.streak,n:d.cores})), 600); }
     refreshRewards();
     Forkade.stats.send("visit");
 
@@ -1522,6 +1522,8 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     /* ---------- PWA: install button + service worker ---------- */
     let deferredPrompt = null;
     const installBtn = document.getElementById("install");
+    installBtn.textContent = ArcadeText.t("menu.install");
+    document.querySelector(".dlfile").textContent = ArcadeText.t("menu.download");
     window.addEventListener("beforeinstallprompt", e => {
       e.preventDefault(); deferredPrompt = e; installBtn.classList.add("show");
     });

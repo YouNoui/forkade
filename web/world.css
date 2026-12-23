@@ -389,3 +389,37 @@ html[data-world][dir="rtl"]
 body.playing .wl-offer {
   display: none;
 }
+
+:lang(ar) { --native: "Geeza Pro", "Noto Sans Arabic", Tahoma; }
+:lang(zh) { --native: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC"; }
+:lang(ja) { --native: "Hiragino Sans", "Yu Gothic", Meiryo; }
+:lang(ko) { --native: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR"; word-break: keep-all; }
+:lang(th) { --native: Thonburi, "Leelawadee UI", "Noto Sans Thai"; }
+:lang(vi) { --native: "Segoe UI", Arial, Roboto; }
+html[data-world] body:is(:lang(zh), :lang(ja), :lang(ko), :lang(th), :lang(vi), :lang(ar)),
+.wl :is(button,input) { font-family: var(--native, system-ui), system-ui, sans-serif; }
+html[data-world] :is(h1,h2,h3,p,li,button,a) { overflow-wrap: normal; hyphens: none; }
+
+html[data-world] .pf-top { flex-wrap:wrap; }
+html[data-world] :is(.pf-top, #pf-more-menu, #settings, #skyhop-route, #pf-home) .btn {
+  height:auto;
+  white-space:normal;
+  text-overflow:clip;
+  line-height:1.2;
+}
+html[data-world] #pf-more-menu .sheet { overflow-y:auto; }
+html[dir=rtl] :is(#pf-more-menu, #settings) .sheet { text-align:start; }
+html[dir=rtl] .sr-controls { direction:ltr; }
+
+/* Physical controls must point the same way in RTL. */
+html[dir=rtl] #skyhop-route .sr-controls svg { scale:1; }
+html[data-world] #skyhop-route .sr-controls .btn {
+  overflow-wrap:normal !important;
+  word-break:normal;
+  padding-inline:5px !important;
+}
+html[data-world] #skyhop-route .sr-controls [data-key=KeyR] {
+  flex: 1 0 min-content;
+}
+html[data-world] #settings .x { inset-inline-end:12px; inset-inline-start:auto; }
+html[data-world] #settings h2 { padding-inline-end:48px; }
