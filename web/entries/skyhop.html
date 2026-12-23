@@ -885,19 +885,16 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   </div>
   <div class="modal" id="ranks" hidden>
     <div class="sheet">
-      <button class="x btn" id="close-ranks" aria-label="Close">&times;</button>
-      <h2>Rankings</h2>
+      <button class="x btn" id="close-ranks">&times;</button>
+      <h2><arcade-label msg="menu.ranks"></arcade-label></h2>
       <div class="rank-controls">
-        <label class="rank-choice"><span>Game:</span><select id="rgames"></select></label>
-        <div class="rtabs small"><button data-period="week" class="on btn">This week</button><button class="btn" data-period="all">All time</button></div>
+        <label class="rank-choice"><span><arcade-label msg="settings.game"></arcade-label></span><select id="rgames"></select></label>
+        <div class="rtabs small"><button data-period="week" class="on btn"><arcade-label msg="ranks.week"></arcade-label></button><button class="btn" data-period="all"><arcade-label msg="ranks.all"></arcade-label></button></div>
       </div>
       <ol class="rlist" id="rlist"></ol>
       <p class="hint" id="rme"></p>
-      <p class="hint">No sign-up needed. Your device gets a random hidden ID and you pick a nickname.
-        Scores only appear here if you tap <b>Post</b> after a game. We only store your nickname, the game and your score.
-        See a rude or fake nickname? Tap &#9873; next to it.
-        <a href="fair.html">Fair play</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="guidelines.html">Rules</a></p>
-      <p class="hint"><button class="btn btn-danger forget" id="forget">Remove my scores</button> <span id="forget-msg"></span></p>
+      <p class="hint"><arcade-label msg="ranks.info"></arcade-label> <a href="fair.html"><arcade-label msg="menu.fair"></arcade-label></a> &middot; <a href="privacy.html"><arcade-label msg="gallery.data"></arcade-label></a> &middot; <a href="guidelines.html"><arcade-label msg="gallery.rules"></arcade-label></a></p>
+      <p class="hint"><button class="btn btn-danger forget" id="forget"><arcade-label msg="ranks.forget"></arcade-label></button> <span id="forget-msg"></span></p>
     </div>
   </div>
   <div class="toasts" id="toasts"></div>
@@ -940,9 +937,9 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   </div>
 
   <div class="modal" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-    <section class="sheet"><button class="x btn" id="confirm-x" aria-label="Cancel">&times;</button>
+    <section class="sheet"><button class="x btn" id="confirm-x">&times;</button>
       <h2 id="confirm-title"></h2><p id="confirm-text"></p>
-      <div class="row"><button class="btn" id="confirm-no" type="button">Cancel</button><button class="btn" id="confirm-yes" type="button"></button></div>
+      <div class="row"><button class="btn" id="confirm-no" type="button"></button><button class="btn" id="confirm-yes" type="button"></button></div>
     </section>
   </div>
   <script src="daily.js"></script>
@@ -1406,8 +1403,12 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     Forkade.stats.send("visit");
 
     /* ---------- global rankings (opt-in) ---------- */
+    const rankText=(key,params)=>ArcadeText.t('ranks.'+key,params);
+    document.getElementById('close-ranks').setAttribute('aria-label',ArcadeText.t('picker.close'));
+    document.getElementById('confirm-x').setAttribute('aria-label',ArcadeText.t('docs.cancel'));
+    document.getElementById('confirm-no').textContent=ArcadeText.t('docs.cancel');
     const B = Forkade.board;
-    const rankGames = () => [...Forkade.registry.map(g => ({ id: g.id, t: g.meta.title })), { id: "echo3d", t: "Echo 3D" }, { id: "rampage", t: "Rampage 3D" }, {id:"rumble-normal",t:"Rumble · Normal"},{id:"rumble-hard",t:"Rumble · Hard"},{id:"rumble-insane",t:"Rumble · Insane"},{id:"rumble-nightmare",t:"Rumble · Nightmare"},{id:"rumble",t:"Rumble · Legacy"}];
+    const rankGames = () => [...Forkade.registry.map(g => ({ id: g.id, t: g.meta.title })), { id: "echo3d", t: "Echo 3D" }, { id: "rampage", t: "Rampage 3D" }, {id:"rumble-normal",t:"Rumble · "+rankText("normal")},{id:"rumble-hard",t:"Rumble · "+rankText("hard")},{id:"rumble-insane",t:"Rumble · "+rankText("insane")},{id:"rumble-nightmare",t:"Rumble · "+rankText("nightmare")},{id:"rumble",t:"Rumble · "+rankText("legacy")}];
     let rGame = "skyhop", rPeriod = "week";
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     async function loadRanks() {
@@ -1422,22 +1423,23 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         b.setAttribute("aria-pressed", String(selected));
       });
       // keep the list's final size while loading, so nothing jumps when the rows arrive
-      list.innerHTML = '<li class="sk"></li>'.repeat(10); list.setAttribute("aria-busy", "true"); me.textContent = "Loading rankings\u2026";
+      list.innerHTML = '<li class="sk"></li>'.repeat(10); list.setAttribute("aria-busy", "true"); me.textContent = rankText("loading");
       const seq = ++ranksSeq;
       try {
         const d = await B.top(rGame, rPeriod);
         if (seq !== ranksSeq) return;           // a newer tab was picked meanwhile
         list.removeAttribute("aria-busy");
         list.innerHTML = d.top.length ? d.top.map(r =>
-          `<li class="${r.me ? "me" : ""}"><span class="n">#${r.rank}</span><span class="nm">${esc(r.name)}${r.me ? " (you)" : ""}</span><span class="sc">${r.score}</span>${
-            r.me || r.name === "Player" ? `<span class="rep"></span>` : `<button class="rep btn" data-rank="${r.rank}" data-name="${esc(r.name)}" title="Report this nickname" aria-label="Report ${esc(r.name)}">&#9873;</button>`}</li>`).join("")
-          : '<li class="msg">No scores yet. <button class="btn" id="empty-play">Play a round</button></li>';
+          `<li class="${r.me ? "me" : ""}"><span class="n">#${ArcadeText.number(r.rank)}</span><span class="nm"><bdi>${esc(r.me ? rankText("you",{name:r.name}) : r.name)}</bdi></span><span class="sc">${ArcadeText.number(r.score)}</span>${
+            r.me || r.name === "Player" ? `<span class="rep"></span>` : `<button class="rep btn" data-rank="${r.rank}" data-name="${esc(r.name)}" title="${esc(rankText('flag'))}" aria-label="${esc(rankText('target',{name:r.name}))}" >&#9873;</button>`}</li>`).join("")
+          : '<li class="msg"><arcade-label msg="ranks.empty"></arcade-label> <button class="btn" id="empty-play"><arcade-label msg="ranks.play"></arcade-label></button></li>';
         const empty=document.getElementById('empty-play');if(empty)empty.onclick=()=>{document.getElementById('ranks').hidden=true;if(rGame.startsWith('rumble')){window.ForkadeRumbleChallenge=rGame;open3D('rumble');}else ['echo3d','rampage'].includes(rGame)?open3D(rGame):requestGame(rGame);};
-        me.textContent = d.me ? `You're #${d.me.rank} of ${d.count} with ${d.me.score}.` : `${d.count} players ranked. Post a score after any round to join.`;if(d.notice)me.textContent+=" Owner notice: "+d.notice.reason;
+        me.textContent = d.me ? rankText('mine',{rank:d.me.rank,count:d.count,score:d.me.score}) : rankText('join',{count:d.count});
+        if(d.notice) me.textContent+=' '+rankText('notice',{reason:d.notice.reason});
       } catch (err) {
         if (seq !== ranksSeq) return;
         list.removeAttribute("aria-busy"); me.textContent = "";
-        list.innerHTML = `<li class="msg">${esc(err.message)}<button type="button" class="btn" id="r-retry">Retry</button></li>`;
+        list.innerHTML = `<li class="msg">${esc(rankText('error'))}<button type="button" class="btn" id="r-retry"><arcade-label msg="sky.retry"></arcade-label></button></li>`;
       }
     }
     let ranksSeq = 0;
@@ -1449,27 +1451,27 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     });
     document.getElementById("forget").addEventListener("click", async () => {
       const m = document.getElementById("forget-msg"), btn = document.getElementById("forget");
-      const ok = await UI.confirm({ title: "Remove your scores?", ok: "Remove",
-        text: "This removes every score you posted and your nickname from the rankings. Your cores, badges and skins on this device stay." });
+      const ok = await UI.confirm({ title: rankText("ask"), ok: rankText("remove"),
+        text: rankText("warning") });
       if (!ok) return;
-      m.textContent = ""; UI.busy(btn, "Removing\u2026");
-      try { await B.forget(); UI.done(btn, "Removed"); m.textContent = "Your nickname and scores are gone from the rankings."; loadRanks(); }
-      catch (err) { UI.reset(btn); btn.classList.add("retry"); m.textContent = err.message; }
+      m.textContent = ""; UI.busy(btn, rankText("busy"));
+      try { await B.forget(); UI.done(btn, rankText("done")); m.textContent = rankText("success"); loadRanks(); }
+      catch (err) { UI.reset(btn); btn.classList.add("retry"); m.textContent = rankText('failed'); }
     });
     document.getElementById("open-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = false; loadRanks(); });
     document.getElementById("close-ranks").addEventListener("click", () => { document.getElementById("ranks").hidden = true; });
     document.getElementById("ranks").addEventListener("click", e => {
       if (e.target.id === "ranks") e.currentTarget.hidden = true;
-      if (e.target.dataset.period) { rPeriod = e.target.dataset.period; loadRanks(); }
-      if (e.target.id === "r-retry") loadRanks();
+      if (e.target.closest('button[data-period]')) { rPeriod = e.target.closest('button[data-period]').dataset.period; loadRanks(); }
+      if (e.target.closest('#r-retry')) loadRanks();
       const rb = e.target.closest && e.target.closest("button.rep");
       if (rb) {
-        UI.confirm({ title: "Report " + rb.dataset.name + "?", ok: "Report",
-          text: "Use this for rude or fake nicknames or impossible scores. After 3 reports the nickname is hidden as \u201cPlayer\u201d until we review it." })
+        UI.confirm({ title: rankText('target',{name:rb.dataset.name}), ok: rankText("report"),
+          text: rankText("why") })
           .then(ok => { if (!ok) return; rb.disabled = true; rb.textContent = "\u2026";
             B.report(rGame, rPeriod, +rb.dataset.rank, rb.dataset.name)
-              .then(() => { rb.textContent = "\u2713"; toast("Thanks, we'll take a look."); })
-              .catch(err => { rb.textContent = "\u2691"; rb.disabled = false; toast(err.message); }); });
+              .then(() => { rb.textContent = "\u2713"; toast(rankText("thanks")); })
+              .catch(err => { rb.textContent = "\u2691"; rb.disabled = false; toast(rankText('again')); }); });
       }
     });
     // "post this score?" bar under the game, shown after a round ends

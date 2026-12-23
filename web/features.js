@@ -172,7 +172,7 @@
     } catch(e) { toast(e.message); }
     finally { UI.reset(claim); }
   };
-  const dailyTab = document.createElement('button'); dailyTab.dataset.period='daily'; dailyTab.textContent='Daily'; document.querySelector('#ranks .rtabs.small').appendChild(dailyTab);
+  const dailyTab = document.createElement('button'); dailyTab.dataset.period='daily'; dailyTab.textContent=ArcadeText.t('ranks.day'); document.querySelector('#ranks .rtabs.small').appendChild(dailyTab);
   const more=document.createElement('button');more.id='more-games';more.className='btn';more.textContent='More games';grid.after(more);
   let expanded=false;try{expanded=localStorage.getItem('forkade-more-games')==='1';}catch(_){}
   const extra=[...grid.querySelectorAll('.card')].filter(c=>!c.classList.contains('daily')).slice(4);

@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 512 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 543 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -77,6 +77,17 @@ All 14 entry routes opened in Chrome at 390px using local rewrite rules and the 
 |/echo3d|[ar](ar-entry-echo3d.png)|[de](de-entry-echo3d.png)|
 |/rumble|[ar](ar-entry-rumble.png)|[de](de-entry-rumble.png)|
 |/rampage|[ar](ar-entry-rampage.png)|[de](de-entry-rampage.png)|
+
+## Rankings
+
+Sample scores only. Confirmed all-time empty results and daily outage handling, checked the literal names Home & Play and Settings, cancelled both actions and observed zero leaderboard writes.
+
+|390px|Rankings|Report|Remove|
+|---|---|---|---|
+|ar|[ranks](ar-ranks.png)|[report](ar-report.png)|[forget](ar-forget.png)|
+|de|[ranks](de-ranks.png)|[report](de-report.png)|[forget](de-forget.png)|
+|ja|[ranks](ja-ranks.png)|[report](ja-report.png)|[forget](ja-forget.png)|
+|th|[ranks](th-ranks.png)|[report](th-report.png)|[forget](th-forget.png)|
 
 ## Remaining
 
