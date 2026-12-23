@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 775 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 943 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -137,6 +137,23 @@ swarm | [play](de-swarm-run.png) [result](de-swarm-end.png) | [play](ar-swarm-ru
 match | [play](de-match-run.png) [result](de-match-end.png) | [play](ar-match-run.png) [result](ar-match-end.png) | [play](ja-match-run.png) [result](ja-match-end.png) | [play](th-match-run.png) [result](th-match-end.png)
 wrecker | [play](de-wrecker-run.png) [result](de-wrecker-end.png) | [play](ar-wrecker-run.png) [result](ar-wrecker-end.png) | [play](ja-wrecker-run.png) [result](ja-wrecker-end.png) | [play](th-wrecker-run.png) [result](th-wrecker-end.png)
 prism | [play](de-prism-run.png) [result](de-prism-end.png) | [play](ar-prism-run.png) [result](ar-prism-end.png) | [play](ja-prism-run.png) [result](ja-prism-end.png) | [play](th-prism-run.png) [result](th-prism-end.png)
+
+## Pulse Breaker and Demolition Chain at 390px
+
+Campaign maps and all 40 level names use catalogue keys. Captures show level 1 and simulated level 17 controls, plus the separate endless modes. No campaign progression or score data changed.
+
+View | German | Arabic | Japanese | Thai
+---|---|---|---|---
+breaker-map | [view](de-breaker-map.png) | [view](ar-breaker-map.png) | [view](ja-breaker-map.png) | [view](th-breaker-map.png)
+breaker-level | [view](de-breaker-level.png) | [view](ar-breaker-level.png) | [view](ja-breaker-level.png) | [view](th-breaker-level.png)
+breaker-controls | [view](de-breaker-controls.png) | [view](ar-breaker-controls.png) | [view](ja-breaker-controls.png) | [view](th-breaker-controls.png)
+breaker-endless | [view](de-breaker-endless.png) | [view](ar-breaker-endless.png) | [view](ja-breaker-endless.png) | [view](th-breaker-endless.png)
+breaker-result | [view](de-breaker-result.png) | [view](ar-breaker-result.png) | [view](ja-breaker-result.png) | [view](th-breaker-result.png)
+demo-map | [view](de-demo-map.png) | [view](ar-demo-map.png) | [view](ja-demo-map.png) | [view](th-demo-map.png)
+demo-level | [view](de-demo-level.png) | [view](ar-demo-level.png) | [view](ja-demo-level.png) | [view](th-demo-level.png)
+demo-controls | [view](de-demo-controls.png) | [view](ar-demo-controls.png) | [view](ja-demo-controls.png) | [view](th-demo-controls.png)
+demo-endless | [view](de-demo-endless.png) | [view](ar-demo-endless.png) | [view](ja-demo-endless.png) | [view](th-demo-endless.png)
+demo-result | [view](de-demo-result.png) | [view](ar-demo-result.png) | [view](ja-demo-result.png) | [view](th-demo-result.png)
 
 ## Remaining
 

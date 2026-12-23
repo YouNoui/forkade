@@ -442,3 +442,16 @@ html[dir=rtl] .sheet .x { right:auto; left:8px; }
 #locker .sheet > h2:first-of-type { padding-inline-end:48px; }
 #locker .skin button { padding-inline:6px !important; }
 #prize-machine button { margin-block:4px; margin-inline-end:4px; }
+
+/* Campaign controls track the physical playfield, even in RTL. */
+#breaker-levels,#demo-levels{text-align:start}
+#bc-aim,.bc-live-actions,.dc-pad{direction:ltr}
+:dir(rtl) :is(#bc-launch,#bc-rewind){direction:rtl}
+#breaker-levels .bc-map-grid,#demo-levels .dc-map-grid{grid-template-columns:repeat(auto-fit,minmax(6.3rem,1fr))}
+:is(#breaker-levels,#demo-levels) .btn{white-space:normal;word-break:normal;overflow-wrap:normal;height:auto;max-width:none}
+:is(#breaker-levels,#demo-levels) :is(.bc-node,.dc-node){padding-inline:2px}
+:is(#breaker-levels,#demo-levels) :is(.bc-actions,.dc-actions)>.btn{flex:1 1 auto}
+#breaker-levels .bc-live-actions{flex-wrap:wrap}
+#breaker-levels #bc-rewind{flex-basis:100%}
+:is(#bc-lesson,#dc-lesson){flex-wrap:wrap}
+:is(#bc-lesson,#dc-lesson) p{min-width:11rem}

@@ -680,7 +680,7 @@
       ctx.restore();
       if(this.juice){this.juice.render(ctx,this.W,this.H);
         if(this.hint){if(this.input.tapped||Object.keys(this.input.pressed).length){this.hint=false;try{localStorage.setItem('forkade-hint-'+this.id,'1');}catch(_){}}
-          else {const x=this.W/2+(settings.reduceMotion?0:Math.sin(this.t*3)*14);text(ctx,this.meta.hint||hud('tap'),x,this.H-88,{size:20,align:'center',color:palette.white});}}
+          else {const x=this.W/2+(settings.reduceMotion?0:Math.sin(this.t*3)*14);text(ctx,this.meta.hint||hud('tap'),x,this.H-(this.meta.hintBottom||88),{size:20,align:'center',color:palette.white});}}
       }
       this.rewind.overlay(ctx, this.W, this.H);
       if (this.state === "loading") banner(ctx, this.W, this.H, hud('start'), hud('online'));
