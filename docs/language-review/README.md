@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 943 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 971 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -154,6 +154,17 @@ demo-level | [view](de-demo-level.png) | [view](ar-demo-level.png) | [view](ja-d
 demo-controls | [view](de-demo-controls.png) | [view](ar-demo-controls.png) | [view](ja-demo-controls.png) | [view](th-demo-controls.png)
 demo-endless | [view](de-demo-endless.png) | [view](ar-demo-endless.png) | [view](ja-demo-endless.png) | [view](th-demo-endless.png)
 demo-result | [view](de-demo-result.png) | [view](ar-demo-result.png) | [view](ja-demo-result.png) | [view](th-demo-result.png)
+
+## Echo 3D and Rampage 3D
+
+The two offline frames carry only their own messages and shared controls. 390px game captures with software WebGL.
+
+Language | Echo 3D | Rampage 3D
+---|---|---
+de | [islands](de-echo3d-game.png) | [city](de-rampage-game.png)
+ar | [islands](ar-echo3d-game.png) | [city](ar-rampage-game.png)
+ja | [islands](ja-echo3d-game.png) | [city](ja-rampage-game.png)
+th | [islands](th-echo3d-game.png) | [city](th-rampage-game.png)
 
 ## Remaining
 

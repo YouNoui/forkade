@@ -1,6 +1,6 @@
 """Reuse the exact licensed, offline THREE bundle already shipped in Echo 3D."""
 from pathlib import Path
-from build_ui import inline_ui
+from build_ui import game_ui
 import re
 r=Path(__file__).resolve().parents[1]
 source=(r/'web/games3d/echo3d.html').read_text(encoding='utf-8')
@@ -19,9 +19,12 @@ canvas{display:block;width:100%;height:100%}button{min-height:44px;min-width:44p
 #bar{position:fixed;left:20px;bottom:max(10px,env(safe-area-inset-bottom));width:120px;height:6px;background:var(--panel2)}#energy{width:100%;height:100%;background:var(--brand)}
 #banner{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:rgba(11,10,16,.8);gap:var(--s4)}#banner[hidden]{display:none}h1{font-size:var(--t-xl);color:var(--brand)}
 @media(max-height:450px){#notice{top:50px}#goal{top:72px}#stick{width:95px;height:95px}#top{flex-wrap:nowrap}#hud{min-width:0;font-size:var(--t-xs)}}
-</style></head><body><div id="top"><button class="btn" id="back">× Menu</button><span id="hud"></span><button class="btn" id="pause" aria-label="Pause">Ⅱ</button><button class="btn" id="settings" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3M4 4l2 2m8 8 2 2M4 16l2-2m8-8 2-2"/></svg></button></div>
-<div id="notice"></div><div id="goal"></div><div id="stick" aria-label="Movement joystick"><div id="knob"></div></div><div id="bar"><div id="energy"></div></div>
-<div id="actions"><button class="btn" id="rewind">Rewind</button><button class="btn" id="stomp">Stomp</button></div><div id="banner" hidden><h1 id="result"></h1><p id="summary"></p><button class="btn" id="retry">Play again</button></div>
+#top{flex-wrap:nowrap}#hud{min-width:0;background:#15131de6;padding:6px;border-radius:8px}#notice{position:static}#goal{position:static}
+#feedback{position:fixed;inset:80px 10px auto;background:#15131de6;border-radius:12px;padding:8px;pointer-events:none;display:grid;gap:6px}
+#actions{flex-direction:column}#actions button{width:auto;min-width:86px;max-width:46vw;padding-inline:10px}
+</style></head><body><arcade-label hidden id="label-arena.joystick" msg="arena.joystick"></arcade-label><arcade-label hidden id="label-menu.settings" msg="menu.settings"></arcade-label><arcade-label hidden id="label-sky.pause" msg="sky.pause"></arcade-label><div id="top"><button class="btn" id="back">× <arcade-label msg="home.menu"></arcade-label></button><span id="hud"></span><button class="btn" id="pause" aria-labelledby="label-sky.pause">Ⅱ</button><button class="btn" id="settings" aria-labelledby="label-menu.settings"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3M4 4l2 2m8 8 2 2M4 16l2-2m8-8 2-2"/></svg></button></div>
+<div id="feedback"><div id="notice"></div><div id="goal"></div></div><div id="stick" aria-labelledby="label-arena.joystick"><div id="knob"></div></div><div id="bar"><div id="energy"></div></div>
+<div id="actions"><button class="btn" id="rewind"><arcade-label msg="sky.rewind"></arcade-label></button><button class="btn" id="stomp"><arcade-label msg="arena.stomp"></arcade-label></button></div><div id="banner" hidden><h1 id="result"></h1><p id="summary"></p><button class="btn" id="retry"><arcade-label msg="daily.again"></arcade-label></button></div>
 <script>'''+three+'''</script><script>'''+js+'''</script></body></html>'''
-(r/'web/games3d/rampage.html').write_text(inline_ui(doc),encoding='utf-8')
+(r/'web/games3d/rampage.html').write_text(game_ui(doc,'arena.'),encoding='utf-8')
 print('Built offline Rampage 3D, preserving bundled THREE license')

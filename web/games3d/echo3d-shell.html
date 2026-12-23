@@ -37,7 +37,7 @@
   .tb:active{background:rgba(34,225,255,.25);border-color:var(--cyan);}
   /* phones: drag the left half to move, tap the right half to jump */
   body.touchon .pad, body.touchon .jump{display:none !important;}
-  body.touchon .rw{position:fixed;right:14px;top:58px;width:80px;height:44px;opacity:.85;}
+  body.touchon .rw{position:fixed;right:14px;top:auto;bottom:48px;width:auto;height:44px;opacity:.85;}
   .stick{position:fixed;width:110px;height:110px;margin:calc(var(--s1) * 14 * -1) 0 0 calc(var(--s1) * 14 * -1);border-radius:50%;pointer-events:none;
     border:2px solid rgba(34,225,255,.45);background:rgba(34,225,255,.06);display:none;z-index:5;}
   .stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:calc(var(--s5) * -1) 0 0 calc(var(--s5) * -1);border-radius:50%;
@@ -53,32 +53,37 @@ button{min-height:44px;min-width:44px}
 .top{font-size:var(--t-md);top:58px;left:12px;background:#15131de6;padding:var(--s2);border-radius:var(--r-md)}.right{top:58px;right:80px;font-size:var(--t-xs);background:#15131de6;padding:var(--s2);border-radius:var(--r-md)}.back{left:12px;transform:none;top:8px;min-height:44px;background:#15131d}.mid{background:#0b0a10dd;pointer-events:auto;padding:var(--s4)}.big{font-size:var(--t-2xl)}.sub{line-height:1.45}button{min-height:44px}#banner button:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){#banner button:active{transform:none}}
 .thint{bottom:48px;color:var(--ink);background:#15131de6;padding:var(--s2);border-radius:var(--r-md);left:12px;right:12px}.rwbar{width:100px}.top small{font-size:var(--t-xs)}.back{min-height:44px;box-sizing:border-box}
 </style>
-</head>
-<body>
+<style>
+.pad{direction:ltr}.right{right:12px;max-width:50%}.top{max-width:45%}
+.tb:is(.rw,.jump){width:auto;min-width:84px;padding-inline:10px}
+@media(max-width:560px){.right small,.thint{display:none!important}}
+#who{display:inline-block;white-space:nowrap;max-width:100%;overflow:auto}
+</style></head>
+<body><arcade-label hidden id="label-campaign.hold" msg="campaign.hold"></arcade-label><arcade-label hidden id="label-sky.jump" msg="sky.jump"></arcade-label><arcade-label hidden id="label-arena.forward" msg="arena.forward"></arcade-label><arcade-label hidden id="label-arena.back" msg="arena.back"></arcade-label><arcade-label hidden id="label-sky.right" msg="sky.right"></arcade-label><arcade-label hidden id="label-sky.left" msg="sky.left"></arcade-label>
 <canvas id="c"></canvas>
 <div class="hud">
-  <div class="top"><span id="coins">0</span> <small>/ <span id="total">0</span> cores</small><br>
+  <div class="top"><span id="coins">0</span> <small>/ <span id="total">0</span> <arcade-label msg="fair.cores"></arcade-label></small><br>
     <small id="who">Echo</small></div>
-  <div class="right">Best <b id="best">0</b><br><small>hold R / ⇧ to rewind</small></div>
-  <div class="rwbar"><div><i id="rwfill"></i></div><span>Rewind</span></div>
-  <button class="back btn btn-sm" id="back">Back</button>
+  <div class="right"><arcade-label msg="arena.best"></arcade-label> <b id="best">0</b><br><small><arcade-label msg="arena.keys"></arcade-label></small></div>
+  <div class="rwbar"><div><i id="rwfill"></i></div><span><arcade-label msg="sky.rewind"></arcade-label></span></div>
+  <button class="back btn btn-sm" id="back"><arcade-label msg="menu.back"></arcade-label></button>
   <div class="mid" id="banner" style="display:none"><div class="big" id="bt"></div><div class="sub" id="bs"></div></div>
 </div>
 <div class="stick" id="stick"><i></i></div>
-<div class="thint" id="thint">drag left side to move &middot; tap right side to jump</div>
+<div class="thint" id="thint"><arcade-label msg="arena.move"></arcade-label></div>
 <div class="touch">
   <div class="pad">
-    <button class="tb u btn btn-sm" data-k="f" aria-label="Move forward">↑</button><button class="tb l btn btn-sm" data-k="l" aria-label="Move left">←</button>
-    <button class="tb r btn btn-sm" data-k="r" aria-label="Move right">→</button><button class="tb dn btn btn-sm" data-k="b" aria-label="Move back">↓</button>
+    <button class="tb u btn btn-sm" data-k="f" aria-labelledby="label-arena.forward">↑</button><button class="tb l btn btn-sm" data-k="l" aria-labelledby="label-sky.left">←</button>
+    <button class="tb r btn btn-sm" data-k="r" aria-labelledby="label-sky.right">→</button><button class="tb dn btn btn-sm" data-k="b" aria-labelledby="label-arena.back">↓</button>
   </div>
-  <button class="tb jb jump btn btn-sm" data-k="j" aria-label="Jump">Jump</button>
-  <button class="tb rb rw btn btn-sm" data-k="rw" aria-label="Hold to rewind">Rewind</button>
+  <button class="tb jb jump btn btn-sm" data-k="j" aria-labelledby="label-sky.jump"><arcade-label msg="sky.jump"></arcade-label></button>
+  <button class="tb rb rw btn btn-sm" data-k="rw" aria-labelledby="label-campaign.hold"><arcade-label msg="sky.rewind"></arcade-label></button>
 </div>
 
 <script>__THREE__</script>
 <script>__ECHO_GAME__</script>
 <script>
-  const gear=document.createElement('button');gear.textContent='Settings';gear.setAttribute('aria-label','Settings');
+  const gear=document.createElement('button');gear.textContent='⚙';gear.setAttribute('aria-label',ArcadeText.t('menu.settings'));
   Object.assign(gear.style,{position:'fixed',right:'max(62px,env(safe-area-inset-right))',top:'max(8px,env(safe-area-inset-top))',zIndex:100,padding:'var(--s2)',color:'#22e1ff',background:'#0b0a10',border:'var(--s1) solid #22e1ff',borderRadius:'var(--s2)'});
   gear.onclick=()=>parent.postMessage({t:'forkade-settings-open'},'*');document.body.appendChild(gear);
   addEventListener('pointerdown',()=>{try{parent.Forkade?.sfx.ensure();}catch(_){}},{passive:true});

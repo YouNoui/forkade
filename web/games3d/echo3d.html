@@ -37,7 +37,7 @@
   .tb:active{background:rgba(34,225,255,.25);border-color:var(--cyan);}
   /* phones: drag the left half to move, tap the right half to jump */
   body.touchon .pad, body.touchon .jump{display:none !important;}
-  body.touchon .rw{position:fixed;right:14px;top:58px;width:80px;height:44px;opacity:.85;}
+  body.touchon .rw{position:fixed;right:14px;top:auto;bottom:48px;width:auto;height:44px;opacity:.85;}
   .stick{position:fixed;width:110px;height:110px;margin:calc(var(--s1) * 14 * -1) 0 0 calc(var(--s1) * 14 * -1);border-radius:50%;pointer-events:none;
     border:2px solid rgba(34,225,255,.45);background:rgba(34,225,255,.06);display:none;z-index:5;}
   .stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:calc(var(--s5) * -1) 0 0 calc(var(--s5) * -1);border-radius:50%;
@@ -53,7 +53,77 @@ button{min-height:44px;min-width:44px}
 .top{font-size:var(--t-md);top:58px;left:12px;background:#15131de6;padding:var(--s2);border-radius:var(--r-md)}.right{top:58px;right:80px;font-size:var(--t-xs);background:#15131de6;padding:var(--s2);border-radius:var(--r-md)}.back{left:12px;transform:none;top:8px;min-height:44px;background:#15131d}.mid{background:#0b0a10dd;pointer-events:auto;padding:var(--s4)}.big{font-size:var(--t-2xl)}.sub{line-height:1.45}button{min-height:44px}#banner button:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){#banner button:active{transform:none}}
 .thint{bottom:48px;color:var(--ink);background:#15131de6;padding:var(--s2);border-radius:var(--r-md);left:12px;right:12px}.rwbar{width:100px}.top small{font-size:var(--t-xs)}.back{min-height:44px;box-sizing:border-box}
 </style>
-<style data-shared-ui>
+<style>
+.pad{direction:ltr}.right{right:12px;max-width:50%}.top{max-width:45%}
+.tb:is(.rw,.jump){width:auto;min-width:84px;padding-inline:10px}
+@media(max-width:560px){.right small,.thint{display:none!important}}
+#who{display:inline-block;white-space:nowrap;max-width:100%;overflow:auto}
+</style><script>globalThis.ArcadeMessages={"ar":{"home.menu":"القائمة","menu.settings":"الإعدادات","menu.back":"رجوع","sky.pause":"توقف","sky.left":"تحرك لليسار","sky.jump":"اقفز","sky.right":"تحرك لليمين","sky.rewind":"أرجع الزمن","sky.resume":"تابع","flag.lock":"مقفل · وقت اللعب من Marblepot","flag.changed":"تم التغيير","daily.again":"العب مجددًا","fair.cores":"النوى","hud.pause":"توقف مؤقت","hud.high":"رقم قياسي جديد","hop.gap":"نقاط لبلوغ أفضل نتيجة: {n}","campaign.hold":"اضغط مطولًا للإرجاع","arena.webgl":"تحتاج الألعاب ثلاثية الأبعاد إلى WebGL. جرّب متصفحًا آخر أو لعبة ثنائية الأبعاد.","arena.joystick":"عصا الحركة","arena.stomp":"دوس","arena.city":"اقترب من مبنى ودُس بقوة. اهدم المدينة قبل نفاد الوقت!","arena.hit":"الأهداف المصابة: {n} · +{points}","arena.closer":"اقترب أكثر. الحلقة السماوية تبيّن مدى الدوس.","arena.score":"نقاط المدينة: {n}","arena.summary":"المباني: {n} · أفضل سلسلة: {chain}","arena.cracked":"تصدّع المفاعل","arena.reactor":"بدأ المفاعل بالعمل! دُس ست مرات عند التقاطع.","arena.hud":"النقاط: {score} · {time} ث","arena.power":"دوس قوي: {n} ث","arena.cross":"المفاعل: {n}/6 · التقاطع","arena.buildings":"المباني: {n}/5 · +600","arena.back":"تحرّك للخلف","arena.forward":"تحرّك للأمام","arena.keys":"اضغط مطولًا على R أو Shift للإرجاع","arena.move":"اسحب يسار الشاشة للتحرك · المس يمينها للقفز","arena.best":"الأفضل","arena.clear":"أنهيت المسار!","arena.fell":"سقطت","arena.result":"النوى: {n}/{total} · الجزيرة: {at}/{end} · النقاط: {score}","arena.retry":"اضغط على Enter أو المس للمحاولة مجددًا · Esc للرجوع","arena.sparks":"خمس شرارات! +30","arena.boost":"تعزيز القفز: {n} ث","arena.ready":"نقطة الحفظ جاهزة · إنقاذ واحد","arena.timing":"جزر متحركة أمامك · اختر وقت القفز","arena.collect":"اجمع خمس شرارات لتحصل على +30"},"de":{"home.menu":"Menü","menu.settings":"Einstellungen","menu.back":"Zurück","sky.pause":"Pause","sky.left":"Nach links","sky.jump":"Sprung","sky.right":"Nach rechts","sky.rewind":"Zurückspulen","sky.resume":"Weiter","flag.lock":"Gesperrt · Spielzeit mit Marblepot","flag.changed":"Geändert","daily.again":"Noch mal spielen","fair.cores":"Kerne","hud.pause":"Pausiert","hud.high":"Neuer Rekord","hop.gap":"Punkte zum Rekord: {n}","campaign.hold":"Zum Zurückspulen halten","arena.webgl":"3D braucht WebGL. Versuche einen anderen Browser oder ein 2D-Spiel.","arena.joystick":"Steuerknüppel","arena.stomp":"Stampfen","arena.city":"Geh an ein Gebäude und stampfe. Zerstöre die Stadt, bevor die Zeit abläuft!","arena.hit":"Getroffene Ziele: {n} · +{points}","arena.closer":"Komm näher. Der türkise Ring zeigt deine Reichweite.","arena.score":"Stadtpunkte: {n}","arena.summary":"Gebäude: {n} · beste Kette: {chain}","arena.cracked":"Reaktor geknackt","arena.reactor":"Reaktor aktiv! Stampfe sechsmal an der Kreuzung.","arena.hud":"{score} Pkt. · {time} s","arena.power":"Kraftstampfer: {n} s","arena.cross":"Reaktor: {n}/6 · Kreuzung","arena.buildings":"Gebäude: {n}/5 · +600","arena.back":"Zurückgehen","arena.forward":"Vorwärtsgehen","arena.keys":"Halte R oder Umschalt zum Zurückspulen","arena.move":"Links ziehen zum Bewegen · rechts tippen zum Springen","arena.best":"Rekord","arena.clear":"Ziel erreicht!","arena.fell":"Du bist gefallen","arena.result":"Kerne: {n}/{total} · Insel: {at}/{end} · Punkte: {score}","arena.retry":"Eingabe oder Tippen zum Wiederholen · Esc für zurück","arena.sparks":"Fünf Funken! +30","arena.boost":"Sprungkraft: {n} s","arena.ready":"Kontrollpunkt bereit · eine Rettung","arena.timing":"Bewegliche Inseln voraus · spring im richtigen Moment","arena.collect":"Sammle fünf Funken für +30"},"en":{"home.menu":"Menu","menu.settings":"Settings","menu.back":"Back","sky.pause":"Pause","sky.left":"Move left","sky.jump":"Jump","sky.right":"Move right","sky.rewind":"Rewind","sky.resume":"Resume","flag.lock":"Locked · Marblepot game time","flag.changed":"Changed","daily.again":"Play again","fair.cores":"Cores","hud.pause":"Paused","hud.high":"New best","hop.gap":"Points to your best: {n}","campaign.hold":"Hold to rewind","arena.webgl":"3D needs WebGL. Try another browser or a 2D game.","arena.joystick":"Movement joystick","arena.stomp":"Stomp","arena.city":"Move near a building and stomp. Clear the city before time runs out!","arena.hit":"Targets hit: {n} · +{points}","arena.closer":"Move closer. The cyan ring shows your range.","arena.score":"City score: {n}","arena.summary":"Buildings: {n} · best chain: {chain}","arena.cracked":"Reactor cracked","arena.reactor":"Reactor online! Stomp six times at the crossroads.","arena.hud":"{score} pts · {time} s","arena.power":"Power stomp: {n} s","arena.cross":"Reactor: {n}/6 · crossroads","arena.buildings":"Buildings: {n}/5 · +600","arena.back":"Move back","arena.forward":"Move forward","arena.keys":"Hold R or Shift to rewind","arena.move":"Drag on the left to move · tap on the right to jump","arena.best":"Best","arena.clear":"Course clear!","arena.fell":"You fell","arena.result":"Cores: {n}/{total} · island: {at}/{end} · score: {score}","arena.retry":"Enter or tap to retry · Esc to go back","arena.sparks":"Five sparks! +30","arena.boost":"Jump boost: {n} s","arena.ready":"Checkpoint ready · one rescue","arena.timing":"Moving islands ahead · time your jump","arena.collect":"Collect five sparks for +30"},"es":{"home.menu":"Menú","menu.settings":"Ajustes","menu.back":"Volver","sky.pause":"Pausa","sky.left":"A la izquierda","sky.jump":"Saltar","sky.right":"A la derecha","sky.rewind":"Rebobinar","sky.resume":"Reanudar","flag.lock":"Bloqueado · tiempo de juego de Marblepot","flag.changed":"Modificado","daily.again":"Volver a jugar","fair.cores":"Núcleos","hud.pause":"Pausa","hud.high":"Nuevo récord","hop.gap":"Puntos para tu récord: {n}","campaign.hold":"Mantén para rebobinar","arena.webgl":"El modo 3D requiere WebGL. Prueba otro navegador o un juego 2D.","arena.joystick":"Palanca de movimiento","arena.stomp":"Pisar","arena.city":"Acércate a un edificio y pisa fuerte. ¡Arrasa la ciudad antes de que se acabe el tiempo!","arena.hit":"Objetivos alcanzados: {n} · +{points}","arena.closer":"Acércate más. El anillo celeste indica tu alcance.","arena.score":"Puntos en la ciudad: {n}","arena.summary":"Edificios: {n} · mejor cadena: {chain}","arena.cracked":"Reactor agrietado","arena.reactor":"¡Reactor activo! Pisa seis veces en el cruce.","arena.hud":"{score} pts · {time} s","arena.power":"Pisotón potente: {n} s","arena.cross":"Reactor: {n}/6 · cruce","arena.buildings":"Edificios: {n}/5 · +600","arena.back":"Retroceder","arena.forward":"Avanzar","arena.keys":"Mantén R o Mayús para rebobinar","arena.move":"Arrastra a la izquierda para moverte · toca a la derecha para saltar","arena.best":"Récord","arena.clear":"¡Recorrido completado!","arena.fell":"Te caíste","arena.result":"Núcleos: {n}/{total} · isla: {at}/{end} · puntos: {score}","arena.retry":"Intro o toca para reintentar · Esc para volver","arena.sparks":"¡Cinco chispas! +30","arena.boost":"Salto mejorado: {n} s","arena.ready":"Punto de control listo · un rescate","arena.timing":"Islas móviles delante · calcula el salto","arena.collect":"Recoge cinco chispas para ganar +30"},"fr":{"home.menu":"Menu","menu.settings":"Réglages","menu.back":"Retour","sky.pause":"Pause","sky.left":"À gauche","sky.jump":"Sauter","sky.right":"À droite","sky.rewind":"Reculer","sky.resume":"Reprendre","flag.lock":"Verrouillé · temps de jeu Marblepot","flag.changed":"Modifié","daily.again":"Rejouer","fair.cores":"Noyaux","hud.pause":"En pause","hud.high":"Nouveau record","hop.gap":"Points avant ton record : {n}","campaign.hold":"Maintiens pour rembobiner","arena.webgl":"La 3D nécessite WebGL. Essaie un autre navigateur ou un jeu 2D.","arena.joystick":"Manette de déplacement","arena.stomp":"Piétiner","arena.city":"Approche-toi d’un bâtiment et piétine-le. Rase la ville avant la fin du temps !","arena.hit":"Cibles touchées : {n} · +{points}","arena.closer":"Approche-toi. Le cercle cyan indique ta portée.","arena.score":"Score en ville : {n}","arena.summary":"Bâtiments : {n} · meilleure chaîne : {chain}","arena.cracked":"Réacteur fissuré","arena.reactor":"Réacteur en marche ! Piétine six fois au carrefour.","arena.hud":"{score} pts · {time} s","arena.power":"Piétinement puissant : {n} s","arena.cross":"Réacteur : {n}/6 · carrefour","arena.buildings":"Bâtiments : {n}/5 · +600","arena.back":"Reculer","arena.forward":"Avancer","arena.keys":"Maintiens R ou Maj pour rembobiner","arena.move":"Glisse à gauche pour bouger · touche à droite pour sauter","arena.best":"Record","arena.clear":"Parcours terminé !","arena.fell":"Tu as chuté","arena.result":"Noyaux : {n}/{total} · île : {at}/{end} · score : {score}","arena.retry":"Entrée ou touche pour réessayer · Échap pour revenir","arena.sparks":"Cinq étincelles ! +30","arena.boost":"Saut renforcé : {n} s","arena.ready":"Point de contrôle prêt · un sauvetage","arena.timing":"Îles mobiles en vue · saute au bon moment","arena.collect":"Ramasse cinq étincelles pour +30"},"id":{"home.menu":"Menu","menu.settings":"Pengaturan","menu.back":"Kembali","sky.pause":"Jeda","sky.left":"Ke kiri","sky.jump":"Lompat","sky.right":"Ke kanan","sky.rewind":"Mundur","sky.resume":"Lanjut","flag.lock":"Terkunci · waktu bermain Marblepot","flag.changed":"Diubah","daily.again":"Main lagi","fair.cores":"Inti","hud.pause":"Dijeda","hud.high":"Rekor baru","hop.gap":"Poin menuju rekor: {n}","campaign.hold":"Tahan untuk mundur","arena.webgl":"3D memerlukan WebGL. Coba peramban lain atau game 2D.","arena.joystick":"Tuas gerak","arena.stomp":"Injak","arena.city":"Dekati gedung dan injak. Ratakan kota sebelum waktu habis!","arena.hit":"Target kena: {n} · +{points}","arena.closer":"Lebih dekat lagi. Lingkaran biru muda menunjukkan jangkauanmu.","arena.score":"Skor kota: {n}","arena.summary":"Gedung: {n} · rantai terbaik: {chain}","arena.cracked":"Reaktor retak","arena.reactor":"Reaktor aktif! Injak enam kali di persimpangan.","arena.hud":"{score} poin · {time} dtk","arena.power":"Injakan kuat: {n} dtk","arena.cross":"Reaktor: {n}/6 · persimpangan","arena.buildings":"Gedung: {n}/5 · +600","arena.back":"Bergerak mundur","arena.forward":"Bergerak maju","arena.keys":"Tahan R atau Shift untuk mundur","arena.move":"Seret di kiri untuk bergerak · ketuk di kanan untuk melompat","arena.best":"Terbaik","arena.clear":"Lintasan selesai!","arena.fell":"Kamu jatuh","arena.result":"Inti: {n}/{total} · pulau: {at}/{end} · skor: {score}","arena.retry":"Enter atau ketuk untuk mencoba lagi · Esc untuk kembali","arena.sparks":"Lima percikan! +30","arena.boost":"Lompatan ekstra: {n} dtk","arena.ready":"Titik simpan siap · satu penyelamatan","arena.timing":"Pulau bergerak di depan · atur waktu lompatan","arena.collect":"Kumpulkan lima percikan untuk +30"},"it":{"home.menu":"Menu","menu.settings":"Impostazioni","menu.back":"Indietro","sky.pause":"Pausa","sky.left":"A sinistra","sky.jump":"Salta","sky.right":"A destra","sky.rewind":"Riavvolgi","sky.resume":"Riprendi","flag.lock":"Bloccato · tempo di gioco Marblepot","flag.changed":"Modificato","daily.again":"Gioca ancora","fair.cores":"Nuclei","hud.pause":"In pausa","hud.high":"Nuovo record","hop.gap":"Punti al record: {n}","campaign.hold":"Tieni premuto per riavvolgere","arena.webgl":"Il 3D richiede WebGL. Prova un altro browser o un gioco 2D.","arena.joystick":"Leva di movimento","arena.stomp":"Pesta","arena.city":"Avvicinati a un edificio e pesta forte. Radi al suolo la città prima che scada il tempo!","arena.hit":"Bersagli colpiti: {n} · +{points}","arena.closer":"Avvicinati. L’anello azzurro indica la tua portata.","arena.score":"Punti in città: {n}","arena.summary":"Edifici: {n} · catena migliore: {chain}","arena.cracked":"Reattore incrinato","arena.reactor":"Reattore attivo! Pesta sei volte all’incrocio.","arena.hud":"{score} pt · {time} s","arena.power":"Colpo potente: {n} s","arena.cross":"Reattore: {n}/6 · incrocio","arena.buildings":"Edifici: {n}/5 · +600","arena.back":"Indietreggia","arena.forward":"Avanza","arena.keys":"Tieni premuto R o Maiusc per riavvolgere","arena.move":"Trascina a sinistra per muoverti · tocca a destra per saltare","arena.best":"Record","arena.clear":"Percorso completato!","arena.fell":"Sei caduto","arena.result":"Nuclei: {n}/{total} · isola: {at}/{end} · punti: {score}","arena.retry":"Invio o tocca per riprovare · Esc per tornare","arena.sparks":"Cinque scintille! +30","arena.boost":"Salto potenziato: {n} s","arena.ready":"Punto di controllo pronto · un salvataggio","arena.timing":"Isole mobili in arrivo · salta al momento giusto","arena.collect":"Raccogli cinque scintille per +30"},"ja":{"home.menu":"メニュー","menu.settings":"設定","menu.back":"戻る","sky.pause":"一時停止","sky.left":"左へ","sky.jump":"ジャンプ","sky.right":"右へ","sky.rewind":"巻き戻す","sky.resume":"再開","flag.lock":"ロック中 · Marblepotのプレイ時間","flag.changed":"変更済み","daily.again":"もう一度遊ぶ","fair.cores":"コア","hud.pause":"一時停止中","hud.high":"新記録","hop.gap":"ベストまであと{n}点","campaign.hold":"長押しで巻き戻し","arena.webgl":"3DにはWebGLが必要です。別のブラウザか2Dゲームを試してください。","arena.joystick":"移動スティック","arena.stomp":"踏みつけ","arena.city":"建物に近づいて踏みつけよう。時間内に街を更地に！","arena.hit":"命中した目標：{n} · +{points}","arena.closer":"もっと近づこう。水色の輪が攻撃範囲です。","arena.score":"街のスコア：{n}","arena.summary":"建物：{n} · 最高連鎖：{chain}","arena.cracked":"原子炉が壊れた","arena.reactor":"原子炉が起動！交差点で6回踏みつけよう。","arena.hud":"{score} 点 · {time} 秒","arena.power":"強力な踏みつけ：{n} 秒","arena.cross":"原子炉：{n}/6 · 交差点","arena.buildings":"建物：{n}/5 · +600","arena.back":"後ろへ移動","arena.forward":"前へ移動","arena.keys":"RかShiftを長押しで巻き戻し","arena.move":"左側をドラッグで移動 · 右側をタップでジャンプ","arena.best":"最高","arena.clear":"コースクリア！","arena.fell":"落ちてしまった","arena.result":"コア：{n}/{total} · 島：{at}/{end} · スコア：{score}","arena.retry":"Enterかタップで再挑戦 · Escで戻る","arena.sparks":"火花5個！+30","arena.boost":"ジャンプ強化：{n} 秒","arena.ready":"チェックポイント有効 · 救助1回","arena.timing":"この先は動く島 · タイミングを合わせて跳ぼう","arena.collect":"火花を5個集めて +30"},"ko":{"home.menu":"메뉴","menu.settings":"설정","menu.back":"뒤로","sky.pause":"일시정지","sky.left":"왼쪽","sky.jump":"점프","sky.right":"오른쪽","sky.rewind":"되감기","sky.resume":"계속","flag.lock":"잠김 · Marblepot 게임 시간","flag.changed":"변경됨","daily.again":"다시 하기","fair.cores":"코어","hud.pause":"일시 정지","hud.high":"신기록","hop.gap":"최고 기록까지 {n}점","campaign.hold":"길게 눌러 되감기","arena.webgl":"3D에는 WebGL이 필요해요. 다른 브라우저나 2D 게임을 이용하세요.","arena.joystick":"이동 조이스틱","arena.stomp":"발 구르기","arena.city":"건물 가까이에서 발을 구르세요. 시간 안에 도시를 무너뜨리세요!","arena.hit":"명중한 목표: {n} · +{points}","arena.closer":"더 가까이 가세요. 하늘색 원이 공격 범위예요.","arena.score":"도시 점수: {n}","arena.summary":"건물: {n} · 최고 연쇄: {chain}","arena.cracked":"원자로 파손","arena.reactor":"원자로 가동! 교차로에서 발을 여섯 번 구르세요.","arena.hud":"{score}점 · {time}초","arena.power":"강력한 발 구르기: {n}초","arena.cross":"원자로: {n}/6 · 교차로","arena.buildings":"건물: {n}/5 · +600","arena.back":"뒤로 이동","arena.forward":"앞으로 이동","arena.keys":"R 또는 Shift를 길게 눌러 되감기","arena.move":"왼쪽을 드래그해 이동 · 오른쪽을 탭해 점프","arena.best":"최고","arena.clear":"코스 완료!","arena.fell":"떨어졌어요","arena.result":"코어: {n}/{total} · 섬: {at}/{end} · 점수: {score}","arena.retry":"Enter 또는 탭으로 재도전 · Esc로 돌아가기","arena.sparks":"불꽃 다섯 개! +30","arena.boost":"점프 강화: {n}초","arena.ready":"체크포인트 준비 · 한 번 구조 가능","arena.timing":"앞에 움직이는 섬이 있어요 · 때를 맞춰 점프하세요","arena.collect":"불꽃 다섯 개를 모으면 +30"},"ms":{"home.menu":"Menu","menu.settings":"Tetapan","menu.back":"Kembali","sky.pause":"Jeda","sky.left":"Ke kiri","sky.jump":"Lompat","sky.right":"Ke kanan","sky.rewind":"Undur","sky.resume":"Sambung","flag.lock":"Dikunci · masa bermain Marblepot","flag.changed":"Diubah","daily.again":"Main lagi","fair.cores":"Teras","hud.pause":"Dijeda","hud.high":"Rekod baharu","hop.gap":"Mata ke rekod: {n}","campaign.hold":"Tahan untuk undur","arena.webgl":"3D memerlukan WebGL. Cuba pelayar lain atau permainan 2D.","arena.joystick":"Kayu bedik pergerakan","arena.stomp":"Hentak","arena.city":"Dekati bangunan dan hentak. Ratakan bandar sebelum masa tamat!","arena.hit":"Sasaran terkena: {n} · +{points}","arena.closer":"Dekati lagi. Gelang biru muda menunjukkan jangkauan anda.","arena.score":"Skor bandar: {n}","arena.summary":"Bangunan: {n} · rantaian terbaik: {chain}","arena.cracked":"Reaktor retak","arena.reactor":"Reaktor aktif! Hentak enam kali di persimpangan.","arena.hud":"{score} mata · {time} s","arena.power":"Hentakan kuat: {n} s","arena.cross":"Reaktor: {n}/6 · persimpangan","arena.buildings":"Bangunan: {n}/5 · +600","arena.back":"Bergerak ke belakang","arena.forward":"Bergerak ke depan","arena.keys":"Tahan R atau Shift untuk undur","arena.move":"Seret di kiri untuk bergerak · ketik di kanan untuk lompat","arena.best":"Terbaik","arena.clear":"Laluan selesai!","arena.fell":"Anda jatuh","arena.result":"Teras: {n}/{total} · pulau: {at}/{end} · skor: {score}","arena.retry":"Enter atau ketik untuk cuba lagi · Esc untuk kembali","arena.sparks":"Lima percikan! +30","arena.boost":"Lonjakan lompat: {n} s","arena.ready":"Titik semak sedia · satu peluang diselamatkan","arena.timing":"Pulau bergerak di depan · pilih masa untuk lompat","arena.collect":"Kumpul lima percikan untuk +30"},"pt":{"home.menu":"Menu","menu.settings":"Configurações","menu.back":"Voltar","sky.pause":"Pausa","sky.left":"À esquerda","sky.jump":"Pular","sky.right":"À direita","sky.rewind":"Rebobinar","sky.resume":"Retomar","flag.lock":"Bloqueado · tempo de jogo do Marblepot","flag.changed":"Alterado","daily.again":"Jogar de novo","fair.cores":"Núcleos","hud.pause":"Pausa","hud.high":"Novo recorde","hop.gap":"Pontos até seu recorde: {n}","campaign.hold":"Segure para voltar","arena.webgl":"O modo 3D precisa de WebGL. Tente outro navegador ou um jogo 2D.","arena.joystick":"Controle de movimento","arena.stomp":"Pisar","arena.city":"Chegue perto de um prédio e pise forte. Derrube a cidade antes que o tempo acabe!","arena.hit":"Alvos atingidos: {n} · +{points}","arena.closer":"Chegue mais perto. O círculo azul-claro mostra seu alcance.","arena.score":"Pontos na cidade: {n}","arena.summary":"Prédios: {n} · melhor sequência: {chain}","arena.cracked":"Reator rachado","arena.reactor":"Reator ativo! Pise seis vezes no cruzamento.","arena.hud":"{score} pts · {time} s","arena.power":"Pisada forte: {n} s","arena.cross":"Reator: {n}/6 · cruzamento","arena.buildings":"Prédios: {n}/5 · +600","arena.back":"Recuar","arena.forward":"Avançar","arena.keys":"Segure R ou Shift para voltar","arena.move":"Arraste à esquerda para mover · toque à direita para pular","arena.best":"Recorde","arena.clear":"Percurso concluído!","arena.fell":"Você caiu","arena.result":"Núcleos: {n}/{total} · ilha: {at}/{end} · pontos: {score}","arena.retry":"Enter ou toque para tentar de novo · Esc para voltar","arena.sparks":"Cinco faíscas! +30","arena.boost":"Salto reforçado: {n} s","arena.ready":"Ponto de controle pronto · um resgate","arena.timing":"Ilhas móveis à frente · pule na hora certa","arena.collect":"Colete cinco faíscas para ganhar +30"},"th":{"home.menu":"เมนู","menu.settings":"ตั้งค่า","menu.back":"กลับ","sky.pause":"พัก","sky.left":"ไปซ้าย","sky.jump":"กระโดด","sky.right":"ไปขวา","sky.rewind":"ย้อนเวลา","sky.resume":"เล่นต่อ","flag.lock":"ล็อกอยู่ · เวลาเล่นจาก Marblepot","flag.changed":"เปลี่ยนแล้ว","daily.again":"เล่นอีกครั้ง","fair.cores":"คอร์","hud.pause":"หยุดชั่วคราว","hud.high":"สถิติใหม่","hop.gap":"คะแนนที่ขาดถึงสถิติ: {n}","campaign.hold":"กดค้างเพื่อย้อนเวลา","arena.webgl":"3D ต้องใช้ WebGL ลองใช้เบราว์เซอร์อื่นหรือเล่นเกม 2D","arena.joystick":"จอยบังคับทิศทาง","arena.stomp":"กระทืบ","arena.city":"เข้าใกล้ตึกแล้วกระทืบ ทำลายเมืองให้ราบก่อนหมดเวลา!","arena.hit":"โดนเป้าหมาย: {n} · +{points}","arena.closer":"เข้าใกล้อีกหน่อย วงสีฟ้าแสดงระยะกระทืบ","arena.score":"คะแนนเมือง: {n}","arena.summary":"ตึก: {n} · ต่อเนื่องสูงสุด: {chain}","arena.cracked":"เตาปฏิกรณ์ร้าว","arena.reactor":"เตาปฏิกรณ์ทำงานแล้ว! กระทืบหกครั้งที่สี่แยก","arena.hud":"{score} คะแนน · {time} วิ","arena.power":"กระทืบแรง: {n} วิ","arena.cross":"เตาปฏิกรณ์: {n}/6 · สี่แยก","arena.buildings":"ตึก: {n}/5 · +600","arena.back":"ถอยหลัง","arena.forward":"เดินหน้า","arena.keys":"กด R หรือ Shift ค้างเพื่อย้อนเวลา","arena.move":"ลากด้านซ้ายเพื่อขยับ · แตะด้านขวาเพื่อกระโดด","arena.best":"สูงสุด","arena.clear":"ผ่านด่านแล้ว!","arena.fell":"คุณตกลงมา","arena.result":"คอร์: {n}/{total} · เกาะ: {at}/{end} · คะแนน: {score}","arena.retry":"กด Enter หรือแตะเพื่อลองใหม่ · Esc เพื่อกลับ","arena.sparks":"ห้าประกาย! +30","arena.boost":"เพิ่มพลังกระโดด: {n} วิ","arena.ready":"จุดบันทึกพร้อม · ช่วยได้หนึ่งครั้ง","arena.timing":"มีเกาะเคลื่อนที่ข้างหน้า · รอจังหวะกระโดด","arena.collect":"เก็บห้าประกายเพื่อรับ +30"},"vi":{"home.menu":"Menu","menu.settings":"Cài đặt","menu.back":"Quay lại","sky.pause":"Tạm dừng","sky.left":"Sang trái","sky.jump":"Nhảy","sky.right":"Sang phải","sky.rewind":"Tua ngược","sky.resume":"Tiếp tục","flag.lock":"Đã khóa · thời gian chơi từ Marblepot","flag.changed":"Đã thay đổi","daily.again":"Chơi lại","fair.cores":"Lõi","hud.pause":"Đã tạm dừng","hud.high":"Kỷ lục mới","hop.gap":"Điểm còn thiếu để đạt kỷ lục: {n}","campaign.hold":"Giữ để tua lại","arena.webgl":"3D cần WebGL. Hãy thử trình duyệt khác hoặc trò chơi 2D.","arena.joystick":"Cần điều khiển di chuyển","arena.stomp":"Giậm","arena.city":"Đến gần tòa nhà rồi giậm. San bằng thành phố trước khi hết giờ!","arena.hit":"Mục tiêu trúng đòn: {n} · +{points}","arena.closer":"Đến gần hơn. Vòng xanh lơ cho biết tầm giậm.","arena.score":"Điểm thành phố: {n}","arena.summary":"Tòa nhà: {n} · chuỗi tốt nhất: {chain}","arena.cracked":"Lò phản ứng đã nứt","arena.reactor":"Lò phản ứng hoạt động! Giậm sáu lần ở ngã tư.","arena.hud":"{score} điểm · {time} giây","arena.power":"Giậm mạnh: {n} giây","arena.cross":"Lò phản ứng: {n}/6 · ngã tư","arena.buildings":"Tòa nhà: {n}/5 · +600","arena.back":"Lùi","arena.forward":"Tiến","arena.keys":"Giữ R hoặc Shift để tua lại","arena.move":"Kéo bên trái để di chuyển · chạm bên phải để nhảy","arena.best":"Tốt nhất","arena.clear":"Đã vượt đường đua!","arena.fell":"Bạn đã rơi","arena.result":"Lõi: {n}/{total} · đảo: {at}/{end} · điểm: {score}","arena.retry":"Enter hoặc chạm để thử lại · Esc để quay lại","arena.sparks":"Năm tia lửa! +30","arena.boost":"Tăng sức nhảy: {n} giây","arena.ready":"Điểm lưu sẵn sàng · một lần cứu","arena.timing":"Đảo di động phía trước · canh thời điểm nhảy","arena.collect":"Thu thập năm tia lửa để được +30"},"zh":{"home.menu":"菜单","menu.settings":"设置","menu.back":"返回","sky.pause":"暂停","sky.left":"向左移动","sky.jump":"跳跃","sky.right":"向右移动","sky.rewind":"倒带","sky.resume":"继续","flag.lock":"已锁定 · Marblepot 游戏时间","flag.changed":"已更改","daily.again":"再玩一次","fair.cores":"核心","hud.pause":"已暂停","hud.high":"新纪录","hop.gap":"距最高分还差 {n} 分","campaign.hold":"按住回溯","arena.webgl":"3D 需要 WebGL。请换个浏览器或玩 2D 游戏。","arena.joystick":"移动摇杆","arena.stomp":"踩踏","arena.city":"靠近建筑并踩踏。在时间耗尽前夷平城市！","arena.hit":"命中目标：{n} · +{points}","arena.closer":"再靠近一点。青色圆环表示踩踏范围。","arena.score":"城市得分：{n}","arena.summary":"建筑：{n} · 最佳连锁：{chain}","arena.cracked":"反应堆已破裂","arena.reactor":"反应堆启动！在十字路口踩踏六次。","arena.hud":"{score} 分 · {time} 秒","arena.power":"强力踩踏：{n} 秒","arena.cross":"反应堆：{n}/6 · 十字路口","arena.buildings":"建筑：{n}/5 · +600","arena.back":"后退","arena.forward":"前进","arena.keys":"按住 R 或 Shift 回溯","arena.move":"左侧拖动移动 · 点右侧跳跃","arena.best":"最佳","arena.clear":"闯关成功！","arena.fell":"你掉下去了","arena.result":"核心：{n}/{total} · 岛屿：{at}/{end} · 得分：{score}","arena.retry":"按回车或点击重试 · 按 Esc 返回","arena.sparks":"五个火花！+30","arena.boost":"跳跃强化：{n} 秒","arena.ready":"检查点就绪 · 可救援一次","arena.timing":"前方有移动岛屿 · 看准时机跳跃","arena.collect":"收集五个火花得 +30"}};</script><script>// Select the dictionary synchronously, before the launcher creates any controls.
+(function(root) {
+  function language(packs, cookie, saved) {
+    const value = /(?:^|;\s*)world_v1=([^;]+)/.exec(cookie)?.[1] || saved || '';
+    const code = value.split('.')[0];
+    return Object.hasOwn(packs, code) ? code : 'en';
+  }
+  function create(packs, code) {
+    const lang = code === 'zh' ? 'zh-CN' : code;
+    const dir = code === 'ar' ? 'rtl' : 'ltr';
+    const numbers = new Intl.NumberFormat(lang, {numberingSystem:'latn'});
+    const counts = new Intl.PluralRules(lang);
+    const number = n => numbers.format(n);
+    const messages = packs[code];
+    function t(key, values={}) {
+      if (!Object.hasOwn(messages,key)) throw Error('Missing arcade message ' + key);
+      return messages[key].replace(/\{(\w+)\}/g, (_,name) => {
+        const value = values[name];
+        if (value === undefined) throw Error('Missing variable '+name+' for '+key);
+        return typeof value === 'number' ? number(value) : String(value);
+      });
+    }
+    function cores(key,n) {
+      const form = counts.select(n);
+      const suffix = form === 'other' ? '' : form[0].toUpperCase()+form.slice(1);
+      return t('wallet.'+key+suffix,{n});
+    }
+    const picker = Object.fromEntries(Object.entries(packs).map(([c,pack])=>
+      [c,Object.keys(pack).filter(k=>k.startsWith('picker.')).map(k=>pack[k])]));
+    function cosmetic(id) {
+      const key='cosmetic.'+id.replace(':','.');
+      if(Object.hasOwn(messages,key)) return t(key);
+      if(Object.hasOwn(root.ForkadePromoCatalog?.skins||{},id)) return t('locker.'+id);
+      return id;
+    }
+    function gift(reward) {
+      const items=[...(reward.skins||[]),...(reward.parts||[])].map(cosmetic);
+      if(reward.cores) items.unshift('+'+cores('count',reward.cores));
+      return new Intl.ListFormat(lang).format(items);
+    }
+    return {code,lang,dir,t,number,cores,picker,cosmetic,gift};
+  }
+  if(typeof document==='undefined') {
+    module.exports={create,language};
+    return;
+  }
+  let cookie='', saved='';
+  try { cookie=document.cookie; } catch {}
+  try { saved=localStorage.getItem('world_v1'); } catch {}
+  const packs=root.ArcadeMessages;
+  const ui=create(packs,language(packs,cookie,saved));
+  document.documentElement.lang=ui.lang;
+  document.documentElement.dir=ui.dir;
+  document.documentElement.dataset.world=ui.code;
+  root.ArcadeText=ui;
+  const style=document.documentElement.style;
+  style.setProperty('--game-lock-label', JSON.stringify(ui.t('flag.lock')));
+  style.setProperty('--changed-label', JSON.stringify(ui.t('flag.changed')));
+  // The parser constructs each label from its message key. Never read or rewrite page text.
+  customElements.define('arcade-label', class extends HTMLElement {
+    connectedCallback() {
+      if(!this.firstChild) this.append(ui.t(this.getAttribute('msg'),{base:'Forkade.GameBase',snapshot:'snapshot()'}));
+    }
+  });
+})(globalThis);
+</script><style data-shared-ui>
 /* Generated by tools/build_ui.py from web/index.html. */
 :root{
     --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
@@ -261,25 +331,25 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   body :is(#out .cards .card,.panel:has(#code),.panel:has(.stagewrap)){background:var(--glass-card);border:1px solid #ffffff24;border-radius:22px;box-shadow:inset 0 1px #ffffff28}
 
 </style></head>
-<body>
+<body><arcade-label hidden id="label-campaign.hold" msg="campaign.hold"></arcade-label><arcade-label hidden id="label-sky.jump" msg="sky.jump"></arcade-label><arcade-label hidden id="label-arena.forward" msg="arena.forward"></arcade-label><arcade-label hidden id="label-arena.back" msg="arena.back"></arcade-label><arcade-label hidden id="label-sky.right" msg="sky.right"></arcade-label><arcade-label hidden id="label-sky.left" msg="sky.left"></arcade-label>
 <canvas id="c"></canvas>
 <div class="hud">
-  <div class="top"><span id="coins">0</span> <small>/ <span id="total">0</span> cores</small><br>
+  <div class="top"><span id="coins">0</span> <small>/ <span id="total">0</span> <arcade-label msg="fair.cores"></arcade-label></small><br>
     <small id="who">Echo</small></div>
-  <div class="right">Best <b id="best">0</b><br><small>hold R / ⇧ to rewind</small></div>
-  <div class="rwbar"><div><i id="rwfill"></i></div><span>Rewind</span></div>
-  <button class="back btn btn-sm" id="back">Back</button>
+  <div class="right"><arcade-label msg="arena.best"></arcade-label> <b id="best">0</b><br><small><arcade-label msg="arena.keys"></arcade-label></small></div>
+  <div class="rwbar"><div><i id="rwfill"></i></div><span><arcade-label msg="sky.rewind"></arcade-label></span></div>
+  <button class="back btn btn-sm" id="back"><arcade-label msg="menu.back"></arcade-label></button>
   <div class="mid" id="banner" style="display:none"><div class="big" id="bt"></div><div class="sub" id="bs"></div></div>
 </div>
 <div class="stick" id="stick"><i></i></div>
-<div class="thint" id="thint">drag left side to move &middot; tap right side to jump</div>
+<div class="thint" id="thint"><arcade-label msg="arena.move"></arcade-label></div>
 <div class="touch">
   <div class="pad">
-    <button class="tb u btn btn-sm" data-k="f" aria-label="Move forward">↑</button><button class="tb l btn btn-sm" data-k="l" aria-label="Move left">←</button>
-    <button class="tb r btn btn-sm" data-k="r" aria-label="Move right">→</button><button class="tb dn btn btn-sm" data-k="b" aria-label="Move back">↓</button>
+    <button class="tb u btn btn-sm" data-k="f" aria-labelledby="label-arena.forward">↑</button><button class="tb l btn btn-sm" data-k="l" aria-labelledby="label-sky.left">←</button>
+    <button class="tb r btn btn-sm" data-k="r" aria-labelledby="label-sky.right">→</button><button class="tb dn btn btn-sm" data-k="b" aria-labelledby="label-arena.back">↓</button>
   </div>
-  <button class="tb jb jump btn btn-sm" data-k="j" aria-label="Jump">Jump</button>
-  <button class="tb rb rw btn btn-sm" data-k="rw" aria-label="Hold to rewind">Rewind</button>
+  <button class="tb jb jump btn btn-sm" data-k="j" aria-labelledby="label-sky.jump"><arcade-label msg="sky.jump"></arcade-label></button>
+  <button class="tb rb rw btn btn-sm" data-k="rw" aria-labelledby="label-campaign.hold"><arcade-label msg="sky.rewind"></arcade-label></button>
 </div>
 
 <script>/* three.js r128 (inlined, offline) */
@@ -294,6 +364,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 <script>
 (function () {
   const F=(()=>{try{return parent.Forkade;}catch{return null;}})();
+  const tr=(key,params)=>ArcadeText.t(key.includes('.')?key:'arena.'+key,params);
   F?.sfx.bindGestures?.(window);
   const reduce=()=>!!F?.settings.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seed=F?.board.seed||Number(new URLSearchParams(location.search).get('seed'))||Math.floor(Date.now()/86400000);let rng=seed>>>0;
@@ -309,8 +380,8 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   } catch (_) { /* Display the same recovery path as missing THREE. */ }
   if (!renderer) {
     bannerEl.style.display = "flex";
-    document.getElementById("bt").textContent = "3D could not start";
-    document.getElementById("bs").textContent = "Return to the arcade and try a 2D game.";
+    document.getElementById("bt").textContent = "Echo 3D";
+    document.getElementById("bs").textContent = tr('webgl');
     return;
   }
 
@@ -392,7 +463,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       scene.add(m); coins.push({ mesh:m, got:false,platform:p,offset:m.position.x-p.x });
     }
   });
-  document.getElementById("total").textContent = coins.length;
+  document.getElementById("total").textContent = ArcadeText.number(coins.length);
 
   // ---- player (blocky ECHO) ----
   const player = new THREE.Group();
@@ -425,7 +496,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 
   // ---- input ----
   let doneAt = 0,paused=false;
-  const pauseButton=document.createElement('button');pauseButton.className='tb';pauseButton.textContent='Ⅱ';pauseButton.setAttribute('aria-label','Pause');Object.assign(pauseButton.style,{position:'fixed',right:'110px',top:'8px',zIndex:101,minWidth:'44px'});document.body.append(pauseButton);pauseButton.onclick=()=>{paused=!paused;pauseButton.textContent=paused?'▶':'Ⅱ';};
+  const pauseButton=document.createElement('button');pauseButton.className='tb';pauseButton.textContent='Ⅱ';pauseButton.setAttribute('aria-label',tr('sky.pause'));Object.assign(pauseButton.style,{position:'fixed',right:'110px',top:'8px',zIndex:101,minWidth:'44px'});document.body.append(pauseButton);pauseButton.onclick=()=>{paused=!paused;pauseButton.setAttribute('aria-label',tr(paused?'sky.resume':'sky.pause'));pauseButton.textContent=paused?'▶':'Ⅱ';};
   const status=document.createElement('div');status.id='course-status';Object.assign(status.style,{position:'fixed',top:'124px',left:'12px',right:'12px',textAlign:'center',color:'#f1f3ff',background:'#15131de6',padding:'8px',borderRadius:'12px',font:'12px Consolas,monospace',pointerEvents:'none'});document.body.append(status);
   let hintSeen=false;try{hintSeen=localStorage.getItem('forkade-hint-echo3d')==='1';}catch{}
   function dismissHint(){hintSeen=true;try{localStorage.setItem('forkade-hint-echo3d','1');}catch{}}
@@ -459,7 +530,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   addEventListener("pointerup", lift); addEventListener("pointercancel", lift);
   // phones: tap anywhere (or JUMP) on the result screen to play again
   addEventListener("pointerdown", e => { if (!e.target.closest("button")&&state.done && performance.now() - doneAt > 600) reset(); });
-  const retry=document.createElement('button');retry.textContent='▶ Play again';Object.assign(retry.style,{minHeight:'48px',padding:'12px 30px',background:'#ffd84d',color:'#14121a',borderRadius:'12px',font:'bold 16px Consolas,monospace'});retry.onclick=reset;bannerEl.append(retry);
+  const retry=document.createElement('button');retry.textContent='▶ '+tr('daily.again');Object.assign(retry.style,{minHeight:'48px',padding:'12px 30px',background:'#ffd84d',color:'#14121a',borderRadius:'12px',font:'bold 16px Consolas,monospace'});retry.onclick=reset;bannerEl.append(retry);
   const keys = Object.create(null);
   addEventListener("keydown", e => {
     keys[e.code] = true;
@@ -496,7 +567,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   function syncPlatforms(){platforms.forEach((p,i)=>{p.x=p.baseX+(i>=6&&i%3===0?Math.sin(state.elapsed*.65+i)*1.1:0);p.mesh.position.x=p.edges.position.x=p.rock.position.x=p.ring.position.x=p.x;});}
   // ---- loop ----
   let best = parseInt(localStorage.getItem("neon-best-echo3d") || "0", 10) || 0;
-  document.getElementById("best").textContent = best;
+  document.getElementById("best").textContent = ArcadeText.number(best);
   try { document.getElementById("who").textContent = localStorage.getItem("neon-player") || "ECHO"; } catch (_) {}
 
   let prev = performance.now();
@@ -512,7 +583,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
         rew.active = true; rew.energy = Math.max(0, rew.energy - dt / 2.5);
         const f = rew.frames.pop();
         restore(f);
-        document.getElementById("coins").textContent = state.score;
+        document.getElementById("coins").textContent = ArcadeText.number(state.score);
       } else {
         rew.active = false; rew.energy = Math.min(1, rew.energy + dt / 6);
         if(freeze>0&&!reduce())freeze-=dt;else{step(dt); record();}
@@ -559,7 +630,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
       if (!c.got) {
         const d2 = (c.mesh.position.x-state.x)**2 + (c.mesh.position.y-state.y-0.3)**2 + (c.mesh.position.z-state.z)**2;
         if (d2 < 1.7) { c.got = true; c.mesh.visible = false; state.score++;burst(state.x,state.y,state.z);if(state.score===5){state.bonus=30;flash=.25;if(!reduce())freeze=.05;}
-          document.getElementById("coins").textContent = state.score; }
+          document.getElementById("coins").textContent = ArcadeText.number(state.score); }
       }
     }
     // reach goal
@@ -578,20 +649,21 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
     let nb = false;
     if (scoreVal > best) { best = scoreVal; nb = true;
       try { localStorage.setItem("neon-best-echo3d", String(best)); } catch (_) {}
-      document.getElementById("best").textContent = best; }
+      document.getElementById("best").textContent = ArcadeText.number(best); }
     try { parent !== window && parent.postMessage({ t: "forkade-score", id: "echo3d", score: scoreVal, best: nb }, "*"); } catch (_) {}
     bannerEl.style.display = "flex";
-    document.getElementById("bt").textContent = win ? "Course clear!" : "You fell";
-    document.getElementById("bs").innerHTML =
-      `cores ${state.score}/${total} · island ${state.landed}/${platforms.length-1} · score ${scoreVal}` +
-      (nb ? " · ★ NEW BEST" : " · "+(best-scoreVal)+" from your best") + "<br>ENTER / tap to retry · Esc back";
+    document.getElementById("bt").textContent = win ? tr('clear') : tr('fell');
+    document.getElementById("bs").replaceChildren(
+      tr('result',{n:state.score,total,at:state.landed,end:platforms.length-1,score:scoreVal}),
+      ' · ',nb ? '★ '+tr('hud.high') : tr('hop.gap',{n:best-scoreVal}),
+      document.createElement('br'),tr('retry'));
   }
 
   const camTarget=new THREE.Vector3(),desired=new THREE.Vector3();
   function render(dt, now) {
     for(let i=0;i<platforms.length;i++){const p=platforms[i];p.rock.updateMatrix();p.ring.updateMatrix();rocks.setMatrixAt(i,p.rock.matrix);rings.setMatrixAt(i,p.ring.matrix);}rocks.instanceMatrix.needsUpdate=true;rings.instanceMatrix.needsUpdate=true;
     body.scale.set(1,state.onGround?1:1.1,1);feet.forEach((m,i)=>m.rotation.x=reduce()?0:Math.sin(state.elapsed*12+i*Math.PI)*Math.min(.5,Math.hypot(state.vx,state.vz)*.05));eye.scale.y=secondEye.scale.y=reduce()?1:Math.sin(state.elapsed*.7)>.99?.1:1;
-    flash=Math.max(0,flash-dt);status.textContent=!hintSeen?'Drag left thumb to move · tap right to jump':flash>0?'FIVE SPARKS! +30':state.boost>0?'↑ Jump boost · '+Math.ceil(state.boost)+'s':state.checkpoint&&!state.rescued?'◆ Checkpoint ready · one rescue':state.landed>=6?'Moving islands ahead · time your leap':'Collect five sparks for +30';
+    flash=Math.max(0,flash-dt);status.textContent=!hintSeen?tr('move'):flash>0?tr('sparks'):state.boost>0?'↑ '+tr('boost',{n:Math.ceil(state.boost)}):state.checkpoint&&!state.rescued?'◆ '+tr('ready'):state.landed>=6?tr('timing'):tr('collect');
     for(let i=0;i<96;i++){const q=sparks[i];q.life=Math.max(0,q.life-dt);q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vy-=8*dt;stamp.position.set(q.x,q.y,q.z);stamp.scale.setScalar(q.life>0?1:0);stamp.updateMatrix();sparkMesh.setMatrixAt(i,stamp.matrix);}sparkMesh.instanceMatrix.needsUpdate=true;
     player.position.set(state.x, state.y, state.z);
     player.rotation.y = state.yaw;
@@ -613,7 +685,7 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
 })();
 </script>
 <script>
-  const gear=document.createElement('button');gear.textContent='Settings';gear.setAttribute('aria-label','Settings');
+  const gear=document.createElement('button');gear.textContent='⚙';gear.setAttribute('aria-label',ArcadeText.t('menu.settings'));
   Object.assign(gear.style,{position:'fixed',right:'max(62px,env(safe-area-inset-right))',top:'max(8px,env(safe-area-inset-top))',zIndex:100,padding:'var(--s2)',color:'#22e1ff',background:'#0b0a10',border:'var(--s1) solid #22e1ff',borderRadius:'var(--s2)'});
   gear.onclick=()=>parent.postMessage({t:'forkade-settings-open'},'*');document.body.appendChild(gear);
   addEventListener('pointerdown',()=>{try{parent.Forkade?.sfx.ensure();}catch(_){}},{passive:true});

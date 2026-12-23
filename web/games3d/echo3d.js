@@ -1,6 +1,7 @@
 
 (function () {
   const F=(()=>{try{return parent.Forkade;}catch{return null;}})();
+  const tr=(key,params)=>ArcadeText.t(key.includes('.')?key:'arena.'+key,params);
   F?.sfx.bindGestures?.(window);
   const reduce=()=>!!F?.settings.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seed=F?.board.seed||Number(new URLSearchParams(location.search).get('seed'))||Math.floor(Date.now()/86400000);let rng=seed>>>0;
@@ -16,8 +17,8 @@
   } catch (_) { /* Display the same recovery path as missing THREE. */ }
   if (!renderer) {
     bannerEl.style.display = "flex";
-    document.getElementById("bt").textContent = "3D could not start";
-    document.getElementById("bs").textContent = "Return to the arcade and try a 2D game.";
+    document.getElementById("bt").textContent = "Echo 3D";
+    document.getElementById("bs").textContent = tr('webgl');
     return;
   }
 
@@ -99,7 +100,7 @@
       scene.add(m); coins.push({ mesh:m, got:false,platform:p,offset:m.position.x-p.x });
     }
   });
-  document.getElementById("total").textContent = coins.length;
+  document.getElementById("total").textContent = ArcadeText.number(coins.length);
 
   // ---- player (blocky ECHO) ----
   const player = new THREE.Group();
@@ -132,7 +133,7 @@
 
   // ---- input ----
   let doneAt = 0,paused=false;
-  const pauseButton=document.createElement('button');pauseButton.className='tb';pauseButton.textContent='Ⅱ';pauseButton.setAttribute('aria-label','Pause');Object.assign(pauseButton.style,{position:'fixed',right:'110px',top:'8px',zIndex:101,minWidth:'44px'});document.body.append(pauseButton);pauseButton.onclick=()=>{paused=!paused;pauseButton.textContent=paused?'▶':'Ⅱ';};
+  const pauseButton=document.createElement('button');pauseButton.className='tb';pauseButton.textContent='Ⅱ';pauseButton.setAttribute('aria-label',tr('sky.pause'));Object.assign(pauseButton.style,{position:'fixed',right:'110px',top:'8px',zIndex:101,minWidth:'44px'});document.body.append(pauseButton);pauseButton.onclick=()=>{paused=!paused;pauseButton.setAttribute('aria-label',tr(paused?'sky.resume':'sky.pause'));pauseButton.textContent=paused?'▶':'Ⅱ';};
   const status=document.createElement('div');status.id='course-status';Object.assign(status.style,{position:'fixed',top:'124px',left:'12px',right:'12px',textAlign:'center',color:'#f1f3ff',background:'#15131de6',padding:'8px',borderRadius:'12px',font:'12px Consolas,monospace',pointerEvents:'none'});document.body.append(status);
   let hintSeen=false;try{hintSeen=localStorage.getItem('forkade-hint-echo3d')==='1';}catch{}
   function dismissHint(){hintSeen=true;try{localStorage.setItem('forkade-hint-echo3d','1');}catch{}}
@@ -166,7 +167,7 @@
   addEventListener("pointerup", lift); addEventListener("pointercancel", lift);
   // phones: tap anywhere (or JUMP) on the result screen to play again
   addEventListener("pointerdown", e => { if (!e.target.closest("button")&&state.done && performance.now() - doneAt > 600) reset(); });
-  const retry=document.createElement('button');retry.textContent='▶ Play again';Object.assign(retry.style,{minHeight:'48px',padding:'12px 30px',background:'#ffd84d',color:'#14121a',borderRadius:'12px',font:'bold 16px Consolas,monospace'});retry.onclick=reset;bannerEl.append(retry);
+  const retry=document.createElement('button');retry.textContent='▶ '+tr('daily.again');Object.assign(retry.style,{minHeight:'48px',padding:'12px 30px',background:'#ffd84d',color:'#14121a',borderRadius:'12px',font:'bold 16px Consolas,monospace'});retry.onclick=reset;bannerEl.append(retry);
   const keys = Object.create(null);
   addEventListener("keydown", e => {
     keys[e.code] = true;
@@ -203,7 +204,7 @@
   function syncPlatforms(){platforms.forEach((p,i)=>{p.x=p.baseX+(i>=6&&i%3===0?Math.sin(state.elapsed*.65+i)*1.1:0);p.mesh.position.x=p.edges.position.x=p.rock.position.x=p.ring.position.x=p.x;});}
   // ---- loop ----
   let best = parseInt(localStorage.getItem("neon-best-echo3d") || "0", 10) || 0;
-  document.getElementById("best").textContent = best;
+  document.getElementById("best").textContent = ArcadeText.number(best);
   try { document.getElementById("who").textContent = localStorage.getItem("neon-player") || "ECHO"; } catch (_) {}
 
   let prev = performance.now();
@@ -219,7 +220,7 @@
         rew.active = true; rew.energy = Math.max(0, rew.energy - dt / 2.5);
         const f = rew.frames.pop();
         restore(f);
-        document.getElementById("coins").textContent = state.score;
+        document.getElementById("coins").textContent = ArcadeText.number(state.score);
       } else {
         rew.active = false; rew.energy = Math.min(1, rew.energy + dt / 6);
         if(freeze>0&&!reduce())freeze-=dt;else{step(dt); record();}
@@ -266,7 +267,7 @@
       if (!c.got) {
         const d2 = (c.mesh.position.x-state.x)**2 + (c.mesh.position.y-state.y-0.3)**2 + (c.mesh.position.z-state.z)**2;
         if (d2 < 1.7) { c.got = true; c.mesh.visible = false; state.score++;burst(state.x,state.y,state.z);if(state.score===5){state.bonus=30;flash=.25;if(!reduce())freeze=.05;}
-          document.getElementById("coins").textContent = state.score; }
+          document.getElementById("coins").textContent = ArcadeText.number(state.score); }
       }
     }
     // reach goal
@@ -285,20 +286,21 @@
     let nb = false;
     if (scoreVal > best) { best = scoreVal; nb = true;
       try { localStorage.setItem("neon-best-echo3d", String(best)); } catch (_) {}
-      document.getElementById("best").textContent = best; }
+      document.getElementById("best").textContent = ArcadeText.number(best); }
     try { parent !== window && parent.postMessage({ t: "forkade-score", id: "echo3d", score: scoreVal, best: nb }, "*"); } catch (_) {}
     bannerEl.style.display = "flex";
-    document.getElementById("bt").textContent = win ? "Course clear!" : "You fell";
-    document.getElementById("bs").innerHTML =
-      `cores ${state.score}/${total} · island ${state.landed}/${platforms.length-1} · score ${scoreVal}` +
-      (nb ? " · ★ NEW BEST" : " · "+(best-scoreVal)+" from your best") + "<br>ENTER / tap to retry · Esc back";
+    document.getElementById("bt").textContent = win ? tr('clear') : tr('fell');
+    document.getElementById("bs").replaceChildren(
+      tr('result',{n:state.score,total,at:state.landed,end:platforms.length-1,score:scoreVal}),
+      ' · ',nb ? '★ '+tr('hud.high') : tr('hop.gap',{n:best-scoreVal}),
+      document.createElement('br'),tr('retry'));
   }
 
   const camTarget=new THREE.Vector3(),desired=new THREE.Vector3();
   function render(dt, now) {
     for(let i=0;i<platforms.length;i++){const p=platforms[i];p.rock.updateMatrix();p.ring.updateMatrix();rocks.setMatrixAt(i,p.rock.matrix);rings.setMatrixAt(i,p.ring.matrix);}rocks.instanceMatrix.needsUpdate=true;rings.instanceMatrix.needsUpdate=true;
     body.scale.set(1,state.onGround?1:1.1,1);feet.forEach((m,i)=>m.rotation.x=reduce()?0:Math.sin(state.elapsed*12+i*Math.PI)*Math.min(.5,Math.hypot(state.vx,state.vz)*.05));eye.scale.y=secondEye.scale.y=reduce()?1:Math.sin(state.elapsed*.7)>.99?.1:1;
-    flash=Math.max(0,flash-dt);status.textContent=!hintSeen?'Drag left thumb to move · tap right to jump':flash>0?'FIVE SPARKS! +30':state.boost>0?'↑ Jump boost · '+Math.ceil(state.boost)+'s':state.checkpoint&&!state.rescued?'◆ Checkpoint ready · one rescue':state.landed>=6?'Moving islands ahead · time your leap':'Collect five sparks for +30';
+    flash=Math.max(0,flash-dt);status.textContent=!hintSeen?tr('move'):flash>0?tr('sparks'):state.boost>0?'↑ '+tr('boost',{n:Math.ceil(state.boost)}):state.checkpoint&&!state.rescued?'◆ '+tr('ready'):state.landed>=6?tr('timing'):tr('collect');
     for(let i=0;i<96;i++){const q=sparks[i];q.life=Math.max(0,q.life-dt);q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vy-=8*dt;stamp.position.set(q.x,q.y,q.z);stamp.scale.setScalar(q.life>0?1:0);stamp.updateMatrix();sparkMesh.setMatrixAt(i,stamp.matrix);}sparkMesh.instanceMatrix.needsUpdate=true;
     player.position.set(state.x, state.y, state.z);
     player.rotation.y = state.yaw;
