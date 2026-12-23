@@ -427,3 +427,13 @@ html[data-world] #settings h2 { padding-inline-end:48px; }
 article[data-world-legal] { text-align:left; }
 html[dir=rtl] .back::before { content:"→ "; }
 html[dir=ltr] .back::before { content:"← "; }
+
+html[data-world] #admin-nav { flex-wrap:wrap; }
+html[data-world] #admin-nav button {
+  flex:1 1 auto;
+  min-inline-size:min-content;
+  word-break:normal !important;
+  overflow-wrap:normal !important;
+  padding-inline:12px;
+}
+html[data-world] .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); }

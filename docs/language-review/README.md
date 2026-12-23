@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 212 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 375 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -34,6 +34,15 @@ All four official English legal documents retain their bodies. Their notices, na
 - delete · [Arabic](ar-delete.png) · [German](de-delete.png)
 - confirm · [Arabic](ar-confirm.png) · [German](de-confirm.png)
 
+## Playground and administration
+
+Used a local owner fixture and intercepts for every API call. The editor ran the supplied starter game and preserved the typed draft through reset cancellation. Developer code, technical names and player content remain unchanged.
+
+- playground · [Arabic](ar-playground.png) · [German](de-playground.png)
+- admin-stats · [Arabic](ar-admin-stats.png) · [German](de-admin-stats.png)
+- admin-moderation · [Arabic](ar-admin-moderation.png) · [German](de-admin-moderation.png)
+- admin-promo · [Arabic](ar-admin-promo.png) · [German](de-admin-promo.png)
+
 ## Remaining
 
-Inventory the remaining game interfaces and standalone downloads, admin, rules, playground, rewards and other pages. Translate remaining screens as complete sets before marking this PR ready. Keep legal bodies in English with the localized notice.
+Inventory the remaining game interfaces and standalone downloads, rules, rewards and other pages. Translate remaining screens as complete sets before marking this PR ready. Keep legal bodies in English with the localized notice.

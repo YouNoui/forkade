@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FORKADE Playground - build your own game</title>
+<title>FORKADE Playground</title>
 <meta name="theme-color" content="#0b0a10">
 <link rel="icon" href="icons/icon-192.png">
 <style>
@@ -62,44 +62,42 @@ dialog{max-width:min(440px,calc(100vw - 28px));background:var(--panel);color:var
 <body>
 <header>
   <h1>Playground</h1>
-  <div class="sub">Build your own FORKADE game right here. It's open source (MIT) &mdash; your game can join the arcade.</div>
-  <a class="back" href="index.html" aria-label="Back to the arcade">&lsaquo; Arcade</a> <span class="where">Arcade <i>&rsaquo;</i> Playground</span>
+  <div class="sub"><arcade-label msg="play.intro"></arcade-label></div>
+  <a class="back" href="index.html"><arcade-label msg="docs.back"></arcade-label></a> <span class="where"><arcade-label msg="play.arcade"></arcade-label> <i>&rsaquo;</i> Playground</span>
 </header>
 <div class="steps">
-  <span><b>1</b> Edit the code</span>
-  <span><b>2</b> Press &#9654; Play code (or Ctrl+Enter)</span>
-  <span><b>3</b> Happy? Download it and submit it on GitHub</span>
+  <span><b>1</b> <arcade-label msg="play.edit"></arcade-label></span>
+  <span><b>2</b> <arcade-label msg="play.press"></arcade-label></span>
+  <span><b>3</b> <arcade-label msg="play.submitStep"></arcade-label></span>
 </div>
 <main>
   <section class="panel">
     <div class="bar">
-      <button class="run btn btn-pop" id="run">&#9654; Play code</button>
-      <button class="ghost btn" id="reset">Start over</button>
-      <button class="btn" id="download"> Download .js</button>
+      <button class="run btn btn-pop" id="run"><arcade-label msg="play.run"></arcade-label></button>
+      <button class="ghost btn" id="reset"><arcade-label msg="play.reset"></arcade-label></button>
+      <button class="btn" id="download"> <arcade-label msg="play.download"></arcade-label></button>
       <a class="btn share" id="submit" target="_blank" rel="noopener noreferrer"
-         href="https://github.com/YouNoui/forkade/upload/main/web/games">Submit game</a>
+         href="https://github.com/YouNoui/forkade/upload/main/web/games"><arcade-label msg="play.submit"></arcade-label></a>
     </div>
-    <p id="draft-status" role="status">Private draft — only on this device</p><button class="btn" id="undo-reset" hidden>Undo start over</button>
-    <textarea id="code" spellcheck="false" aria-label="Game code"></textarea>
+    <p id="draft-status" role="status"><arcade-label msg="play.private"></arcade-label></p><button class="btn" id="undo-reset" hidden><arcade-label msg="play.undo"></arcade-label></button>
+    <textarea id="code" dir="ltr" spellcheck="false"></textarea>
     <div class="help">
-      Your game is a class that extends <code>Forkade.GameBase</code> with
+      <arcade-label msg="play.class"></arcade-label><br>
       <code>reset()</code>, <code>step(dt)</code>, <code>render(ctx)</code>,
-      <code>snapshot()</code> and <code>restore(s)</code>. Rewind (hold <b>R</b>) works for free
-      as long as <code>snapshot()</code> returns everything that changes.
-      Helpers: <code>NE.glowRect</code>, <code>NE.glowCircle</code>, <code>NE.drawEcho</code>,
+      <code>snapshot()</code>, <code>restore(s)</code>. <br><arcade-label msg="play.rewind"></arcade-label><br><arcade-label msg="play.helpers"></arcade-label> <code>NE.glowRect</code>, <code>NE.glowCircle</code>, <code>NE.drawEcho</code>,
       <code>NE.text</code>, <code>NE.banner</code>, <code>this.particles</code>, <code>this.shake</code>,
-      <code>NE.sfx</code>, <code>this.input</code>. Submitting opens GitHub: drop in your downloaded file and it becomes a pull request (<a href="https://github.com/YouNoui/forkade/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">guide</a>). Read any game in
-      <a href="https://github.com/YouNoui/forkade/tree/main/web/games" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">web/games</a> for more.
+      <code>NE.sfx</code>, <code>this.input</code>. <br><arcade-label msg="play.guide"></arcade-label> <a href="https://github.com/YouNoui/forkade/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)"><arcade-label msg="play.link"></arcade-label></a> ·
+      <a href="https://github.com/YouNoui/forkade/tree/main/web/games" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">web/games</a>
     </div>
   </section>
   <section class="panel">
     <div class="stagewrap"><canvas id="game" width="900" height="560" tabindex="0"></canvas></div>
-    <div id="log">Press &#9654; Play code to play your game. Keys: arrows/WASD, SPACE, hold R to rewind, P pause.</div>
+    <div id="log"><arcade-label msg="play.keys"></arcade-label></div>
   </section>
 </main>
-<div class="note"> Your code stays in this browser (saved on this device only). Nothing is uploaded unless you submit it yourself on GitHub. &middot; <a href="terms.html" style="color:var(--cyan)">Terms</a> &middot; <a href="privacy.html" style="color:var(--cyan)">Privacy</a></div>
+<div class="note"><arcade-label msg="play.privacy"></arcade-label> &middot; <a href="terms.html" style="color:var(--cyan)"><arcade-label msg="gallery.terms"></arcade-label></a> &middot; <a href="privacy.html" style="color:var(--cyan)"><arcade-label msg="gallery.data"></arcade-label></a></div>
 
-<dialog id="reset-confirm"><button class="btn" id="reset-x" aria-label="Close">×</button><h2>Replace your game code?</h2><p>Your draft will be replaced by the starter game. You can undo this.</p><button class="btn" id="keep-editing">Keep editing</button><button class="btn btn-danger" id="confirm-reset">Start over</button></dialog>
+<dialog id="reset-confirm"><button class="btn" id="reset-x">×</button><h2><arcade-label msg="play.ask"></arcade-label></h2><p><arcade-label msg="play.warning"></arcade-label></p><button class="btn" id="keep-editing"><arcade-label msg="play.keep"></arcade-label></button><button class="btn btn-danger" id="confirm-reset"><arcade-label msg="play.reset"></arcade-label></button></dialog>
 <script src="daily.js"></script><script src="settings.js"></script><script src="policy.js"></script>
 <script src="engine.js"></script>
 <script>
@@ -169,18 +167,21 @@ try { code.value = localStorage.getItem(KEY) || TEMPLATE; } catch (_) { code.val
 Forkade.rewards.enabled = false;   // test games don't earn arcade cores
 Forkade.boot(canvas, () => {});
 Forkade.stats.send("play", "playground");
+document.title = 'FORKADE Playground · '+ArcadeText.t('play.title');
+document.getElementById('code').setAttribute('aria-label',ArcadeText.t('play.code'));
+document.getElementById('reset-x').setAttribute('aria-label',ArcadeText.t('picker.close'));
 function say(msg, err) { log.textContent = msg; log.className = err ? "err" : ""; }
-window.addEventListener("error", e => say("Error: " + e.message + (e.lineno ? "  (line " + e.lineno + ")" : ""), true));
+window.addEventListener("error", e => say(ArcadeText.t(e.lineno?'play.line':'play.error',{line:e.lineno,message:e.message}), true));
 
 function run() {
   try { localStorage.setItem(KEY, code.value); } catch (_) {}
   Forkade.stop();                              // stop whatever is running
   Forkade.registry.length = 0;                 // forget the previous version
   try { new Function(code.value)(); }
-  catch (e) { say("Your code has an error: " + e.message, true); return; }
+  catch (e) { say(ArcadeText.t('play.error',{message:e.message}), true); return; }
   const g = Forkade.registry[Forkade.registry.length - 1];
-  if (!g) { say("Nothing registered. Your code needs a Forkade.register(id, info, GameClass) call.", true); return; }
-  say("Running “" + g.meta.title + "” — hold R to rewind, P to pause, ENTER to restart after game over.");
+  if (!g) { say(ArcadeText.t('play.missing',{call:'Forkade.register(id, info, GameClass)'}), true); return; }
+  say(ArcadeText.t('play.running',{title:g.meta.title}));
   canvas.focus();
   Forkade.play(g.id);
 }
@@ -193,13 +194,13 @@ code.addEventListener("keydown", e => {
 });
 code.addEventListener("keyup", e => e.stopPropagation());
 let saveFailed=false;
-function saveDraft(){try{localStorage.setItem(KEY,code.value);saveFailed=false;document.getElementById('draft-status').textContent='Saved ✓ — private, only on this device';}catch(_){saveFailed=true;document.getElementById('draft-status').textContent='Could not save on this device. Download your code before leaving.';}}
+function saveDraft(){try{localStorage.setItem(KEY,code.value);saveFailed=false;document.getElementById('draft-status').textContent=ArcadeText.t('play.saved');}catch(_){saveFailed=true;document.getElementById('draft-status').textContent=ArcadeText.t('play.failed');}}
 code.addEventListener('input',saveDraft);addEventListener('beforeunload',e=>{if(saveFailed){e.preventDefault();e.returnValue='';}});
 const resetDialog=document.getElementById('reset-confirm'),undo=document.getElementById('undo-reset');
 undo.hidden=!localStorage.getItem(KEY+'-undo');
 document.getElementById('keep-editing').onclick=()=>resetDialog.close();document.getElementById('reset-x').onclick=()=>resetDialog.close();resetDialog.onclick=e=>{if(e.target===resetDialog){const r=resetDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)resetDialog.close();}};
-document.getElementById('confirm-reset').onclick=()=>{try{localStorage.setItem(KEY+'-undo',code.value);}catch(_){}code.value=TEMPLATE;saveDraft();undo.hidden=false;resetDialog.close();say('Starter restored. Undo is available.');};
-undo.onclick=()=>{const previous=localStorage.getItem(KEY+'-undo');if(previous!=null){code.value=previous;saveDraft();localStorage.removeItem(KEY+'-undo');undo.hidden=true;say('Your previous code is restored.');}};
+document.getElementById('confirm-reset').onclick=()=>{try{localStorage.setItem(KEY+'-undo',code.value);}catch(_){}code.value=TEMPLATE;saveDraft();undo.hidden=false;resetDialog.close();say(ArcadeText.t('play.starter'));};
+undo.onclick=()=>{const previous=localStorage.getItem(KEY+'-undo');if(previous!=null){code.value=previous;saveDraft();localStorage.removeItem(KEY+'-undo');undo.hidden=true;say(ArcadeText.t('play.previous'));}};
 document.getElementById("reset").addEventListener("click", () => {
   resetDialog.showModal();document.getElementById("keep-editing").focus();
 });
@@ -209,7 +210,7 @@ document.getElementById("download").addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([code.value], { type: "text/javascript" }));
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  say("Downloaded " + name + ". Next: press ⇧ Submit to FORKADE to add it to the arcade.");
+  say(ArcadeText.t('play.downloaded',{name}));
 });
 </script>
 <footer><div data-world-row=""></div></footer></body>

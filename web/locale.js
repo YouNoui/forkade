@@ -45,7 +45,7 @@
   // The parser constructs each label from its message key. Never read or rewrite page text.
   customElements.define('arcade-label', class extends HTMLElement {
     connectedCallback() {
-      if(!this.firstChild) this.append(ui.t(this.getAttribute('msg')));
+      if(!this.firstChild) this.append(ui.t(this.getAttribute('msg'),{base:'Forkade.GameBase',snapshot:'snapshot()'}));
     }
   });
 })(globalThis);
