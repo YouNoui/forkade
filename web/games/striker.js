@@ -13,7 +13,7 @@
       const I = this.input;
       if (this.state !== "play") { if (I.pressed.Enter) this.reset(); return; }
       this.elapsed+=dt;this.power=Math.max(0,this.power-dt);this.invuln=Math.max(0,this.invuln-dt);
-      if(this.elapsed>=this.nextBoss){this.nextBoss+=120;this.foes.push({x:this.W/2,y:-60,hp:800,sp:28,sway:1,fire:2,kind:3,hit:0});this.juice?.hit(this.W/2,140,'Tempest carrier',true);}
+      if(this.elapsed>=this.nextBoss){this.nextBoss+=120;this.foes.push({x:this.W/2,y:-60,hp:800,sp:28,sway:1,fire:2,kind:3,hit:0});this.juice?.hit(this.W/2,140,NE.gameLabel('carrier'),true);}
       const dx = (I.right() ? 1 : 0) - (I.left() ? 1 : 0);
       const dy = (I.down() ? 1 : 0) - (I.up() ? 1 : 0);
       this.px = Math.max(16, Math.min(this.W - 16, this.px + dx * 360 * dt));
@@ -48,18 +48,18 @@
           f.hp -= 20;f.hit=.1; b.y = -99; this.particles.emit(f.x, f.y, P.amber, { n: 5, speed: 3 });
         }
       for (const f of this.foes) if (f.hp <= 0) {
-        const points=f.kind===3?300:20;this.score+=points;this.kills++;this.juice?.hit(f.x,f.y,'+'+points,f.kind===3);if(this.kills%5===0&&this.drops.length<6)this.drops.push({x:f.x,y:f.y,life:10});if(this.kills%10===0){this.score+=100;this.juice?.hit(this.W/2,140,'10 SHIPS +100',true);}if(f.kind===3){this.hp=Math.min(3,this.hp+1);this.invuln=5;}this.shake.add(3); NE.sfx.explode(); this.particles.emit(f.x, f.y, P.magenta, { n: 16, speed: 4 });
+        const points=f.kind===3?300:20;this.score+=points;this.kills++;this.juice?.hit(f.x,f.y,'+'+points,f.kind===3);if(this.kills%5===0&&this.drops.length<6)this.drops.push({x:f.x,y:f.y,life:10});if(this.kills%10===0){this.score+=100;this.juice?.hit(this.W/2,140,NE.gameLabel('ships',10)+' +100',true);}if(f.kind===3){this.hp=Math.min(3,this.hp+1);this.invuln=5;}this.shake.add(3); NE.sfx.explode(); this.particles.emit(f.x, f.y, P.magenta, { n: 16, speed: 4 });
       }
       let nf=0;for(const f of this.foes)if(f.hp>0&&f.y<this.H+30)this.foes[nf++]=f;this.foes.length=nf;
-      for(const d of this.drops){d.y+=55*dt;d.life-=dt;if(Math.hypot(d.x-this.px,d.y-this.py)<30){d.life=0;this.power=8;this.juice?.hit(d.x,d.y,'SPREAD SHOT · 8s',true);NE.sfx.pickup();}}let nd=0;for(const d of this.drops)if(d.life>0&&d.y<this.H+30)this.drops[nd++]=d;this.drops.length=nd;
+      for(const d of this.drops){d.y+=55*dt;d.life-=dt;if(Math.hypot(d.x-this.px,d.y-this.py)<30){d.life=0;this.power=8;this.juice?.hit(d.x,d.y,NE.gameLabel('spread',8),true);NE.sfx.pickup();}}let nd=0;for(const d of this.drops)if(d.life>0&&d.y<this.H+30)this.drops[nd++]=d;this.drops.length=nd;
       let hit = false;
       for (const b of this.ebullets)
         if (Math.abs(b.x - this.px) < 14 && Math.abs(b.y - this.py) < 14) { hit = true; b.y = 9999; break; }
-      for(const b of this.ebullets){const d=Math.hypot(b.x-this.px,b.y-this.py);if(!b.grazed&&d>20&&d<36){b.grazed=true;this.grazes++;this.score+=5;this.juice?.hit(this.px,this.py-35,'Graze +5');if(!NE.settings.reduceMotion)this.juice.slow=.12;}}
+      for(const b of this.ebullets){const d=Math.hypot(b.x-this.px,b.y-this.py);if(!b.grazed&&d>20&&d<36){b.grazed=true;this.grazes++;this.score+=5;this.juice?.hit(this.px,this.py-35,NE.gameLabel('graze'));if(!NE.settings.reduceMotion)this.juice.slow=.12;}}
       if (!hit) for (const f of this.foes)
         if (Math.abs(f.x - this.px) < 22 && Math.abs(f.y - this.py) < 22) { hit = true; f.hp = 0; break; }
       if (hit && this.invuln<=0) {
-        this.invuln=1;this.juice?.hit(this.px,this.py,"HIT",true,true);
+        this.invuln=1;this.juice?.hit(this.px,this.py,NE.gameLabel('hit'),true,true);
         this.hp -= 1; this.shake.add(10); NE.sfx.hit(); this.particles.emit(this.px, this.py, P.red, { n: 20, speed: 5 });
         if (this.hp <= 0) this.state = "over";
       }
@@ -83,12 +83,12 @@
       for(const d of this.drops){this.world?.glow(ctx,d.x,d.y,35);ctx.fillStyle=P.lime;ctx.beginPath();ctx.moveTo(d.x,d.y-15);ctx.lineTo(d.x+15,d.y);ctx.lineTo(d.x,d.y+15);ctx.lineTo(d.x-15,d.y);ctx.closePath();ctx.fill();NE.text(ctx,'3',d.x,d.y-10,{size:18,align:'center',color:P.bg,glow:false});}
       const x=this.px,y=this.py;this.world?.glow(ctx,x,y,90);ctx.save();ctx.translate(x,y);const lean=NE.settings.reduceMotion?0:((this.input.right()?1:0)-(this.input.left()?1:0))*.12;ctx.rotate(lean);ctx.fillStyle='#95fff1';ctx.beginPath();ctx.moveTo(0,-34);ctx.lineTo(-10,-6);ctx.lineTo(-33,15);ctx.lineTo(-28,24);ctx.lineTo(-8,15);ctx.lineTo(0,22);ctx.lineTo(8,15);ctx.lineTo(28,24);ctx.lineTo(33,15);ctx.lineTo(10,-6);ctx.closePath();ctx.fill();ctx.fillStyle='#157a91';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(-6,12);ctx.lineTo(6,12);ctx.closePath();ctx.fill();NE.drawEcho(ctx,0,2,12,P.cyan,1,this.elapsed);ctx.restore();
       if(this.invuln>0){ctx.strokeStyle='#d2fff3';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,38,0,NE.TAU);ctx.stroke();}
-      NE.text(ctx,this.score+'',20,16,{size:36});NE.text(ctx,'Next 10: '+(this.kills%10)+'/10 · +100',20,60,{size:17,color:'#c0e4ef',glow:false});for(let i=0;i<this.hp;i++)NE.text(ctx,'◆',this.W-26-i*26,20,{size:24,color:P.lime,glow:false});if(this.power>0)NE.text(ctx,'Spread '+Math.ceil(this.power)+'s',this.W-20,80,{size:18,align:'right',color:P.lime,glow:false});
-      if(this.state==='over'){NE.banner(ctx,this.W,this.H,'Flight complete',this.kills+' ships · '+this.grazes+' grazes · combo '+(this.juice?.best||0));const best=NE.scores.get(this.id);NE.text(ctx,best>this.score?(best-this.score)+' points to your best':'Your best flight',this.W/2,this.H/2+130,{size:18,align:'center',glow:false});}
+      NE.text(ctx,NE.number(this.score),20,16,{size:36});NE.text(ctx,NE.gameLabel('ships',(this.kills%10)+'/10')+' · +100',20,60,{size:17,color:'#c0e4ef',glow:false});for(let i=0;i<this.hp;i++)NE.text(ctx,'◆',this.W-26-i*26,20,{size:24,color:P.lime,glow:false});if(this.power>0)NE.text(ctx,NE.gameLabel('spread',Math.ceil(this.power)),this.W-20,80,{size:18,align:'right',color:P.lime,glow:false});
+      if(this.state==='over'){NE.banner(ctx,this.W,this.H,NE.gameLabel('hop.done'),[NE.gameLabel('ships',this.kills),NE.gameLabel('grazes',this.grazes),NE.gameLabel('best',this.juice?.best??0)].join(' · '));const best=NE.scores.get(this.id);NE.text(ctx,best>this.score?NE.gameLabel('hop.gap',best-this.score):NE.gameLabel('hop.flight'),this.W/2,this.H/2+130,{size:18,align:'center',glow:false});}
     }
   }
   NE.register("striker",
-    { polished:true,scene:"clouds",world:["#071624","#163a4b","#9dffcf"],music:{root:196,tempo:148,wave:"sawtooth"},hint:"Drag to fly + fire · or arrows + space", title: "Sky Striker", genre: "Airplane shmup", color: P.lime,
+    { polished:true,scene:"clouds",world:["#071624","#163a4b","#9dffcf"],music:{root:196,tempo:148,wave:"sawtooth"},hint:NE.gameLabel('fire'), title: "Sky Striker", genre: "Airplane shmup", color: P.lime,
       desc: "Surf luminous storm clouds, graze danger and catch spread-shot cells. Bring down the Tempest Carrier — or rewind your last mistake." },
     Striker);
 })();

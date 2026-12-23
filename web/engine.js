@@ -158,7 +158,7 @@
     ctx.textAlign = align; ctx.textBaseline = "top"; ctx.fillStyle = color;
     if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 10; }
     const width=ctx.canvas?.width;
-    const max=align==='center'?2*Math.min(x,width-x):align==='right'?x:width-x;
+    const max=align==='center'?2*Math.min(x,width-x)-24:align==='right'?x:width-x;
     if(max>0) ctx.fillText(s,x,y,max); else ctx.fillText(s,x,y);
     ctx.restore();
   }
@@ -194,7 +194,7 @@
       return null;
     }
     overlay(ctx, w, h) {
-      bar(ctx, 16, h - 26, 150, 12, this.energy, palette.violet, "REWIND");
+      bar(ctx, 16, h - 26, 150, 12, this.energy, palette.violet, ui?.t("sky.rewind"));
       if (this.active && !settings.reduceMotion) {
         ctx.save(); ctx.fillStyle = "rgba(160,123,255,0.16)"; ctx.fillRect(0, 0, w, h);
         ctx.strokeStyle = "rgba(255,255,255,0.12)";
@@ -771,6 +771,7 @@
   }
 
   global.Forkade = {
+    gameLabel: (key,n) => ui?.t(key.includes('.') ? key : 'game.'+key,{n}) ?? '',
     hud, number, rewardLine, palette, ECHO_COLOR, rand, rng, seed, settings, symbol, TAU, policy: global.ForkadePolicy,
     glowRect, glowCircle, glowLine, drawEcho, fillBg, text, bar, banner,
     World, Juice, Particles, Shake, Stars, Rewind, Input, GameBase, sfx, scores, rewards, board, stats, gifts, machine, assist, assistMode, bonus, experiment,

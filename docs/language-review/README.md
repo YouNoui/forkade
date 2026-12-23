@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 701 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 775 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -122,6 +122,21 @@ Used the local unlocked game with synthetic end-of-round scores. Checked physica
 |ar|[game](ar-hop.png)|[pause](ar-pause.png)|[score](ar-score.png)|
 |ja|[game](ja-hop.png)|[pause](ja-pause.png)|[score](ja-score.png)|
 |th|[game](th-hop.png)|[pause](th-pause.png)|[score](th-score.png)|
+
+## Arcade play and round results at 390px
+
+Local sample rounds with a simulated score for the results screen.
+
+Game | German | Arabic | Japanese | Thai
+---|---|---|---|---
+glass | [play](de-glass-run.png) [result](de-glass-end.png) | [play](ar-glass-run.png) [result](ar-glass-end.png) | [play](ja-glass-run.png) [result](ja-glass-end.png) | [play](th-glass-run.png) [result](th-glass-end.png)
+drift | [play](de-drift-run.png) [result](de-drift-end.png) | [play](ar-drift-run.png) [result](ar-drift-end.png) | [play](ja-drift-run.png) [result](ja-drift-end.png) | [play](th-drift-run.png) [result](th-drift-end.png)
+trail | [play](de-trail-run.png) [result](de-trail-end.png) | [play](ar-trail-run.png) [result](ar-trail-end.png) | [play](ja-trail-run.png) [result](ja-trail-end.png) | [play](th-trail-run.png) [result](th-trail-end.png)
+striker | [play](de-striker-run.png) [result](de-striker-end.png) | [play](ar-striker-run.png) [result](ar-striker-end.png) | [play](ja-striker-run.png) [result](ja-striker-end.png) | [play](th-striker-run.png) [result](th-striker-end.png)
+swarm | [play](de-swarm-run.png) [result](de-swarm-end.png) | [play](ar-swarm-run.png) [result](ar-swarm-end.png) | [play](ja-swarm-run.png) [result](ja-swarm-end.png) | [play](th-swarm-run.png) [result](th-swarm-end.png)
+match | [play](de-match-run.png) [result](de-match-end.png) | [play](ar-match-run.png) [result](ar-match-end.png) | [play](ja-match-run.png) [result](ja-match-end.png) | [play](th-match-run.png) [result](th-match-end.png)
+wrecker | [play](de-wrecker-run.png) [result](de-wrecker-end.png) | [play](ar-wrecker-run.png) [result](ar-wrecker-end.png) | [play](ja-wrecker-run.png) [result](ja-wrecker-end.png) | [play](th-wrecker-run.png) [result](th-wrecker-end.png)
+prism | [play](de-prism-run.png) [result](de-prism-end.png) | [play](ar-prism-run.png) [result](ar-prism-end.png) | [play](ja-prism-run.png) [result](ja-prism-end.png) | [play](th-prism-run.png) [result](th-prism-end.png)
 
 ## Remaining
 

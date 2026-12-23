@@ -27,7 +27,7 @@
       this.dropT = 0; this.settleT = 0; this.settling = false; this.state = "play";
     }
     makeTiles(){this.tiles=COLORS.map(color=>{const c=document.createElement('canvas');c.width=c.height=this.cell;const x=c.getContext('2d'),r=this.cell*.42,m=this.cell/2,g=x.createRadialGradient(m-r*.3,m-r*.4,1,m,m,r);g.addColorStop(0,'#fff');g.addColorStop(.35,color);g.addColorStop(1,'#24213c');x.fillStyle=g;x.beginPath();x.arc(m,m,r,0,NE.TAU);x.fill();x.strokeStyle=color;x.lineWidth=1.5;x.stroke();return c;});this.board=document.createElement('canvas');this.board.width=COLS*this.cell;this.board.height=ROWS*this.cell;const c=this.board.getContext('2d');c.fillStyle='rgba(10,8,30,.78)';c.fillRect(0,0,this.board.width,this.board.height);c.strokeStyle='rgba(160,123,255,.16)';for(let x=1;x<COLS;x++){c.beginPath();c.moveTo(x*this.cell,0);c.lineTo(x*this.cell,this.board.height);c.stroke();}}
-    addClear(n){this.cleared+=n;this.level=1+Math.floor(this.cleared/60);if(this.cleared>=24&&!this.clearGoal){this.clearGoal=true;this.score+=200;this.juice?.hit(this.W/2,80,'24 ORBS +200',true);}}
+    addClear(n){this.cleared+=n;this.level=1+Math.floor(this.cleared/60);if(this.cleared>=24&&!this.clearGoal){this.clearGoal=true;this.score+=200;this.juice?.hit(this.W/2,80,NE.gameLabel('orbs',24)+' +200',true);}}
     makePiece() {
       const shape = SHAPES[(NE.rng() * SHAPES.length) | 0];
       // each cell gets its own colour - two colours max per shard keeps it readable
@@ -57,7 +57,7 @@
         const x = this.pxi + cx, y = this.pyi + cy;
         if (y >= 0) this.grid[y][x] = c;
       }
-      this.pieces++;if(this.pieces%5===0){let count=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=this.pxi+dx,y=this.pyi+dy;if(x>=0&&x<COLS&&y>=0&&y<ROWS&&this.grid[y][x]){this.particles.emit(this.ox+(x+.5)*this.cell,this.oy+(y+.5)*this.cell,COLORS[this.grid[y][x]-1],{n:6,speed:4});this.grid[y][x]=0;count++;}}this.score+=count*15;this.addClear(count);this.juice?.hit(this.ox+(this.pxi+.5)*this.cell,this.oy+(this.pyi+.5)*this.cell,'Pulse +'+count*15,true);NE.sfx.explode();}
+      this.pieces++;if(this.pieces%5===0){let count=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=this.pxi+dx,y=this.pyi+dy;if(x>=0&&x<COLS&&y>=0&&y<ROWS&&this.grid[y][x]){this.particles.emit(this.ox+(x+.5)*this.cell,this.oy+(y+.5)*this.cell,COLORS[this.grid[y][x]-1],{n:6,speed:4});this.grid[y][x]=0;count++;}}this.score+=count*15;this.addClear(count);this.juice?.hit(this.ox+(this.pxi+.5)*this.cell,this.oy+(this.pyi+.5)*this.cell,NE.gameLabel('pulse','+'+NE.number(count*15)),true);NE.sfx.explode();}
       NE.sfx.bounce(); this.chain = 0;
       this.settling = true; this.settleT = 0;   // resolve gravity / bursts step by step
     }
@@ -86,7 +86,7 @@
         if (group.length >= 4) group.forEach(g => kill.add(g));
       }
       if (!kill.size) return false;
-      this.chain++;this.bestChain=Math.max(this.bestChain,this.chain);this.juice?.hit(this.W/2,90,'BURST ×'+this.chain,this.chain>1);
+      this.chain++;this.bestChain=Math.max(this.bestChain,this.chain);this.juice?.hit(this.W/2,90,NE.gameLabel('burst',this.chain),this.chain>1);
       for (const k of kill) {
         const x = k % COLS, y = (k / COLS) | 0;
         this.particles.emit(this.ox + x * this.cell + this.cell / 2, this.oy + y * this.cell + this.cell / 2,
@@ -160,14 +160,14 @@
           this.orb(ctx, gx + (this.pxi + cx) * this.cell + this.cell / 2, gy + (this.pyi + cy) * this.cell + this.cell / 2, COLORS[c - 1]);
       }
       const portrait=this.H>this.W,hx=gx+COLS*this.cell+36;
-      if(portrait){NE.text(ctx,String(this.score)+' score',20,18,{size:30});NE.text(ctx,'Level '+this.level,this.W-20,22,{size:20,align:'right',color:P.dim});NE.text(ctx,'Burst '+this.cleared,20,64,{size:18,color:P.cyan});NE.text(ctx,(this.pieces+1)%5===0?'Pulse ready':'Pulse '+this.pieces%5+'/5',this.W-20,64,{size:18,align:'right',color:P.amber});NE.text(ctx,'Next',40,770,{size:16,color:P.dim});for(const[cx,cy,c]of this.next)this.orb(ctx,150+cx*24,785+cy*24,COLORS[c-1],10);NE.text(ctx,this.clearGoal?'24 orbs ✓':`Goal ${this.cleared}/24`,this.W-30,775,{size:17,color:P.lime,align:'right'});NE.text(ctx,'Move · turn · drop',this.W/2,850,{size:16,color:P.dim,align:'center'});}
-      else{NE.text(ctx,'Score',hx,gy+4,{size:14,color:P.dim});NE.text(ctx,String(this.score),hx,gy+22,{size:30});NE.text(ctx,'Burst '+this.cleared,hx,gy+85,{size:20,color:P.cyan});NE.text(ctx,'Level '+this.level,hx,gy+130,{size:20,color:P.dim});NE.text(ctx,'Best chain '+this.bestChain,hx,gy+175,{size:17,color:P.amber});NE.text(ctx,'Next',hx,gy+220,{size:14,color:P.dim});for(const[cx,cy,c]of this.next)this.orb(ctx,hx+20+cx*24,gy+260+cy*24,COLORS[c-1],10);NE.text(ctx,(this.pieces+1)%5===0?'Pulse ready':'Pulse '+this.pieces%5+'/5',hx,gy+320,{size:17,color:P.amber});NE.text(ctx,this.clearGoal?'24 orbs ✓':`Goal ${this.cleared}/24`,hx,gy+350,{size:17,color:P.lime});NE.drawEcho(ctx,hx+50,gy+405,16,P.cyan,1,this.t);NE.text(ctx,'←→ move · ↑ turn · ↓ soft · SPACE drop',this.W/2,this.H-22,{size:13,color:P.dim,align:'center'});}
+      if(portrait){NE.text(ctx,NE.gameLabel('hud.scoreOnly',this.score),20,18,{size:30});NE.text(ctx,NE.gameLabel('hud.level',this.level),this.W-20,22,{size:20,align:'right',color:P.dim});NE.text(ctx,NE.gameLabel('orbs',this.cleared),20,64,{size:18,color:P.cyan});NE.text(ctx,(this.pieces+1)%5===0?NE.gameLabel('ready'):NE.gameLabel('pulse',this.pieces%5+'/5'),this.W-20,64,{size:18,align:'right',color:P.amber});NE.text(ctx,NE.gameLabel('upcoming'),40,770,{size:16,color:P.dim});for(const[cx,cy,c]of this.next)this.orb(ctx,150+cx*24,785+cy*24,COLORS[c-1],10);NE.text(ctx,this.clearGoal?NE.gameLabel('orbs','24 ✓'):NE.gameLabel('orbs',this.cleared+'/24'),this.W-30,775,{size:17,color:P.lime,align:'right'});if(!this.hint)NE.text(ctx,NE.gameLabel('drop'),this.W/2,850,{size:16,color:P.dim,align:'center'});}
+      else{NE.text(ctx,NE.gameLabel('score'),hx,gy+4,{size:14,color:P.dim});NE.text(ctx,NE.number(this.score),hx,gy+22,{size:30});NE.text(ctx,NE.gameLabel('orbs',this.cleared),hx,gy+85,{size:20,color:P.cyan});NE.text(ctx,NE.gameLabel('hud.level',this.level),hx,gy+130,{size:20,color:P.dim});NE.text(ctx,NE.gameLabel('chain',this.bestChain),hx,gy+175,{size:17,color:P.amber});NE.text(ctx,NE.gameLabel('upcoming'),hx,gy+220,{size:14,color:P.dim});for(const[cx,cy,c]of this.next)this.orb(ctx,hx+20+cx*24,gy+260+cy*24,COLORS[c-1],10);NE.text(ctx,(this.pieces+1)%5===0?NE.gameLabel('ready'):NE.gameLabel('pulse',this.pieces%5+'/5'),hx,gy+320,{size:17,color:P.amber});NE.text(ctx,this.clearGoal?NE.gameLabel('orbs','24 ✓'):NE.gameLabel('orbs',this.cleared+'/24'),hx,gy+350,{size:17,color:P.lime});NE.drawEcho(ctx,hx+50,gy+405,16,P.cyan,1,this.t);NE.text(ctx,NE.gameLabel('rotate'),this.W/2,this.H-22,{size:13,color:P.dim,align:'center'});}
       if (this.state === "over")
-        NE.banner(ctx, this.W, this.H, "Well overflowed", `score ${this.score} · ${this.cleared} orbs · best chain ${this.bestChain} · tap to retry`);
+        NE.banner(ctx, this.W, this.H, NE.gameLabel('full'), [NE.gameLabel('hud.scoreOnly',this.score),NE.gameLabel('orbs',this.cleared),NE.gameLabel('chain',this.bestChain),NE.gameLabel('hud.retry')].join(' · '));
     }
   }
   NE.register("prism",
-    { polished:true,world:["#19152d","#33264b","#b7a6e2"],scene:"reactor",music:{root:233.08,tempo:92,wave:"triangle"},hint:"Move · turn · drop shards",title: "Prism Stacks", genre: "Colour-burst stacker", color: P.lime,
+    { polished:true,world:["#19152d","#33264b","#b7a6e2"],scene:"reactor",music:{root:233.08,tempo:92,wave:"triangle"},hint:NE.gameLabel('drop'),title: "Prism Stacks", genre: "Colour-burst stacker", color: P.lime,
       desc: "Drop shards, fill a row or touch 4 of a colour to burst. Loose orbs fall and chain. Bad drop? Rewind." },
     Prism);
 })();
