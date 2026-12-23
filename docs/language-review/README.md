@@ -2,7 +2,7 @@
 
 Keep this draft open. The launcher, player menu, settings, first Sky Hop lesson and Marblepot game-time controls use keyed copy. Browser preferences are loaded before controls are created. No player content is scanned. The generated static JS bundle includes every locale for offline play.
 
-The first pass covers 421 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
+The first pass covers 500 messages per language. The missing-key, RTL and plural tests in tests/world.test.cjs passed. Chrome captures below use synthetic local preferences and a simulated game-time gate at 390 × 844. The nickname input retained the literal value Home.
 
 [Language picker](picker.png) · [Review table](high-care.md)
 
@@ -52,6 +52,10 @@ The local fixture contains a duplicate skin, a 25-core refund and a guaranteed s
 
 - Sky Hop start · [Arabic](ar-sky-start.png) · [German](de-sky-start.png)
 - Assist offer · [Arabic](ar-assist.png) · [German](de-assist.png)
+
+## Gift codes and updates
+
+390px [Arabic](ar-redeem.png) and [German](de-redeem.png) gift receipts. Tested local fixtures for a mixed gift, redeemed receipt, invalid code, exhausted code, timeout on attempts (429) and expiry in German, Arabic, Japanese and Thai. All gift requests were intercepted. No real codes were redeemed. The version date uses the selected locale.
 
 ## Remaining
 

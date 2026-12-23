@@ -27,7 +27,18 @@
     }
     const picker = Object.fromEntries(Object.entries(packs).map(([c,pack])=>
       [c,Object.keys(pack).filter(k=>k.startsWith('picker.')).map(k=>pack[k])]));
-    return {code,lang,dir,t,number,cores,picker};
+    function cosmetic(id) {
+      const key='cosmetic.'+id.replace(':','.');
+      if(Object.hasOwn(messages,key)) return t(key);
+      if(Object.hasOwn(root.ForkadePromoCatalog?.skins||{},id)) return t('locker.'+id);
+      return id;
+    }
+    function gift(reward) {
+      const items=[...(reward.skins||[]),...(reward.parts||[])].map(cosmetic);
+      if(reward.cores) items.unshift('+'+cores('count',reward.cores));
+      return new Intl.ListFormat(lang).format(items);
+    }
+    return {code,lang,dir,t,number,cores,picker,cosmetic,gift};
   }
   if(typeof document==='undefined') {
     module.exports={create,language};

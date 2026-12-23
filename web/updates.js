@@ -1,10 +1,12 @@
 /* Version-aware update recovery. No cookies, no telemetry. */
 (()=>{'use strict';
- const version='v77',updated='18 Dec';window.ForkadeVersion={version,updated};
- const label=document.createElement('p');label.id='app-version';label.className='hint';label.textContent='Version '+version+' · updated '+updated;document.querySelector('#settings .sheet')?.append(label);
+ const version='v79';
+ const updated=new Intl.DateTimeFormat(ArcadeText.lang,{month:'short',day:'numeric',numberingSystem:'latn',timeZone:'Asia/Singapore'}).format(Date.UTC(2026,11,23));
+ window.ForkadeVersion={version,updated};
+ const label=document.createElement('p');label.id='app-version';label.className='hint';label.textContent=ArcadeText.t('release.version',{version,date:updated});document.querySelector('#settings .sheet')?.append(label);
  if(location.protocol==='file:'||!('serviceWorker'in navigator))return;
  let reg,pending=false,reloading=false;const hadController=!!navigator.serviceWorker.controller;
- const bar=document.createElement('button');bar.id='update-bar';bar.hidden=true;bar.textContent='New version — tap to update';document.body.append(bar);
+ const bar=document.createElement('button');bar.id='update-bar';bar.hidden=true;bar.textContent=ArcadeText.t('release.update');document.body.append(bar);
  const midRound=()=>document.body.classList.contains('playing');
  function reload(){if(reloading)return;reloading=true;location.reload();}
  function offer(){pending=true;if(!midRound())reload();else bar.hidden=false;}
