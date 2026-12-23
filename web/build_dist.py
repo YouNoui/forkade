@@ -14,9 +14,15 @@ html = html.replace('src="icons/icon-192.png"', 'src="data:image/png;base64,' + 
 html = html.replace('</head>', '<link rel="icon" href="data:image/png;base64,' + icon + '"></head>', 1)
 html = html.replace('if ("serviceWorker" in navigator)', 'if (false /* single-file build */)')
 
+# The picker needs the finished menu. Inline it last, since inline defer is ignored.
+html = html.replace('<link href="/world.css" rel="stylesheet">',
+                    '<style>' + (here / 'world.css').read_text(encoding='utf-8') + '</style>')
+html = html.replace('<script src="/world.js" defer></script>', '')
+html = html.replace('</body>', '<script>window.ForkadeOffline=true;</script><script src="world.js"></script></body>', 1)
+
 # inline <script src="..."></script>
 def inline(m):
-    return "<script>\n" + (here / m.group(1)).read_text(encoding="utf-8") + "\n</script>"
+    return "<script>\n" + (here / m.group(1).lstrip("/")).read_text(encoding="utf-8") + "\n</script>"
 html = re.sub(r'<script src="([^"]+)"></script>', inline, html)
 
 # Keep the hero poster offline; the optional loop is not loaded in file:// copies.

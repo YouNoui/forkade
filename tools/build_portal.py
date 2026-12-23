@@ -93,9 +93,9 @@ def build(output):
     policy = "default-src 'none'; script-src 'wasm-unsafe-eval' " + ' '.join(sorted(hashes(html) | embedded_hashes)) + "; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
     html = once(html, '<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + policy + '">')
     # A bundled, read-only fair-play page retains the local gift/machine odds.
-    fair = read(WEB / 'fair.html')
+    fair = read(WEB / 'fair.html').replace('<script src="/world.js" defer></script>', '')
     def fair_script(match):
-        name=match.group(1)
+        name=match.group(1).lstrip("/")
         code=engine if name=='engine.js' else settings if name=='settings.js' else read(WEB/name)
         return '<script>'+code+'</script>'
     fair = re.sub(r'<script src="([^"]+)"></script>', fair_script, fair)

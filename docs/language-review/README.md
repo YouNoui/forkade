@@ -89,6 +89,12 @@ Sample scores only. Confirmed all-time empty results and daily outage handling, 
 |ja|[ranks](ja-ranks.png)|[report](ja-report.png)|[forget](ja-forget.png)|
 |th|[ranks](th-ranks.png)|[report](th-report.png)|[forget](th-forget.png)|
 
+## Offline download
+
+Opened the generated single file in offline Chrome at 390px and changed the language twice through the picker. Confirmed German LTR and Arabic RTL after reload. The collection portal also packaged locally.
+
+- download/forkade.html · [Arabic](ar-download.png) · [German](de-download.png)
+
 ## Remaining
 
 Inventory the remaining game interfaces and standalone downloads, rules, rewards and other pages. Translate remaining screens as complete sets before marking this PR ready. Keep legal bodies in English with the localized notice.

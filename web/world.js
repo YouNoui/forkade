@@ -361,7 +361,7 @@
       }
     }
     mount();
-    offer();
+    if (location.protocol !== "file:" && !window.ForkadeOffline) offer();
   }
   start();
 })();
