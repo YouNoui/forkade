@@ -39,8 +39,23 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
 #tab-stats .card i{display:grid;place-items:center;font-style:normal;width:36px;height:36px;background:#ffffff15;border-radius:10px;margin-bottom:8px}
 #tab-stats .card small{display:block;color:#c5bed3;margin-top:6px;font-size:12px}
 #count-time{margin:14px 0;font-size:14px}
+#tab-stats .card i{background:#82caff26;color:#90d8ff}
+#tab-stats .card:nth-child(3n+2) i{background:#cba5ff26;color:#dcbaff}
+#tab-stats .card:nth-child(3n) i{background:#7cfed926;color:#82ffda}
+#tab-stats i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style><link rel="stylesheet" href="/ui.css">
-</head><body><main>
+</head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <path id="stat-eye" d="M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/>
+  <path id="stat-bars" d="M4 20V10m8 10V4m8 16v-6"/>
+  <path id="stat-play" d="M6 4v16l14-8Z"/>
+  <path id="stat-pad" d="M7 6h10q3 0 4 6l1 5q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-5q1-6 4-6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/>
+  <path id="stat-calendar" d="M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4m-8 8h2"/>
+  <path id="stat-week" d="M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4m-8 8h.1m4 0h.1m4 0h.1"/>
+  <path id="stat-trend" d="m3 18 6-7 4 4 8-10m-7 0h7v7"/>
+  <path id="stat-flag" d="M5 21V4q4-3 8 0t8 0v10q-4 3-8 0t-8 0"/>
+  <path id="stat-cup" d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/>
+</defs></svg>
+<main>
 <h1>FORKADE admin</h1>
 <div class="sub">Younes Noui · hello@iamynoui.com · Owner only</div><a href="/">← Arcade</a>
 <div class="row">
@@ -52,10 +67,10 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
   <div id="count-time" role="status"></div>
   <div class="cards" id="period-counts"></div>
   <div class="cards">
-    <div class="card"><i aria-hidden="true">👀</i><b id="c-visits">0</b><span>visits · usage counts enabled</span></div>
-    <div class="card"><i aria-hidden="true">📊</i><b id="c-visitors">0</b><span>approximate daily visitors added together</span></div>
-    <div class="card"><i aria-hidden="true">🕹️</i><b id="c-plays">0</b><span>games started · usage counts enabled</span></div>
-    <div class="card"><i aria-hidden="true">🎮</i><b id="c-players">0</b><span>distinct ranked devices · all time</span></div>
+    <div class="card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#stat-eye"/></svg></i><b id="c-visits">0</b><span>visits · usage counts enabled</span></div>
+    <div class="card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#stat-bars"/></svg></i><b id="c-visitors">0</b><span>approximate daily visitors added together</span></div>
+    <div class="card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#stat-play"/></svg></i><b id="c-plays">0</b><span>games started · usage counts enabled</span></div>
+    <div class="card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#stat-pad"/></svg></i><b id="c-players">0</b><span>distinct ranked devices · all time</span></div>
   </div>
   <details><summary>Ranked scores by game</summary>
     <p>Only the best score per device is kept on each board. Daily, 7-day and 30-day submission totals are unavailable.</p>
