@@ -90,7 +90,35 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/guidelines",
+      "destination": "/guidelines.html"
+    },
+    {
+      "source": "/fair",
+      "destination": "/fair.html"
+    },
+    {
+      "source": "/delete",
+      "destination": "/delete.html"
+    },
+    {
+      "source": "/playground",
+      "destination": "/playground.html"
+    },
+    {
       "source": "/r/coop/:code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/r/:code",
       "destination": "/index.html"
     },
     {
@@ -163,6 +191,36 @@
     {
       "source": "/stats",
       "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/download/fair.html",
+      "destination": "/fair.html",
+      "permanent": false
+    },
+    {
+      "source": "/download/privacy.html",
+      "destination": "/privacy.html",
+      "permanent": false
+    },
+    {
+      "source": "/download/terms.html",
+      "destination": "/terms.html",
+      "permanent": false
+    },
+    {
+      "source": "/download/guidelines.html",
+      "destination": "/guidelines.html",
+      "permanent": false
+    },
+    {
+      "source": "/download/delete.html",
+      "destination": "/delete.html",
+      "permanent": false
+    },
+    {
+      "source": "/download/download/forkade.html",
+      "destination": "/download/forkade.html",
       "permanent": false
     }
   ]
