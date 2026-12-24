@@ -1225,5 +1225,8 @@
   "play.retry": "Default playable Playground example and restart after collision — retry",
   "play.rain": "Default playable Playground example and restart after collision — rain",
   "admin.email": "Owner sign-in. email",
+  "admin.emailError": "Owner email field error",
+  "admin.keyError": "Owner password field error",
+  "admin.otpError": "Owner authenticator field error",
   "admin.otp": "Owner sign-in. otp"
 }

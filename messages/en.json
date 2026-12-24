@@ -1225,5 +1225,8 @@
   "play.retry": "Score: {n} · Enter to retry",
   "play.rain": "Dodge the neon rain. Got hit? Rewind.",
   "admin.email": "Email",
+  "admin.emailError": "Check your email address.",
+  "admin.keyError": "Enter your password.",
+  "admin.otpError": "Enter the current six-digit authenticator code.",
   "admin.otp": "Authenticator code"
 }

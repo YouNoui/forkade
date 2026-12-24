@@ -47,6 +47,9 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
 #credentials label{display:grid;gap:6px;min-width:0}
 #credentials input{width:100%;min-width:0;min-height:48px;font-size:16px}
 #msg{overflow-wrap:anywhere}
+  .field-error{font-size:14px;color:#ffd84d;line-height:1.35}
+  .field-error:empty{display:none}
+  #credentials input[aria-invalid=true]{border-color:#ffd84d}
 </style><link rel="stylesheet" href="/ui.css">
 <link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
   <path id="stat-eye" d="M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/>
@@ -64,9 +67,9 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
 <div class="sub">Younes Noui · hello@iamynoui.com · <arcade-label msg="admin.owner"></arcade-label></div><a href="/"><arcade-label msg="docs.back"></arcade-label></a>
 <div class="row">
   <div id="credentials">
-    <label><arcade-label msg="admin.email"></arcade-label><input id="email" dir="ltr" type="email" autocomplete="username"></label>
-    <label><arcade-label msg="admin.key"></arcade-label><input id="key" dir="ltr" type="password" autocomplete="current-password"></label>
-    <label><arcade-label msg="admin.otp"></arcade-label><input id="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+    <label><arcade-label msg="admin.email"></arcade-label><input id="email" required aria-describedby="email-error" dir="ltr" type="email" autocomplete="username"><span role="alert" class="field-error" id="email-error"></span></label>
+    <label><arcade-label msg="admin.key"></arcade-label><input id="key" required aria-describedby="key-error" dir="ltr" type="password" autocomplete="current-password"><span role="alert" class="field-error" id="key-error"></span></label>
+    <label><arcade-label msg="admin.otp"></arcade-label><input id="otp" required aria-describedby="otp-error" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><span role="alert" class="field-error" id="otp-error"></span></label>
   </div>
   <select id="days"><option value="7"></option><option value="30" selected></option><option value="90"></option></select>
   <button class="btn btn-pop" id="go"><arcade-label msg="admin.unlock"></arcade-label></button><button class="btn" id="lock" hidden><arcade-label msg="admin.lock"></arcade-label></button> <span id="msg" role="status"></span>
@@ -116,7 +119,21 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
   try { sessionStorage.removeItem("forkade-stats-key"); } catch (_) {}
   try{localStorage.removeItem('forkade-stats-key');}catch(_){}
   async function bounded(url,options={}){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),7000);try{return await fetch(url,{...options,signal:ctl.signal});}catch(e){throw Error(e.name==='AbortError'?adminText('timeout'):adminText('connection'));}finally{clearTimeout(timer);}}
+  const signInFields=['email','key','otp'];
+  function feedback(id,message=''){
+    $(id+'-error').textContent=message;
+    $(id).setAttribute('aria-invalid',String(!!message));
+  }
+  for(const id of signInFields)$(id).addEventListener('input',()=>feedback(id));
+  function validateLogin(){
+    const invalid=[!$('email').validity.valid,!$('key').value,!/^[0-9]{6}$/.test($('otp').value)];
+    signInFields.forEach((id,i)=>feedback(id,invalid[i]?adminText(id+'Error'):''));
+    if(!invalid.includes(true))return true;
+    $(signInFields[invalid.indexOf(true)]).focus();
+    return false;
+  }
   async function load() {
+    if(!sessionToken&&!validateLogin())return;
     const epoch=adminEpoch;
     $("msg").textContent = adminText('waiting');$("go").disabled=true;if(!$("out").hidden)$("go").textContent=adminText('refreshing');$("out").setAttribute("aria-busy","true");
     try {
@@ -128,7 +145,12 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
         $('key').value='';$('otp').value='';
         const data=await reply.json();
         if(epoch!==adminEpoch)return;
-        if(!reply.ok||!data.token)throw Error(adminText('enter'));
+        if(reply.status===401){
+          for(const id of signInFields)feedback(id,adminText(id+'Error'));
+          $('key').focus();
+          throw Error(adminText('enter'));
+        }
+        if(!reply.ok||!data.token)throw Error(adminText('failed'));
         sessionToken=data.token;
         $('credentials').hidden=true;$('lock').hidden=false;
         expiry=setTimeout(()=>$('lock').click(),data.expiresIn*1000);

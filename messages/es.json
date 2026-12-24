@@ -1225,5 +1225,8 @@
   "play.retry": "Puntos: {n} · Intro para reintentar",
   "play.rain": "Esquiva la lluvia de neón. ¿Te mojó? Rebobina.",
   "admin.email": "Correo electrónico",
+  "admin.emailError": "Comprueba tu correo electrónico.",
+  "admin.keyError": "Introduce tu contraseña.",
+  "admin.otpError": "Introduce el código actual de seis dígitos de tu aplicación.",
   "admin.otp": "Código de autenticación"
 }

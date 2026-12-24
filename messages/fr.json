@@ -1225,5 +1225,8 @@
   "play.retry": "Score : {n} · Entrée pour réessayer",
   "play.rain": "Évite la pluie néon. Touché ? Rembobine.",
   "admin.email": "Adresse e-mail",
+  "admin.emailError": "Vérifiez votre adresse e-mail.",
+  "admin.keyError": "Saisissez votre mot de passe.",
+  "admin.otpError": "Saisissez le code à six chiffres de votre application.",
   "admin.otp": "Code de l’application d’authentification"
 }

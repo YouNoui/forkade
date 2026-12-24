@@ -1225,5 +1225,8 @@
   "play.retry": "Điểm: {n} · Enter để thử lại",
   "play.rain": "Né mưa neon. Trúng rồi à? Tua lại.",
   "admin.email": "Email",
+  "admin.emailError": "Kiểm tra địa chỉ email.",
+  "admin.keyError": "Nhập mật khẩu.",
+  "admin.otpError": "Nhập mã gồm 6 chữ số hiện tại trong ứng dụng xác thực.",
   "admin.otp": "Mã từ ứng dụng xác thực"
 }

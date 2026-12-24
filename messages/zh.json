@@ -1225,5 +1225,8 @@
   "play.retry": "得分：{n} · 按回车重试",
   "play.rain": "躲开霓虹雨。淋湿了？回溯吧。",
   "admin.email": "电子邮箱",
+  "admin.emailError": "请检查邮箱地址。",
+  "admin.keyError": "请输入密码。",
+  "admin.otpError": "请输入身份验证器当前的六位验证码。",
   "admin.otp": "身份验证器验证码"
 }

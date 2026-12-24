@@ -1225,5 +1225,8 @@
   "play.retry": "Skor: {n} · Enter untuk mencoba lagi",
   "play.rain": "Hindari hujan neon. Kena? Mundur.",
   "admin.email": "Email",
+  "admin.emailError": "Periksa alamat email Anda.",
+  "admin.keyError": "Masukkan kata sandi.",
+  "admin.otpError": "Masukkan kode enam digit terbaru dari aplikasi autentikator.",
   "admin.otp": "Kode aplikasi autentikator"
 }

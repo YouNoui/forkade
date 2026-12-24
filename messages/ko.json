@@ -1225,5 +1225,8 @@
   "play.retry": "점수: {n} · Enter로 재도전",
   "play.rain": "네온 비를 피하세요. 맞으면 되감으세요.",
   "admin.email": "이메일",
+  "admin.emailError": "이메일 주소를 확인하세요.",
+  "admin.keyError": "비밀번호를 입력하세요.",
+  "admin.otpError": "인증 앱에 표시된 현재 6자리 코드를 입력하세요.",
   "admin.otp": "인증 앱 코드"
 }

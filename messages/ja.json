@@ -1225,5 +1225,8 @@
   "play.retry": "スコア：{n} · Enterで再挑戦",
   "play.rain": "ネオンの雨をよけよう。当たったら巻き戻して。",
   "admin.email": "メールアドレス",
+  "admin.emailError": "メールアドレスを確認してください。",
+  "admin.keyError": "パスワードを入力してください。",
+  "admin.otpError": "認証アプリの現在の6桁のコードを入力してください。",
   "admin.otp": "認証アプリのコード"
 }

@@ -1225,5 +1225,8 @@
   "play.retry": "Punti: {n} · Invio per riprovare",
   "play.rain": "Schiva la pioggia al neon. Ti ha colpito? Riavvolgi.",
   "admin.email": "Email",
+  "admin.emailError": "Controlla il tuo indirizzo email.",
+  "admin.keyError": "Inserisci la password.",
+  "admin.otpError": "Inserisci il codice attuale di sei cifre dell’app.",
   "admin.otp": "Codice dell’app di autenticazione"
 }
