@@ -1,6 +1,7 @@
 {
   "name": "forkade",
   "private": true,
+  "license": "AGPL-3.0-only",
   "scripts": {
     "build": "node scripts/messages.cjs",
     "test": "node --test tests/*.test.cjs scripts/search-discovery.test.mjs",

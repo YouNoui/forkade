@@ -3,6 +3,7 @@
 Inlines engine + all game scripts, and inlines the 3D page so it runs from
 one file (three.js is inlined, so 3D works offline too)."""
 import re, json, pathlib, base64
+from html import escape
 
 here = pathlib.Path(__file__).parent
 html = (here / "index.html").read_text(encoding="utf-8").replace('<base href="/">', "")
@@ -42,6 +43,13 @@ for game, variable in [("echo3d", "__ECHO3D_HTML__"), ("rampage", "__RAMPAGE_HTM
 
 # the one-file build has no playground.html beside it: link the live one
 html = html.replace('"playground.html"', '"https://playforkade.com/playground.html"')
+
+# Keep the notices available in the source of the standalone download.
+notices = "\n\n".join(
+    (here.parent / name).read_text(encoding="utf-8")
+    for name in ("LICENSE", "LICENSE-MIT-prior", "THIRD_PARTY_NOTICES")
+)
+html = html.replace("</body>", '<template id="forkade-licences"><pre>' + escape(notices) + '</pre></template>\n</body>', 1)
 
 # One canonical offline bundle: the exact file served by the Download button.
 out = here / "download" / "forkade.html"

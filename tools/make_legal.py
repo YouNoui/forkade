@@ -4,6 +4,7 @@ Same standard as Breekit: plain language, operator + UEN, DPO, PDPA baseline, ve
 Edit the copy here, bump VERSION/UPDATED, run:  python tools/make_legal.py"""
 import html, pathlib
 VERSION, UPDATED = "2026-12-09-v14", "9 Dec 2026"
+TERMS_VERSION, TERMS_UPDATED = "2026-12-24-v15", "24 Dec 2026"
 EMAIL = "hello@iamynoui.com"
 OP = "Forkade (playforkade.com) is operated by IAMYNOUI, a sole proprietorship registered in Singapore (UEN 53535234D)."
 DOCS = {
@@ -11,7 +12,7 @@ DOCS = {
   f"These terms cover your use of Forkade, the free open-source neon arcade. {OP} By playing you agree to them.", [
   ("What Forkade is", "Forkade is a collection of browser games. Sky Hop is free for everyone; the other games open during Marblepot game time (see below). Forkade has no accounts, no purchases and no ads. Cores, badges, Echo skins, ranks and streaks are game rewards only: they have no money value, cannot be bought, sold or exchanged, and are stored on your own device, so clearing your browser data removes them."),
   ("Marblepot game time", "Sky Hop is free for everyone. The other games on playforkade.com open while a Marblepot game timer is running, which needs a Marblepot family plan or trial. Marblepot (marblepot.com, also run by IAMYNOUI) keeps the timer; Forkade locks when it ends. Forkade itself sells nothing and asks children for no payment. Copies of the open-source code run elsewhere are not limited this way."),
-  ("Open source", "Forkade's code is released under the MIT License. When you submit a game (for example through the Playground and GitHub), you confirm you made it or have the right to share it, and you agree it is published under the MIT License. We may accept, change or decline any submission."),
+  ("Open source", "New Forkade code is released under the GNU Affero General Public License version 3 only (AGPL-3.0-only). Earlier versions through commit 29965da remain under the MIT License. Third-party materials keep their own licences. When you submit a game, you confirm you have the right to share it and agree to license your new code under AGPL-3.0-only. We may accept, change or decline any submission."),
   ("Rankings", "Posting to the global rankings is optional. You choose a nickname and post a score; nothing is posted automatically. Daily challenges use the same seed and layout for everyone, resetting at Singapore midnight. Daily boards expire three days after that date starts. Weekly boards reset every week and there are no cash prizes. Ranked runs require a single-use token bound to a server-issued seed; impossibly fast scores are rejected and scores over ten times a previous best are held for owner review. Pending scores expire after three days. Local daily cores are awarded once, with a top-10 bonus claimable after the day ends. We may remove any score or nickname that looks cheated, automated or breaks the Community rules."),
   ("Rumble and Forge", "Rumble daily runs use the Singapore date and can be posted with a preset nickname. Sharing a replay is optional. Forge runs use custom presets and do not award ranked scores, badges or cores. You can publish five Forge configurations a day; published codes expire after 90 days and can be hidden after reports. All 48 original Rumble avatar choices remain free. Echo Road XP, hero mastery, difficulty unlocks and earned cosmetics stay on your device. The fixed unlock requirements are listed on Fair play. Normal Assist is unranked; Hard and Insane have separate boards. Weekly Nightmare uses the same Singapore-week seed for everyone. No purchases."),
   ("Fair use", "Don't cheat or post edited scores, don't automate or flood the rankings or stats endpoints, don't try to break, overload or reverse-engineer the service in a way that harms it or other players, and don't use Forkade for anything illegal."),
@@ -120,8 +121,9 @@ DELETE_JS = """<script>
 </script>"""
 root = pathlib.Path(__file__).resolve().parent.parent / "web"
 for name, (eyebrow, title, intro, secs) in DOCS.items():
+    version, updated = (TERMS_VERSION, TERMS_UPDATED) if name == "terms" else (VERSION, UPDATED)
     body = "\n".join(f"<h2>{html.escape(t)}</h2>\n<p>{x}</p>" for t, x in secs)
-    (root / f"{name}.html").write_text(TPL.format(title=title, eyebrow=eyebrow, version=VERSION, updated=UPDATED,
+    (root / f"{name}.html").write_text(TPL.format(title=title, eyebrow=eyebrow, version=version, updated=updated,
         intro=intro, sections=body, email=EMAIL,
         extra=DELETE_EXTRA if name == "delete" else "", script=DELETE_JS if name == "delete" else ""), encoding="utf-8")
     print("wrote", name + ".html")

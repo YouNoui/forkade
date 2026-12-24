@@ -101,7 +101,7 @@ shows up on the grid automatically — with the shared neon look **and the rewin
 mechanic already working**, because the engine rewinds anything `snapshot()`
 returns.
 
-MIT licensed — do whatever you like.
+New Forkade code uses [AGPL-3.0-only](../LICENSE). Earlier versions remain [MIT](../LICENSE-MIT-prior).
 ```
 
 ## Upgrade systems

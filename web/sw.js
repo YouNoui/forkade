@@ -1,6 +1,6 @@
 /* FORKADE service worker - caches everything so it runs offline once installed.
    Bump CACHE when you change files to push an update to installed users. */
-const CACHE = "forkade-v81";
+const CACHE = "forkade-v82";
 const ASSETS = [
   "./",
   "./index.html", "./arcade-messages.js", "./locale.js", "./world.js", "./world.css",

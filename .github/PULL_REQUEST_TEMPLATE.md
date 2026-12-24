@@ -6,7 +6,7 @@ List the commands, browser sizes, web/offline builds tested, and any limitations
 
 ## Game checklist (from CONTRIBUTING.md)
 
-- [ ] Original name, art, characters, piece set and layouts; MIT-compatible rights and retained notices.
+- [ ] Original name, art, characters, piece set and layouts; AGPL-3.0-only compatible rights and retained notices.
 - [ ] One file in `web/games/`, extends `Forkade.GameBase`, implements `reset`, `step`, `render`, `snapshot`, `restore`, and registers a unique ID (document the standalone iframe integration for 3D games).
 - [ ] Snapshots restore every gameplay value; rewind works without duplicating rewards.
 - [ ] Uses ECHO and shared palette/drawing helpers; touch and keyboard controls work.

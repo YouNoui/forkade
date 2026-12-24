@@ -12,6 +12,10 @@ SOURCE = pathlib.Path(__file__).with_name('portal')
 HIDDEN = '#open-ranks,#ranks,#pb-name,#pb-post,#pb-share,#pb-percent,#daily-claim,#installbar,#ios-install,#install,#dlbox,#hero-build,.card.make,.legal,#settings .nick'
 RUMBLE_HIDDEN = '#coop-bar,#post-panel,#ghost-status,#rumble-top10,#online-msg,#friends-open,label:has(#ghost-mode)'
 
+def licence_text():
+    return (read(ROOT / 'LICENSE') + '\n\n' + read(ROOT / 'LICENSE-MIT-prior')).encode()
+
+
 def read(path):
     return pathlib.Path(path).read_text(encoding='utf-8')
 
@@ -111,7 +115,7 @@ def build(output):
     fair = fair.replace('<body>', '<body><a class="btn" href="index.html"><arcade-label msg="fair.return"></arcade-label></a>')
     fair_policy="default-src 'none'; script-src 'wasm-unsafe-eval' "+' '.join(sorted(hashes(fair)))+policy[policy.index('; style-src'):]
     fair=once(fair,'<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+fair_policy+'"><link rel="icon" href="data:,">')
-    files = {'index.html':html.encode(), 'fair.html':fair.encode(), 'LICENSE.txt':read(ROOT/'LICENSE').encode(), 'THIRD_PARTY_NOTICES.txt':read(ROOT/'THIRD_PARTY_NOTICES').encode()}
+    files = {'index.html':html.encode(), 'fair.html':fair.encode(), 'LICENSE.txt':licence_text(), 'THIRD_PARTY_NOTICES.txt':read(ROOT/'THIRD_PARTY_NOTICES').encode()}
     for p in sorted((ROOT/'licenses').rglob('*')):
         if p.is_file():
             files['licenses/'+p.relative_to(ROOT/'licenses').as_posix()] = read(p).encode()
@@ -155,7 +159,7 @@ def build_skyhop(output):
         html = once(html, '/* '+marker+' */', code)
     policy = "default-src 'none'; script-src " + ' '.join(sorted(hashes(html))) + "; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     html = once(html, '<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'">')
-    files = {'index.html':html.encode(), 'LICENSE.txt':read(ROOT/'LICENSE').encode()}
+    files = {'index.html':html.encode(), 'LICENSE.txt':licence_text()}
     total = sum(map(len, files.values()))
     if total > 50_000_000 or len(files)>1500:
         raise ValueError('Basic Launch limits exceeded')
