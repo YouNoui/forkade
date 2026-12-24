@@ -1225,5 +1225,8 @@
   "play.retry": "Punkte: {n} · Eingabe für neuen Versuch",
   "play.rain": "Weiche dem Neonregen aus. Getroffen? Spule zurück.",
   "admin.email": "E-Mail",
+  "admin.emailError": "Prüfe deine E-Mail-Adresse.",
+  "admin.keyError": "Gib dein Passwort ein.",
+  "admin.otpError": "Gib den aktuellen sechsstelligen Code aus deiner App ein.",
   "admin.otp": "Authenticator-Code"
 }

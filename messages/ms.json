@@ -1225,5 +1225,8 @@
   "play.retry": "Skor: {n} · Enter untuk cuba lagi",
   "play.rain": "Elak hujan neon. Terkena? Undur.",
   "admin.email": "E-mel",
+  "admin.emailError": "Semak alamat e-mel anda.",
+  "admin.keyError": "Masukkan kata laluan.",
+  "admin.otpError": "Masukkan kod enam digit terkini daripada aplikasi pengesah.",
   "admin.otp": "Kod aplikasi pengesah"
 }

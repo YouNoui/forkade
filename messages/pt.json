@@ -1225,5 +1225,8 @@
   "play.retry": "Pontos: {n} · Enter para tentar de novo",
   "play.rain": "Desvie da chuva neon. Molhou? Volte.",
   "admin.email": "E-mail",
+  "admin.emailError": "Verifique o seu e-mail.",
+  "admin.keyError": "Introduza a palavra-passe.",
+  "admin.otpError": "Introduza o código atual de seis dígitos da aplicação.",
   "admin.otp": "Código do autenticador"
 }

@@ -1227,6 +1227,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Score: {n} · Enter to retry",
     "play.rain": "Dodge the neon rain. Got hit? Rewind.",
     "admin.email": "Email",
+    "admin.emailError": "Check your email address.",
+    "admin.keyError": "Enter your password.",
+    "admin.otpError": "Enter the current six-digit authenticator code.",
     "admin.otp": "Authenticator code"
   },
   "ms": {
@@ -2456,6 +2459,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Skor: {n} · Enter untuk cuba lagi",
     "play.rain": "Elak hujan neon. Terkena? Undur.",
     "admin.email": "E-mel",
+    "admin.emailError": "Semak alamat e-mel anda.",
+    "admin.keyError": "Masukkan kata laluan.",
+    "admin.otpError": "Masukkan kod enam digit terkini daripada aplikasi pengesah.",
     "admin.otp": "Kod aplikasi pengesah"
   },
   "id": {
@@ -3685,6 +3691,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Skor: {n} · Enter untuk mencoba lagi",
     "play.rain": "Hindari hujan neon. Kena? Mundur.",
     "admin.email": "Email",
+    "admin.emailError": "Periksa alamat email Anda.",
+    "admin.keyError": "Masukkan kata sandi.",
+    "admin.otpError": "Masukkan kode enam digit terbaru dari aplikasi autentikator.",
     "admin.otp": "Kode aplikasi autentikator"
   },
   "zh": {
@@ -4914,6 +4923,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "得分：{n} · 按回车重试",
     "play.rain": "躲开霓虹雨。淋湿了？回溯吧。",
     "admin.email": "电子邮箱",
+    "admin.emailError": "请检查邮箱地址。",
+    "admin.keyError": "请输入密码。",
+    "admin.otpError": "请输入身份验证器当前的六位验证码。",
     "admin.otp": "身份验证器验证码"
   },
   "ja": {
@@ -6143,6 +6155,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "スコア：{n} · Enterで再挑戦",
     "play.rain": "ネオンの雨をよけよう。当たったら巻き戻して。",
     "admin.email": "メールアドレス",
+    "admin.emailError": "メールアドレスを確認してください。",
+    "admin.keyError": "パスワードを入力してください。",
+    "admin.otpError": "認証アプリの現在の6桁のコードを入力してください。",
     "admin.otp": "認証アプリのコード"
   },
   "ko": {
@@ -7372,6 +7387,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "점수: {n} · Enter로 재도전",
     "play.rain": "네온 비를 피하세요. 맞으면 되감으세요.",
     "admin.email": "이메일",
+    "admin.emailError": "이메일 주소를 확인하세요.",
+    "admin.keyError": "비밀번호를 입력하세요.",
+    "admin.otpError": "인증 앱에 표시된 현재 6자리 코드를 입력하세요.",
     "admin.otp": "인증 앱 코드"
   },
   "th": {
@@ -8601,6 +8619,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "คะแนน: {n} · Enter เพื่อลองใหม่",
     "play.rain": "หลบฝนนีออน โดนฝนเหรอ ย้อนเวลาเลย",
     "admin.email": "อีเมล",
+    "admin.emailError": "ตรวจสอบอีเมลของคุณ",
+    "admin.keyError": "ป้อนรหัสผ่าน",
+    "admin.otpError": "ป้อนรหัส 6 หลักปัจจุบันจากแอปยืนยันตัวตน",
     "admin.otp": "รหัสจากแอปยืนยันตัวตน"
   },
   "vi": {
@@ -9830,6 +9851,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Điểm: {n} · Enter để thử lại",
     "play.rain": "Né mưa neon. Trúng rồi à? Tua lại.",
     "admin.email": "Email",
+    "admin.emailError": "Kiểm tra địa chỉ email.",
+    "admin.keyError": "Nhập mật khẩu.",
+    "admin.otpError": "Nhập mã gồm 6 chữ số hiện tại trong ứng dụng xác thực.",
     "admin.otp": "Mã từ ứng dụng xác thực"
   },
   "ar": {
@@ -11059,6 +11083,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "النقاط: {n} · Enter للمحاولة مجددًا",
     "play.rain": "تفادَ مطر النيون. أصابك؟ ارجع بالوقت.",
     "admin.email": "البريد الإلكتروني",
+    "admin.emailError": "تحقّق من عنوان بريدك الإلكتروني.",
+    "admin.keyError": "أدخل كلمة المرور.",
+    "admin.otpError": "أدخل الرمز الحالي المكوّن من 6 أرقام من تطبيق المصادقة.",
     "admin.otp": "رمز تطبيق المصادقة"
   },
   "fr": {
@@ -12288,6 +12315,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Score : {n} · Entrée pour réessayer",
     "play.rain": "Évite la pluie néon. Touché ? Rembobine.",
     "admin.email": "Adresse e-mail",
+    "admin.emailError": "Vérifiez votre adresse e-mail.",
+    "admin.keyError": "Saisissez votre mot de passe.",
+    "admin.otpError": "Saisissez le code à six chiffres de votre application.",
     "admin.otp": "Code de l’application d’authentification"
   },
   "de": {
@@ -13517,6 +13547,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Punkte: {n} · Eingabe für neuen Versuch",
     "play.rain": "Weiche dem Neonregen aus. Getroffen? Spule zurück.",
     "admin.email": "E-Mail",
+    "admin.emailError": "Prüfe deine E-Mail-Adresse.",
+    "admin.keyError": "Gib dein Passwort ein.",
+    "admin.otpError": "Gib den aktuellen sechsstelligen Code aus deiner App ein.",
     "admin.otp": "Authenticator-Code"
   },
   "es": {
@@ -14746,6 +14779,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Puntos: {n} · Intro para reintentar",
     "play.rain": "Esquiva la lluvia de neón. ¿Te mojó? Rebobina.",
     "admin.email": "Correo electrónico",
+    "admin.emailError": "Comprueba tu correo electrónico.",
+    "admin.keyError": "Introduce tu contraseña.",
+    "admin.otpError": "Introduce el código actual de seis dígitos de tu aplicación.",
     "admin.otp": "Código de autenticación"
   },
   "pt": {
@@ -15975,6 +16011,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Pontos: {n} · Enter para tentar de novo",
     "play.rain": "Desvie da chuva neon. Molhou? Volte.",
     "admin.email": "E-mail",
+    "admin.emailError": "Verifique o seu e-mail.",
+    "admin.keyError": "Introduza a palavra-passe.",
+    "admin.otpError": "Introduza o código atual de seis dígitos da aplicação.",
     "admin.otp": "Código do autenticador"
   },
   "it": {
@@ -17204,6 +17243,9 @@ globalThis.ArcadeMessages = {
     "play.retry": "Punti: {n} · Invio per riprovare",
     "play.rain": "Schiva la pioggia al neon. Ti ha colpito? Riavvolgi.",
     "admin.email": "Email",
+    "admin.emailError": "Controlla il tuo indirizzo email.",
+    "admin.keyError": "Inserisci la password.",
+    "admin.otpError": "Inserisci il codice attuale di sei cifre dell’app.",
     "admin.otp": "Codice dell’app di autenticazione"
   }
 };
