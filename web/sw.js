@@ -1,6 +1,6 @@
 /* FORKADE service worker - caches everything so it runs offline once installed.
    Bump CACHE when you change files to push an update to installed users. */
-const CACHE = "forkade-v80";
+const CACHE = "forkade-v81";
 const ASSETS = [
   "./",
   "./index.html", "./arcade-messages.js", "./locale.js", "./world.js", "./world.css",
@@ -60,7 +60,12 @@ self.addEventListener("fetch", e => {
   if (code) {
     e.respondWith(new Promise(resolve => {
       let done = false;
-      const fallback = () => caches.match(e.request).then(hit => hit || (e.request.mode === "navigate" ? caches.match("./index.html") : null));
+      // A slow or offline legal link should use its precached document, never the launcher.
+      const page = /^\/(terms|privacy|guidelines|fair|delete|playground)(?:\.html)?$/.exec(u.pathname);
+      const fallback = () => caches.match(e.request).then(hit => {
+        if (hit || e.request.mode !== "navigate") return hit;
+        return caches.match(page ? "./" + page[1] + ".html" : "./index.html");
+      });
       const timer = setTimeout(() => { if (!done) fallback().then(r => { if (r && !done) { done = true; resolve(r); } }); }, 3000);
       fetch(e.request, { cache: "no-cache" }).then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {}); }
