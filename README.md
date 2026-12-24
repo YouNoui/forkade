@@ -5,7 +5,21 @@ Open-source neon arcade. Play it, rewind it, fork it.
 Play at **https://playforkade.com**. ECHO RUMBLE 2 beta leads thirteen classic games:
 eleven Canvas games plus ECHO 3D and RAMPAGE 3D. All games support rewind; the
 single-file download works offline. The Playground lets contributors build games
-with the same engine. MIT licensed, with credited CC0 art and retained third-party licences.
+with the same engine.
+
+## Licence
+
+New Forkade code is licensed under the [GNU Affero General Public License,
+version 3 only](LICENSE) (`AGPL-3.0-only`). This includes new contributions
+and changes to existing files.
+
+Earlier versions through [`29965da`](https://github.com/YouNoui/forkade/commit/29965da20c60f297a19b2bb0577f2939d15467b9)
+remain available under the [original MIT licence](LICENSE-MIT-prior).
+The MIT grant for that earlier code remains in effect.
+
+Third-party libraries and assets retain their own terms, including the
+[three.js MIT licence](licenses/three-MIT.txt) and the KayKit CC0 models.
+See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) and [licenses/](licenses/).
 
 ## ECHO RUMBLE 2
 
@@ -146,4 +160,4 @@ contains the six games. Keep this edition when cleaning the browser build.
 Build original games in the [Playground](https://playforkade.com/playground.html),
 then follow [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 Use the GitHub bug, idea or game-submission templates. Contributions must preserve
-local-first play, opt-in posting and MIT-compatible licensing.
+local-first play, opt-in posting and AGPL-3.0-only compatibility and third-party notices.

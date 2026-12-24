@@ -1,6 +1,9 @@
 # Add your game to FORKADE
 
-FORKADE is open source (MIT). Anyone can build a game and send it in.
+FORKADE is open source. Anyone can build a game and send it in.
+By submitting new code, you agree to license your contribution under
+[AGPL-3.0-only](LICENSE). Keep the [prior MIT notice](LICENSE-MIT-prior)
+and the original notices for third-party code and assets.
 
 ## The quick way: the Playground
 1. Open **https://playforkade.com/playground.html**

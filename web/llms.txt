@@ -2,7 +2,7 @@
 
 ECHO RUMBLE beta and thirteen classic browser games, rewind controls and a Playground game builder.
 
-For browser-game players and people who want to remix games. Thirteen games include ECHO 3D, RAMPAGE 3D, Tower Wrecker, Glass City and Demolition Chain. Rewind controls, offline play and optional nickname rankings are available. Free to play; MIT-licensed source is on GitHub. Interface language: English.
+For browser-game players and people who want to remix games. Thirteen games include ECHO 3D, RAMPAGE 3D, Tower Wrecker, Glass City and Demolition Chain. Rewind controls, offline play and optional nickname rankings are available. Free to play. New code on GitHub uses AGPL-3.0-only. Earlier versions remain MIT. Interface language: English.
 
 Publisher: IAMYNOUI, Singapore.
 

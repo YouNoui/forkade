@@ -23,7 +23,7 @@ body:
     attributes:
       label: Game checklist
       options:
-        - label: I made this or have permission to release it under MIT.
+        - label: I have the right to submit this code and agree to license it under AGPL-3.0-only.
           required: true
         - label: Original name, art, characters, pieces and layouts; no copied brands.
           required: true
