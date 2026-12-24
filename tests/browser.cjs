@@ -28,7 +28,7 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    // casual rounds only fetch an anonymous round token: game (+ daily flag), never a player id, name or score
    for(const r of sent){assert.ok(r.url.includes('/api/leaderboard'),'only round tokens: '+r.url);const b=JSON.parse(r.body||'{}');
     assert.equal(b.action,'start');assert.ok(!('pid' in b)&&!('name' in b)&&!('score' in b),'round token is anonymous: '+r.body);}
-   await require('./navigation.cjs').more(page);await page.getByRole('button',{name:'Settings',exact:true}).first().click();
+   await require('./navigation.cjs').more(page);await require('./navigation.cjs').item(page,'settings','sound');
    await page.locator('[data-setting=colourBlind]').check();await page.locator('[data-setting=reduceMotion]').check();await page.locator('[data-setting=mute]').check();
    await page.locator('[data-setting=volume]').fill('0.25');await page.getByRole('button',{name:'Close settings'}).click();await page.reload();
    assert.deepEqual(await page.evaluate(()=>[Forkade.settings.colourBlind,Forkade.settings.reduceMotion,Forkade.settings.mute,Forkade.settings.volume]),[true,true,true,0.25]);
@@ -156,11 +156,11 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    await card.click();await pg.waitForTimeout(400);await pg.locator('#back').click();await pg.waitForTimeout(600);s1=await st();assert.ok(!s1.on&&s1.path==='/','on-screen Back goes back the same way');
    await pg.goto(base+'/?game=prism');await pg.waitForFunction(()=>document.getElementById('stage').classList.contains('on'));console.log("Back navigation");await pg.goBack({waitUntil:"commit",timeout:5000});console.log("Back committed");await pg.waitForTimeout(600);
    s1=await st();assert.ok(!s1.on&&s1.path==='/','a deep link still has the arcade behind it');
-   await require('./navigation.cjs').more(pg);await pg.locator('#open-locker').click();await pg.waitForTimeout(300);
+   await require('./navigation.cjs').more(pg);await require('./navigation.cjs').item(pg,'rewards','locker');await pg.waitForTimeout(300);
    assert.ok(await pg.evaluate(()=>!!document.querySelector('#locker .sheet').style.getPropertyValue('--ox')),'sheet grows from its button');
    await ctx.close(); }
   console.log('play-first entry and saved settings');
-  {const pg=await browser.newPage({viewport:{width:390,height:844}});await pg.goto(base);await pg.locator('#sr-board').waitFor();assert.equal(await pg.locator('#proof').isVisible(),false);await pg.locator('#sr-exit').click();await require('./navigation.cjs').more(pg);await pg.getByRole('button',{name:'Settings',exact:true}).first().click();await pg.locator('[data-setting=colourBlind]').click();assert.match(await pg.locator('#settings .saved.on').innerText(),/Saved/);await pg.keyboard.press('Escape');await pg.reload();assert.ok(await pg.locator('#pf-continue').isVisible());await pg.close();}
+  {const pg=await browser.newPage({viewport:{width:390,height:844}});await pg.goto(base);await pg.locator('#sr-board').waitFor();assert.equal(await pg.locator('#proof').isVisible(),false);await pg.locator('#sr-exit').click();await require('./navigation.cjs').more(pg);await require('./navigation.cjs').item(pg,'settings','sound');await pg.locator('[data-setting=colourBlind]').click();assert.match(await pg.locator('#settings .saved.on').innerText(),/Saved/);await pg.keyboard.press('Escape');await pg.reload();assert.ok(await pg.locator('#pf-continue').isVisible());await pg.close();}
   console.log('install bar (playbook section 11)');
   // install bar (playbook section 11): iPhone Safari sheet, Chrome prompt, 3-day snooze, hidden in games and when installed
   for(const [name,ua,size] of [['iphone','Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',{width:390,height:844}],['chrome','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',{width:1280,height:900}]]){
@@ -169,7 +169,7 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
    if(name==='chrome'){assert.equal(await shown(),false,'no bar before beforeinstallprompt');
     await pg.evaluate(()=>{const e=new Event('beforeinstallprompt');window.__p=0;e.prompt=()=>{window.__p++;};e.userChoice=Promise.resolve({outcome:'dismissed'});dispatchEvent(e);});}
    assert.equal(await shown(),false,'install is behind Menu, never a first-play interruption');
-   await require('./navigation.cjs').more(pg);await pg.locator('#install').click();
+   await require('./navigation.cjs').more(pg);await require('./navigation.cjs').item(pg,'settings','install');
    if(name==='iphone'){assert.ok(await pg.locator('#dlbox').isVisible(),'install instructions stay visible in More');assert.match(await pg.locator('#dlmsg').innerText(),/Add to Home Screen/);}
    else assert.equal(await pg.evaluate(()=>window.__p),1,'Install calls prompt()');
    await ctx.close();

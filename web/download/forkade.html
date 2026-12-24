@@ -514,7 +514,7 @@
   #gt-pill{position:fixed;bottom:max(var(--s1),env(safe-area-inset-bottom));right:var(--s2);z-index:250;min-height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--pop);color:var(--pop-ink);display:flex;align-items:center;font:700 var(--t-sm) ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
   #gt-warn{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s4);z-index:250;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--pop);border-radius:var(--r-lg);padding:var(--s4)}#gt-warn p{margin:0}
   body.gt-locked .card[data-game]:not([data-game="skyhop"]){opacity:.72}body.gt-locked .card[data-game]:not([data-game="skyhop"])::after{content:var(--game-lock-label);display:block;margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
-  body.mp-session #pb-name,body.mp-session #pb-post,body.mp-session #pb-share,body.mp-session #open-ranks,body.mp-session #settings .nick{display:none!important}
+  body.mp-session #pb-name,body.mp-session #pb-post,body.mp-session #pb-share,body.mp-session #open-ranks,body.mp-session [data-item=ranks],body.mp-session [data-item=nick],body.mp-session #settings .nick{display:none!important}
   /* Play first: one clear action, with the full arcade a step away. */
   #pf-home[hidden],#pf-home [hidden],#skyhop-route [hidden],#pf-toast[hidden]{display:none!important}
   body.play-first .wrap>.head,body.play-first .closing,body.play-first .closing-band,body.play-first #installbar{display:none!important}
@@ -806,6 +806,43 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   @media(prefers-reduced-motion:reduce){
     body:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card):active{transform:none}
   }
+
+  /* Shared menu and its sub-screens */
+  #pf-more-menu {z-index:4000; padding:12px;align-items:center}
+  #pf-more-menu .sheet{box-sizing:border-box;display:flex;flex-direction:column;height:min(700px,calc(100dvh - 28px));padding:16px;gap:8px;background:#1a1e2b!important;text-align:start}
+  #pf-more-menu .sheet>*{flex-shrink:0}
+  #pf-more-menu h2{font-size:20px;line-height:42px;margin:0;padding-inline-end:46px;color:#fff}
+  #pf-more-menu .subpage h2{padding-inline:54px 0}
+  #pf-cores{margin:0;color:#c5d0ef}
+  #pf-more-menu #pf-more-close{position:absolute;top:16px;inset-inline:auto 14px;width:44px;height:44px;display:grid;place-items:center}
+  #pf-more-menu .subpage #pf-more-close{inset-inline:14px auto}
+  html[dir=rtl] #pf-more-menu .subpage #pf-more-close svg{transform:none!important}
+  #pf-more-menu .dlfile{display:flex;align-items:center;gap:12px;padding:12px;text-decoration:none;border:1px solid #ffffff20;border-radius:20px;background:#232837}
+  #pf-more-menu .dlfile svg{flex:none;width:40px;height:40px;padding:9px;border-radius:14px;background:#123747;color:#23ddff}
+  #pf-more-menu .dlbox{order:0}
+  #stage :is(.dc-top,.bc-top) #pf-stage-menu,#stage .stagebar #pf-stage-menu{position:static;flex:none}
+  #stage:not(.d3)>.stagebar .settings-button{display:none}
+  #stage.d3>#pf-stage-menu{top:calc(50% - 22px);inset-inline-end:6px;opacity:.85}
+  #pf-more-items{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0}
+  #pf-more-menu #pf-more-items .menu-row{width:100%;display:flex;gap:12px;min-width:0;align-items:center;justify-content:flex-start;padding:12px!important;
+    border-radius:20px!important;border:1px solid #ffffff20!important;box-shadow:inset 0 1px 0 #ffffff09!important;background:#232837!important;color:white!important;
+    min-height:76px!important;text-decoration:none;text-align:start;white-space:normal;line-height:1.3}
+  #pf-more-menu #pf-more-items .menu-row:focus-visible{outline:2px solid #54edff;outline-offset:2px}
+  #pf-more-menu #pf-more-items .menu-row:hover{background:#2e3547!important}
+  #pf-more-menu #pf-more-items .menu-row::before{display:none!important}
+  #pf-more-items .menu-row span{min-width:0;overflow-wrap:anywhere}
+  #pf-more-items .menu-row b{font-size:16px}
+  #pf-more-items .menu-row small{font-size:14px;color:#b7c3dc;line-height:1.35}
+  #pf-more-menu .menu-row svg:first-child{flex:0 0 44px;padding:11px;height:44px;border-radius:15px;color:var(--tint);background:color-mix(in srgb,var(--tint) 15%,#0f1320)}
+  #pf-more-items .menu-row{--tint:#23ddff}
+  #pf-more-items .menu-row:nth-child(2){--tint:#ffd44a}
+  #pf-more-items .menu-row:nth-child(3){--tint:#ff628f}
+  #pf-more-items .menu-row:nth-child(4){--tint:#46e6a1}
+  #pf-more-menu .menu-row svg:last-child{flex:none;width:18px;height:18px}
+  #pf-more-menu #pf-return{margin-top:auto;width:100%;display:flex;justify-content:center;align-items:center;gap:8px}
+  #pf-stage-menu{position:absolute;inset-inline-end:12px;top:max(10px,env(safe-area-inset-top));z-index:85;width:44px;height:44px;padding:0!important;display:grid;place-items:center}
+  #stage.skyhop-route #pf-stage-menu{display:none}
+  #pf-more-menu [hidden]{display:none!important}
 </style>
 <style>/* Language and country — deliberately isolated from each app's controls. */
 .wl {
@@ -1311,6 +1348,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Place a charge. Follow the chain. Rewind to try another way.",
     "home.steer": "Steer your return. Find a gap. Rewind a miss.",
     "home.recap": "{game} · Level {n} · {seconds}s",
+    "menu.games": "Games",
+    "menu.pick": "Pick another game",
+    "menu.rewards": "Rewards",
+    "menu.rewardList": "Locker, prize machine, badges",
+    "menu.compete": "Compete",
+    "menu.nextIn": "Rankings and challenges · next in {time}",
+    "menu.settingList": "Sound, nickname, language, install",
+    "menu.sound": "Sound and motion",
+    "menu.policies": "Fair play and rules",
+    "menu.looks": "Spend cores on looks",
+    "menu.luck": "Try your luck",
+    "menu.earned": "What you’ve earned",
+    "menu.weekly": "This week’s top scores",
+    "menu.friend": "Send one to a friend",
+    "menu.mute": "Mute, reduce motion",
+    "menu.shown": "Shown on rankings",
     "menu.close": "Close menu",
     "menu.fair": "Fair play",
     "menu.settings": "Settings",
@@ -2543,6 +2596,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Pasang bahan letupan. Ikut tindak balas berantai. Undur masa untuk cuba cara lain.",
     "home.steer": "Arahkan pantulan. Cari ruang. Jika tersasar, undur masa.",
     "home.recap": "{game} · Tahap {n} · {seconds} s",
+    "menu.games": "Permainan",
+    "menu.pick": "Pilih permainan lain",
+    "menu.rewards": "Ganjaran",
+    "menu.rewardList": "Loker, mesin hadiah, lencana",
+    "menu.compete": "Bersaing",
+    "menu.nextIn": "Kedudukan dan cabaran · seterusnya dalam {time}",
+    "menu.settingList": "Bunyi, nama samaran, bahasa, pemasangan",
+    "menu.sound": "Bunyi dan gerakan",
+    "menu.policies": "Permainan adil dan peraturan",
+    "menu.looks": "Gunakan teras untuk menukar gaya",
+    "menu.luck": "Cuba nasib",
+    "menu.earned": "Ganjaran anda",
+    "menu.weekly": "Skor terbaik minggu ini",
+    "menu.friend": "Hantar cabaran kepada rakan",
+    "menu.mute": "Senyap, kurangkan gerakan",
+    "menu.shown": "Dipaparkan dalam kedudukan",
     "menu.close": "Tutup menu",
     "menu.fair": "Main adil",
     "menu.settings": "Tetapan",
@@ -3775,6 +3844,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Pasang peledak. Ikuti reaksi berantai. Putar balik waktu untuk mencoba cara lain.",
     "home.steer": "Arahkan pantulan. Cari celah. Kalau meleset, putar balik waktu.",
     "home.recap": "{game} · Level {n} · {seconds} dtk",
+    "menu.games": "Permainan",
+    "menu.pick": "Pilih permainan lain",
+    "menu.rewards": "Hadiah",
+    "menu.rewardList": "Loker, mesin hadiah, lencana",
+    "menu.compete": "Bersaing",
+    "menu.nextIn": "Peringkat dan tantangan · berikutnya dalam {time}",
+    "menu.settingList": "Suara, nama panggilan, bahasa, instalasi",
+    "menu.sound": "Suara dan gerakan",
+    "menu.policies": "Permainan adil dan aturan",
+    "menu.looks": "Gunakan inti untuk mengubah tampilan",
+    "menu.luck": "Coba keberuntunganmu",
+    "menu.earned": "Yang kamu peroleh",
+    "menu.weekly": "Skor terbaik minggu ini",
+    "menu.friend": "Kirim tantangan ke teman",
+    "menu.mute": "Bisukan, kurangi gerakan",
+    "menu.shown": "Tampil di peringkat",
     "menu.close": "Tutup menu",
     "menu.fair": "Bermain adil",
     "menu.settings": "Pengaturan",
@@ -5007,6 +5092,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "放置炸药，观察连锁反应。倒带再试另一种方法。",
     "home.steer": "控制反弹方向，找到缺口。打偏了就倒带。",
     "home.recap": "{game} · 第 {n} 关 · {seconds} 秒",
+    "menu.games": "游戏",
+    "menu.pick": "选择其他游戏",
+    "menu.rewards": "奖励",
+    "menu.rewardList": "储物柜、抽奖机、徽章",
+    "menu.compete": "竞技",
+    "menu.nextIn": "排行榜和挑战 · 距下次挑战还有 {time}",
+    "menu.settingList": "声音、昵称、语言、安装",
+    "menu.sound": "声音与动态效果",
+    "menu.policies": "公平游戏与规则",
+    "menu.looks": "用核心换装",
+    "menu.luck": "试试运气",
+    "menu.earned": "获得的成就",
+    "menu.weekly": "本周最高分",
+    "menu.friend": "向好友发送挑战",
+    "menu.mute": "静音、减少动态效果",
+    "menu.shown": "显示在排行榜上",
     "menu.close": "关闭菜单",
     "menu.fair": "公平游戏",
     "menu.settings": "设置",
@@ -6239,6 +6340,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "爆薬を置いて連鎖を見よう。巻き戻して別の方法も試してね。",
     "home.steer": "跳ね返す方向を変えて隙間を狙おう。外したら巻き戻そう。",
     "home.recap": "{game} · ステージ {n} · {seconds}秒",
+    "menu.games": "ゲーム",
+    "menu.pick": "別のゲームを選ぶ",
+    "menu.rewards": "報酬",
+    "menu.rewardList": "ロッカー、景品マシン、バッジ",
+    "menu.compete": "対戦",
+    "menu.nextIn": "ランキングとチャレンジ・次まで {time}",
+    "menu.settingList": "音、ニックネーム、言語、インストール",
+    "menu.sound": "音と動き",
+    "menu.policies": "フェアプレイとルール",
+    "menu.looks": "コアで見た目を変更",
+    "menu.luck": "運試し",
+    "menu.earned": "獲得したもの",
+    "menu.weekly": "今週の最高スコア",
+    "menu.friend": "友だちに挑戦を送る",
+    "menu.mute": "ミュート、動きを減らす",
+    "menu.shown": "ランキングに表示",
     "menu.close": "メニューを閉じる",
     "menu.fair": "フェアプレー",
     "menu.settings": "設定",
@@ -7471,6 +7588,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "폭약을 설치하고 연쇄 반응을 지켜봐요. 되감아서 다른 방법도 시도해 봐요.",
     "home.steer": "튀어 나가는 방향을 조절해 틈을 노려요. 빗나가면 되감아요.",
     "home.recap": "{game} · 레벨 {n} · {seconds}초",
+    "menu.games": "게임",
+    "menu.pick": "다른 게임 선택",
+    "menu.rewards": "보상",
+    "menu.rewardList": "보관함, 경품 기계, 배지",
+    "menu.compete": "경쟁",
+    "menu.nextIn": "순위와 도전 · 다음 도전까지 {time}",
+    "menu.settingList": "소리, 별명, 언어, 설치",
+    "menu.sound": "소리와 움직임",
+    "menu.policies": "공정한 플레이와 규칙",
+    "menu.looks": "코어로 외형 바꾸기",
+    "menu.luck": "행운을 시험해 보세요",
+    "menu.earned": "획득한 보상",
+    "menu.weekly": "이번 주 최고 점수",
+    "menu.friend": "친구에게 도전 보내기",
+    "menu.mute": "음소거, 움직임 줄이기",
+    "menu.shown": "순위표에 표시",
     "menu.close": "메뉴 닫기",
     "menu.fair": "공정한 플레이",
     "menu.settings": "설정",
@@ -8703,6 +8836,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "วางระเบิด ดูปฏิกิริยาลูกโซ่ แล้วย้อนเวลาเพื่อลองวิธีอื่น",
     "home.steer": "บังคับทิศทางลูกสะท้อนให้เข้าช่อง ถ้าพลาดก็ย้อนเวลา",
     "home.recap": "{game} · ด่านที่ {n} · {seconds} วินาที",
+    "menu.games": "เกม",
+    "menu.pick": "เลือกเกมอื่น",
+    "menu.rewards": "รางวัล",
+    "menu.rewardList": "ล็อกเกอร์ เครื่องลุ้นรางวัล เหรียญตรา",
+    "menu.compete": "แข่งขัน",
+    "menu.nextIn": "อันดับและภารกิจ · ครั้งต่อไปใน {time}",
+    "menu.settingList": "เสียง ชื่อเล่น ภาษา การติดตั้ง",
+    "menu.sound": "เสียงและการเคลื่อนไหว",
+    "menu.policies": "การเล่นที่เป็นธรรมและกติกา",
+    "menu.looks": "ใช้คอร์เปลี่ยนรูปลักษณ์",
+    "menu.luck": "ลองเสี่ยงโชค",
+    "menu.earned": "สิ่งที่คุณได้รับ",
+    "menu.weekly": "คะแนนสูงสุดสัปดาห์นี้",
+    "menu.friend": "ส่งคำท้าให้เพื่อน",
+    "menu.mute": "ปิดเสียง ลดการเคลื่อนไหว",
+    "menu.shown": "แสดงบนตารางอันดับ",
     "menu.close": "ปิดเมนู",
     "menu.fair": "เล่นอย่างยุติธรรม",
     "menu.settings": "ตั้งค่า",
@@ -9935,6 +10084,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Đặt thuốc nổ. Xem phản ứng dây chuyền. Tua ngược để thử cách khác.",
     "home.steer": "Điều hướng cú bật để tìm khe hở. Nếu trượt thì tua ngược.",
     "home.recap": "{game} · Màn {n} · {seconds} giây",
+    "menu.games": "Trò chơi",
+    "menu.pick": "Chọn trò khác",
+    "menu.rewards": "Phần thưởng",
+    "menu.rewardList": "Tủ đồ, máy nhận thưởng, huy hiệu",
+    "menu.compete": "Thi đấu",
+    "menu.nextIn": "Xếp hạng và thử thách · lượt mới sau {time}",
+    "menu.settingList": "Âm thanh, biệt danh, ngôn ngữ, cài đặt",
+    "menu.sound": "Âm thanh và chuyển động",
+    "menu.policies": "Chơi đẹp và luật chơi",
+    "menu.looks": "Dùng lõi để đổi diện mạo",
+    "menu.luck": "Thử vận may",
+    "menu.earned": "Thành tích của bạn",
+    "menu.weekly": "Điểm cao nhất tuần này",
+    "menu.friend": "Gửi thử thách cho bạn bè",
+    "menu.mute": "Tắt tiếng, giảm chuyển động",
+    "menu.shown": "Hiện trên bảng xếp hạng",
     "menu.close": "Đóng menu",
     "menu.fair": "Chơi công bằng",
     "menu.settings": "Cài đặt",
@@ -11167,6 +11332,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "ضع شحنة وتابع سلسلة الانفجارات. أعد الزمن لتجرّب طريقة أخرى.",
     "home.steer": "وجّه الارتداد وابحث عن فتحة. أعد الزمن إن أخطأت.",
     "home.recap": "{game} · المرحلة {n} · {seconds} ث",
+    "menu.games": "الألعاب",
+    "menu.pick": "اختر لعبة أخرى",
+    "menu.rewards": "المكافآت",
+    "menu.rewardList": "الخزانة وآلة الجوائز والشارات",
+    "menu.compete": "المنافسة",
+    "menu.nextIn": "الترتيب والتحديات · التالي بعد {time}",
+    "menu.settingList": "الصوت واللقب واللغة والتثبيت",
+    "menu.sound": "الصوت والحركة",
+    "menu.policies": "اللعب النزيه والقواعد",
+    "menu.looks": "استخدم أرصدتك لتغيير المظهر",
+    "menu.luck": "جرّب حظك",
+    "menu.earned": "ما حصلت عليه",
+    "menu.weekly": "أفضل نتائج الأسبوع",
+    "menu.friend": "أرسل تحديًا لصديق",
+    "menu.mute": "كتم الصوت وتقليل الحركة",
+    "menu.shown": "يظهر في الترتيب",
     "menu.close": "أغلق القائمة",
     "menu.fair": "اللعب النزيه",
     "menu.settings": "الإعدادات",
@@ -12399,6 +12580,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Pose une charge et observe la réaction en chaîne. Remonte le temps pour essayer autrement.",
     "home.steer": "Dirige le rebond et vise une ouverture. Si tu rates, remonte le temps.",
     "home.recap": "{game} · Niveau {n} · {seconds} s",
+    "menu.games": "Jeux",
+    "menu.pick": "Choisir un autre jeu",
+    "menu.rewards": "Récompenses",
+    "menu.rewardList": "Vestiaire, machine à prix, badges",
+    "menu.compete": "Compétition",
+    "menu.nextIn": "Classements et défis · prochain dans {time}",
+    "menu.settingList": "Son, pseudo, langue, installation",
+    "menu.sound": "Son et animations",
+    "menu.policies": "Fair-play et règles",
+    "menu.looks": "Utilise tes noyaux pour changer de style",
+    "menu.luck": "Tente ta chance",
+    "menu.earned": "Tes récompenses",
+    "menu.weekly": "Meilleurs scores de la semaine",
+    "menu.friend": "Envoie un défi à un ami",
+    "menu.mute": "Couper le son, réduire les animations",
+    "menu.shown": "Visible dans les classements",
     "menu.close": "Fermer le menu",
     "menu.fair": "Jeu équitable",
     "menu.settings": "Réglages",
@@ -13631,6 +13828,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Platziere eine Ladung und beobachte die Kettenreaktion. Spul zurück, um etwas anderes zu probieren.",
     "home.steer": "Lenke den Abpraller in eine Lücke. Daneben? Spul zurück.",
     "home.recap": "{game} · Level {n} · {seconds} s",
+    "menu.games": "Spiele",
+    "menu.pick": "Ein anderes Spiel wählen",
+    "menu.rewards": "Belohnungen",
+    "menu.rewardList": "Spind, Gewinnautomat, Abzeichen",
+    "menu.compete": "Wettbewerb",
+    "menu.nextIn": "Ranglisten und Herausforderungen · nächste in {time}",
+    "menu.settingList": "Ton, Spitzname, Sprache, Installation",
+    "menu.sound": "Ton und Bewegung",
+    "menu.policies": "Fairplay und Regeln",
+    "menu.looks": "Kerne für neue Looks ausgeben",
+    "menu.luck": "Versuch dein Glück",
+    "menu.earned": "Was du verdient hast",
+    "menu.weekly": "Beste Ergebnisse dieser Woche",
+    "menu.friend": "Fordere einen Freund heraus",
+    "menu.mute": "Stummschalten, Bewegung reduzieren",
+    "menu.shown": "In Ranglisten sichtbar",
     "menu.close": "Menü schließen",
     "menu.fair": "Fair spielen",
     "menu.settings": "Einstellungen",
@@ -14863,6 +15076,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Coloca una carga y sigue la reacción en cadena. Rebobina para probar otra opción.",
     "home.steer": "Dirige el rebote y busca un hueco. Si fallas, rebobina.",
     "home.recap": "{game} · Nivel {n} · {seconds} s",
+    "menu.games": "Juegos",
+    "menu.pick": "Elige otro juego",
+    "menu.rewards": "Recompensas",
+    "menu.rewardList": "Taquilla, máquina de premios, insignias",
+    "menu.compete": "Competir",
+    "menu.nextIn": "Clasificaciones y retos · próximo en {time}",
+    "menu.settingList": "Sonido, apodo, idioma, instalación",
+    "menu.sound": "Sonido y movimiento",
+    "menu.policies": "Juego limpio y reglas",
+    "menu.looks": "Usa núcleos para cambiar tu aspecto",
+    "menu.luck": "Prueba suerte",
+    "menu.earned": "Lo que has ganado",
+    "menu.weekly": "Mejores resultados de la semana",
+    "menu.friend": "Envía un reto a un amigo",
+    "menu.mute": "Silenciar y reducir movimiento",
+    "menu.shown": "Visible en la clasificación",
     "menu.close": "Cerrar menú",
     "menu.fair": "Juego limpio",
     "menu.settings": "Ajustes",
@@ -16095,6 +16324,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Coloque uma carga e acompanhe a reação em cadeia. Volte no tempo para tentar de outro jeito.",
     "home.steer": "Direcione o rebote e procure uma brecha. Se errar, volte no tempo.",
     "home.recap": "{game} · Fase {n} · {seconds} s",
+    "menu.games": "Jogos",
+    "menu.pick": "Escolhe outro jogo",
+    "menu.rewards": "Recompensas",
+    "menu.rewardList": "Cacifo, máquina de prémios, distintivos",
+    "menu.compete": "Competir",
+    "menu.nextIn": "Classificações e desafios · próximo em {time}",
+    "menu.settingList": "Som, alcunha, idioma, instalação",
+    "menu.sound": "Som e movimento",
+    "menu.policies": "Jogo limpo e regras",
+    "menu.looks": "Usa núcleos para mudar o visual",
+    "menu.luck": "Tenta a tua sorte",
+    "menu.earned": "O que ganhaste",
+    "menu.weekly": "Melhores pontuações da semana",
+    "menu.friend": "Envia um desafio a um amigo",
+    "menu.mute": "Silenciar e reduzir movimento",
+    "menu.shown": "Visível na classificação",
     "menu.close": "Fechar menu",
     "menu.fair": "Jogo limpo",
     "menu.settings": "Configurações",
@@ -17327,6 +17572,22 @@ globalThis.ArcadeMessages = {
     "home.charge": "Piazza una carica e segui la reazione a catena. Riavvolgi il tempo per provare un’altra strada.",
     "home.steer": "Dirigi il rimbalzo e cerca un varco. Se sbagli, riavvolgi.",
     "home.recap": "{game} · Livello {n} · {seconds} s",
+    "menu.games": "Giochi",
+    "menu.pick": "Scegli un altro gioco",
+    "menu.rewards": "Ricompense",
+    "menu.rewardList": "Armadietto, macchina dei premi, distintivi",
+    "menu.compete": "Gare",
+    "menu.nextIn": "Classifiche e sfide · prossima tra {time}",
+    "menu.settingList": "Audio, soprannome, lingua, installazione",
+    "menu.sound": "Audio e movimento",
+    "menu.policies": "Gioco corretto e regole",
+    "menu.looks": "Spendi nuclei per cambiare aspetto",
+    "menu.luck": "Tenta la fortuna",
+    "menu.earned": "Cosa hai ottenuto",
+    "menu.weekly": "Migliori punteggi della settimana",
+    "menu.friend": "Invia una sfida a un amico",
+    "menu.mute": "Disattiva audio, riduci movimento",
+    "menu.shown": "Visibile nelle classifiche",
     "menu.close": "Chiudi menu",
     "menu.fair": "Gioco leale",
     "menu.settings": "Impostazioni",
@@ -22696,28 +22957,148 @@ document.addEventListener('keydown',e=>{if(!active||e.key!=='Tab')return;const c
  const icon=F.glassIcon;
  $('pf-more-close').innerHTML=icon('X');
  for(const id of ['pf-more','pf-gallery-more','pf-all'])$(id).insertAdjacentHTML('afterbegin',icon(id==='pf-all'?'LayoutGrid':'Menu'));
- $('pf-return').onclick=()=>more.hidden=true;
- function openMore(){
-  for(const [selector,glyph,label,detail] of [
-   ['.settings-button','Settings',ArcadeText.t('menu.settings'),ArcadeText.t('menu.preferences')],
-   ['#open-ranks','Trophy',ArcadeText.t('menu.ranks'),''],
-   ['#daily-challenge','Swords',ArcadeText.t('menu.challenges'),ArcadeText.t('menu.daily')],
-   ['#open-locker','LockKeyhole',ArcadeText.t('menu.locker'),ArcadeText.cores('count',F.rewards.cores())]
-  ]){
-   const row=$('pf-more-items').querySelector(selector);
-   if(!row)continue;
-   if(glyph==='Swords')row.title=ArcadeText.t('menu.rules');
-   row.setAttribute('aria-label',label);
-   row.className='btn menu-row '+(glyph==='Settings'?'settings-button':'');
-   row.innerHTML=icon(glyph)+'<span>'+label+(detail?'<small>'+detail+'</small>':'')+'</span>'+icon('ChevronRight');
+ const sheet=more.querySelector('.sheet'),items=$('pf-more-items'),back=$('pf-more-close'),title=sheet.querySelector('h2');
+ const t=(key,args)=>ArcadeText.t('menu.'+key,args);
+ // Keep the original controls and their existing handlers as action targets.
+ const sources=document.createElement('div');
+ sources.hidden=true;
+ sources.append(document.querySelector('.wallet .settings-button'),$('open-ranks'),$('daily-challenge'),$('open-locker'),$('open-forge'),$('daily-claim'),$('install'),more.querySelector('[data-world-row]'));
+ more.append(sources);
+ sheet.querySelector('a').remove();
+ sheet.insertBefore($('dlbox'),$('pf-return'));
+ title.id='pf-menu-title';
+ sheet.setAttribute('role','dialog');
+ sheet.setAttribute('aria-modal','true');
+ sheet.setAttribute('aria-labelledby',title.id);
+ const stageMenu=document.createElement('button');
+ stageMenu.className='btn btn-sm';stageMenu.id='pf-stage-menu';
+ stageMenu.innerHTML=icon('Menu');stageMenu.setAttribute('aria-label',ArcadeText.t('home.menu'));
+ function placeMenu(){
+  const stage=$('stage');
+  const bar=stage.classList.contains('d3')?stage:stage.querySelector('.dc-top,.bc-top')||stage.querySelector('.stagebar');
+  if(bar&&stageMenu.parentNode!==bar)bar.append(stageMenu);
+ }
+ placeMenu();
+ new MutationObserver(placeMenu).observe($('stage'),{childList:true,attributes:true,attributeFilter:['class']});
+ const paths={
+  star:'M12 2l3 6.5 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
+  prize:'M3 8h18v4H3z M5 12v9h14v-9M12 8v13M12 8C2 8 6-3 12 8c6-11 10 0 0 0',
+  badge:'M8 14 6 22l6-3 6 3-2-8 M19 9a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+  add:'M5 12h14M12 5v14',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+  person:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2q0-5 8-5t8 5v2',
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20',
+  download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',shield:'M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 11l3 3 5-5',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  users:'M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2q0-5 7-5t7 5v2M17 4q6 3 0 7m1 4q4 1 4 6'
+ };
+ const glyph=k=>paths[k]?'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>':icon(k);
+ $('dlbox').querySelector('.dlfile').insertAdjacentHTML('afterbegin',glyph('download'));
+ let page='main',opener,pausedGame,clock;
+ function row(key,label,detail,mark,action){
+  const link=typeof action==='string',el=document.createElement(link?'a':'button');
+  el.className='btn menu-row';el.dataset.item=key;
+  el.setAttribute('aria-label',label);
+  el.innerHTML=glyph(mark)+'<span><b></b><small></small></span>'+icon('ChevronRight');
+  el.querySelector('b').textContent=label;
+  el.querySelector('small').textContent=detail;
+  if(link)el.href=action;else el.onclick=action;
+  items.append(el);return el;
+ }
+ function tick(){
+  if(page!=='main'||more.hidden)return;
+  const seconds=Math.max(0,Math.floor((D.challenge().next-Date.now())/1000));
+  const time=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  items.querySelector('[data-item=compete] small').textContent=t('nextIn',{time});
+ }
+ function leave(){
+  more.hidden=true;clearInterval(clock);
+  if(pausedGame&&pausedGame===F.current()&&pausedGame.state==='pause')pausedGame.state='play';
+  pausedGame=null;
+  if($('stage').classList.contains('d3'))$('gframe').contentWindow?.postMessage({t:'forkade-pause',paused:false},'*');
+  opener?.focus({preventScroll:true});
+ }
+ function run(id){leave();$(id).click();}
+ function view(next,focus){
+  page=next;items.replaceChildren();sheet.scrollTop=0;$('dlbox').hidden=true;
+  back.innerHTML=icon(page==='main'?'X':ArcadeText.dir==='rtl'?'ArrowRight':'ArrowLeft');
+  back.setAttribute('aria-label',t(page==='main'?'close':'back'));
+  sheet.classList.toggle('subpage',page!=='main');
+  title.textContent=page==='main'?ArcadeText.t('home.menu'):t(page);
+  $('pf-cores').hidden=page!=='main';
+  const group=(id,desc,mark)=>row(id,t(id),t(desc),mark,()=>view(id));
+  if(page==='main'){
+   group('games','pick','LayoutGrid');group('rewards','rewardList','star');
+   group('compete','challenges','Swords');group('settings','settingList','Settings');tick();
+  }else if(page==='games'){
+   row('all',ArcadeText.t('home.all'),t('pick'),'LayoutGrid',()=>{leave();if($('stage').classList.contains('d3'))ForkadeStage.close();allGames();});
+  }else if(page==='rewards'){
+   row('locker',t('locker'),t('looks'),'LockKeyhole',()=>run('open-locker'));
+   for(const [key,hint,mark,id] of [['machine','luck','prize','prize-machine'],['badges','earned','badge','badges']])
+    row(key,t(key),t(hint),mark,()=>{run('open-locker');$(id).scrollIntoView({block:'start'});});
+   if(!$('daily-claim').hidden)row('claim',t('claim'),'','Trophy',()=>run('daily-claim'));
+  }else if(page==='compete'){
+   row('ranks',t('ranks'),t('weekly'),'Trophy',()=>run('open-ranks'));
+   row('daily',t('challenges'),t('daily'),'Swords',()=>run('daily-challenge'));
+   row('forge',t('create'),t('friend'),'add',()=>run('open-forge'));
+  }else if(page==='settings'){
+   row('sound',t('sound'),t('mute'),'sound',()=>{leave();F.openSettings();});
+   row('nick',ArcadeText.t('settings.nick'),t('shown'),'person',()=>{leave();F.openSettings();$('playername').focus();});
+   const picker=sources.querySelector('.wl-launch');
+   row('lang',ArcadeText.t('picker.title'),picker?.querySelector('small')?.textContent||'','globe',()=>{
+    picker?.click();
+    document.querySelector('dialog[open]')?.addEventListener('close',()=>items.querySelector('[data-item=lang]')?.focus(),{once:true});
+   });
+   row('install',t('install'),'','download',()=>{$('install').click();$('dlbox').scrollIntoView({block:'nearest'});});
+   row('rules',t('policies'),'','shield',()=>view('policies'));
+  }else{
+   row('fair',t('fair'),'','shield','fair.html');
+   row('terms',ArcadeText.t('gallery.terms'),'','book','terms.html');
+   row('privacy',ArcadeText.t('gallery.data'),'','LockKeyhole','privacy.html');
+   row('guidelines',ArcadeText.t('gallery.rules'),'','users','guidelines.html');
   }
-  $('pf-return').innerHTML=icon('Play')+(document.querySelector('#skyhop-route')?ArcadeText.t('menu.game'):ArcadeText.t('menu.back'));
- more.hidden=false;F.showLauncherCores($('pf-cores'),n=>ArcadeText.cores('saved',n));}
- $('pf-all').onclick=allGames;$('pf-more').onclick=$('pf-gallery-more').onclick=openMore;$('pf-home-back').onclick=showHome;$('pf-more-close').onclick=()=>more.hidden=true;more.onclick=e=>{if(e.target===more)more.hidden=true;};more.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();more.hidden=true;}});
- for(const el of [document.querySelector('.wallet .settings-button'),$('open-ranks'),$('daily-challenge'),$('open-locker'),$('open-forge'),$('daily-claim'),$('install')])if(el){$('pf-more-items').append(el);if(el.id!=='install')el.addEventListener('click',()=>more.hidden=true);}
- $('open-locker').insertAdjacentHTML('afterend','<h3>'+ArcadeText.t('menu.options')+'</h3>');
- for(const [label,id]of [[ArcadeText.t('menu.machine'),'prize-machine'],[ArcadeText.t('menu.badges'),'badges']]){const b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=()=>{more.hidden=true;$('open-locker').click();$(id).scrollIntoView({block:'start'});};$('pf-more-items').append(b);}
- more.querySelector('.sheet').append($('dlbox'));$('more-games').hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);const rumble=document.querySelector('.rumble-hero');if(rumble){$('grid').prepend(rumble);rumble.querySelector('h3').textContent='Echo Rumble';rumble.querySelector('.desc').textContent=ArcadeText.t('menu.rumble');}
+  (items.querySelector('[data-item="'+focus+'"]')||back).focus({preventScroll:true});
+ }
+ function controls(){return [...sheet.querySelectorAll('button,a[href]')].filter(el=>el.getClientRects().length&&!el.disabled);}
+ function move(delta){
+  const list=controls(),i=list.indexOf(document.activeElement);
+  list[(i+delta+list.length)%list.length]?.focus();
+ }
+ function controller(){
+  if(more.hidden)return;
+  if(document.querySelector('dialog[open]')){requestAnimationFrame(controller);return;}
+  const pad=Array.from(navigator.getGamepads?.()||[]).find(Boolean);
+  const down=n=>pad?.buttons[n]?.pressed;
+  const cmd=down(1)?'back':down(0)?'select':down(12)||pad?.axes[1]<-.6?'up':down(13)||pad?.axes[1]>.6?'down':'';
+  if(cmd&&cmd!==lastPad){
+   if(cmd==='back')back.click();
+   else if(cmd==='select'&&sheet.contains(document.activeElement))document.activeElement.click();
+   else if(cmd==='up'||cmd==='down')move(cmd==='up'?-1:1);
+  }
+  lastPad=cmd;requestAnimationFrame(controller);
+ }
+ let lastPad='';
+ function openMore(event){
+  if(!more.hidden)return;
+  opener=event.currentTarget;
+  const game=F.current();
+  if(game?.state==='play'&&!$('skyhop-route')){pausedGame=game;game.state='pause';}
+  if($('stage').classList.contains('d3'))$('gframe').contentWindow?.postMessage({t:'forkade-pause',paused:true},'*');
+  F.Input.release();more.hidden=false;
+  F.showLauncherCores($('pf-cores'),n=>ArcadeText.cores('saved',n));
+  $('pf-return').innerHTML=icon('Play')+t('game');
+  view('main');clock=setInterval(tick,1000);requestAnimationFrame(controller);
+ }
+ $('pf-all').onclick=allGames;$('pf-more').onclick=$('pf-gallery-more').onclick=stageMenu.onclick=openMore;
+ $('pf-home-back').onclick=showHome;$('pf-return').onclick=leave;
+ back.onclick=()=>page==='main'?leave():page==='policies'?view('settings','rules'):view('main',page);
+ more.onclick=e=>{if(e.target===more)leave();};
+ more.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  if(!e.defaultPrevented&&['ArrowUp','ArrowDown','Tab'].includes(e.key)){
+   e.preventDefault();move(e.key==='ArrowUp'||e.shiftKey?-1:1);
+  }
+ });
+ $('more-games').hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);const rumble=document.querySelector('.rumble-hero');if(rumble){$('grid').prepend(rumble);rumble.querySelector('h3').textContent='Echo Rumble';rumble.querySelector('.desc').textContent=ArcadeText.t('menu.rumble');}
  function start(choice,playlist=false){changing=true;try{F.stop(true);home.hidden=true;document.body.classList.remove('pf-gallery');seen();if(!playlist){session=null;state.last=choice.game;write(KEY,state);}const seed='forkade-route-v1:'+choice.game+':'+choice.level;runGame(choice.game,{playFirst:true,seed,demoLevels:choice.game==='demo',breakerLevels:choice.game==='breaker',skyhopRoute:choice.game==='skyhop'?{level:choice.level,onComplete:playlist?advance:null}:undefined});const g=F.current();if(g.campaign){const c=g.campaign;if(playlist){c.commit=()=>{};c.map=()=>F.stop();c.root.addEventListener('click',e=>{const id=e.target.closest('button')?.id;if([choice.game==='demo'?'dc-fire':'bc-launch',choice.game==='demo'?'dc-map-back':'bc-map-back'].includes(id)&&c.sim.phase==='clear'){e.preventDefault();e.stopImmediatePropagation();advance();}},true);}c.start(choice.level);}}finally{changing=false;}}
  function advance(){if(!session)return;session.results.push({game:session.stages[session.index].game,level:session.stages[session.index].level,seconds:Math.round(session.seconds||0)});session.index++;if(session.index<3){session.seconds=0;start(session.stages[session.index],true);}else{const recap=session;changing=true;F.stop();changing=false;showHome();$('pf-recap-list').replaceChildren(...recap.results.map(x=>{const li=document.createElement('li');li.textContent=ArcadeText.t('home.recap',{game:names[x.game],n:x.level,seconds:x.seconds});return li;}));$('pf-recap').hidden=false;document.querySelector('.pf-feature').hidden=true;document.querySelector('.pf-daily').hidden=true;$('pf-recap-close').focus();}}
  $('pf-today').onclick=()=>{const p=M.playlist(D.date());session={...p,index:0,results:[],seconds:0};start(p.stages[0],true);};$('pf-recap-close').onclick=()=>{$('pf-recap').hidden=true;document.querySelector('.pf-feature').hidden=false;document.querySelector('.pf-daily').hidden=false;showHome();};

@@ -514,7 +514,7 @@
   #gt-pill{position:fixed;bottom:max(var(--s1),env(safe-area-inset-bottom));right:var(--s2);z-index:250;min-height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--pop);color:var(--pop-ink);display:flex;align-items:center;font:700 var(--t-sm) ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
   #gt-warn{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s4);z-index:250;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--pop);border-radius:var(--r-lg);padding:var(--s4)}#gt-warn p{margin:0}
   body.gt-locked .card[data-game]:not([data-game="skyhop"]){opacity:.72}body.gt-locked .card[data-game]:not([data-game="skyhop"])::after{content:var(--game-lock-label);display:block;margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
-  body.mp-session #pb-name,body.mp-session #pb-post,body.mp-session #pb-share,body.mp-session #open-ranks,body.mp-session #settings .nick{display:none!important}
+  body.mp-session #pb-name,body.mp-session #pb-post,body.mp-session #pb-share,body.mp-session #open-ranks,body.mp-session [data-item=ranks],body.mp-session [data-item=nick],body.mp-session #settings .nick{display:none!important}
   /* Play first: one clear action, with the full arcade a step away. */
   #pf-home[hidden],#pf-home [hidden],#skyhop-route [hidden],#pf-toast[hidden]{display:none!important}
   body.play-first .wrap>.head,body.play-first .closing,body.play-first .closing-band,body.play-first #installbar{display:none!important}
@@ -806,6 +806,43 @@ body :is(#msg:not(:empty),#draft-status:not(:empty),#pb-msg.err:not(:empty))::be
   @media(prefers-reduced-motion:reduce){
     body:not(.playing) :is(#pf-home,.wrap,.modal,.pf-gallery-nav) :is(button,.btn,a[href],.card):active{transform:none}
   }
+
+  /* Shared menu and its sub-screens */
+  #pf-more-menu {z-index:4000; padding:12px;align-items:center}
+  #pf-more-menu .sheet{box-sizing:border-box;display:flex;flex-direction:column;height:min(700px,calc(100dvh - 28px));padding:16px;gap:8px;background:#1a1e2b!important;text-align:start}
+  #pf-more-menu .sheet>*{flex-shrink:0}
+  #pf-more-menu h2{font-size:20px;line-height:42px;margin:0;padding-inline-end:46px;color:#fff}
+  #pf-more-menu .subpage h2{padding-inline:54px 0}
+  #pf-cores{margin:0;color:#c5d0ef}
+  #pf-more-menu #pf-more-close{position:absolute;top:16px;inset-inline:auto 14px;width:44px;height:44px;display:grid;place-items:center}
+  #pf-more-menu .subpage #pf-more-close{inset-inline:14px auto}
+  html[dir=rtl] #pf-more-menu .subpage #pf-more-close svg{transform:none!important}
+  #pf-more-menu .dlfile{display:flex;align-items:center;gap:12px;padding:12px;text-decoration:none;border:1px solid #ffffff20;border-radius:20px;background:#232837}
+  #pf-more-menu .dlfile svg{flex:none;width:40px;height:40px;padding:9px;border-radius:14px;background:#123747;color:#23ddff}
+  #pf-more-menu .dlbox{order:0}
+  #stage :is(.dc-top,.bc-top) #pf-stage-menu,#stage .stagebar #pf-stage-menu{position:static;flex:none}
+  #stage:not(.d3)>.stagebar .settings-button{display:none}
+  #stage.d3>#pf-stage-menu{top:calc(50% - 22px);inset-inline-end:6px;opacity:.85}
+  #pf-more-items{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0}
+  #pf-more-menu #pf-more-items .menu-row{width:100%;display:flex;gap:12px;min-width:0;align-items:center;justify-content:flex-start;padding:12px!important;
+    border-radius:20px!important;border:1px solid #ffffff20!important;box-shadow:inset 0 1px 0 #ffffff09!important;background:#232837!important;color:white!important;
+    min-height:76px!important;text-decoration:none;text-align:start;white-space:normal;line-height:1.3}
+  #pf-more-menu #pf-more-items .menu-row:focus-visible{outline:2px solid #54edff;outline-offset:2px}
+  #pf-more-menu #pf-more-items .menu-row:hover{background:#2e3547!important}
+  #pf-more-menu #pf-more-items .menu-row::before{display:none!important}
+  #pf-more-items .menu-row span{min-width:0;overflow-wrap:anywhere}
+  #pf-more-items .menu-row b{font-size:16px}
+  #pf-more-items .menu-row small{font-size:14px;color:#b7c3dc;line-height:1.35}
+  #pf-more-menu .menu-row svg:first-child{flex:0 0 44px;padding:11px;height:44px;border-radius:15px;color:var(--tint);background:color-mix(in srgb,var(--tint) 15%,#0f1320)}
+  #pf-more-items .menu-row{--tint:#23ddff}
+  #pf-more-items .menu-row:nth-child(2){--tint:#ffd44a}
+  #pf-more-items .menu-row:nth-child(3){--tint:#ff628f}
+  #pf-more-items .menu-row:nth-child(4){--tint:#46e6a1}
+  #pf-more-menu .menu-row svg:last-child{flex:none;width:18px;height:18px}
+  #pf-more-menu #pf-return{margin-top:auto;width:100%;display:flex;justify-content:center;align-items:center;gap:8px}
+  #pf-stage-menu{position:absolute;inset-inline-end:12px;top:max(10px,env(safe-area-inset-top));z-index:85;width:44px;height:44px;padding:0!important;display:grid;place-items:center}
+  #stage.skyhop-route #pf-stage-menu{display:none}
+  #pf-more-menu [hidden]{display:none!important}
 </style>
 <link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head>
 <body>

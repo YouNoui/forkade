@@ -6,7 +6,14 @@ assert.equal(await p.evaluate(()=>Forkade.sfx._ac),null);assert.equal(await p.ev
 assert.equal(await p.locator('#sr-menu').innerText(),'Menu');
 assert.equal(await p.locator('.sr-controls [data-key="Space"]').evaluate(e=>e.offsetHeight),58);
 await p.locator('#sr-menu').click();
-assert.deepEqual(await p.locator('.menu-row').evaluateAll(rows=>rows.map(r=>r.getAttribute('aria-label'))),['Settings','Rankings','Challenges','Locker']);
+assert.deepEqual(await p.locator('.menu-row').evaluateAll(rows=>rows.map(r=>r.getAttribute('aria-label'))),['Games','Rewards','Compete','Settings']);
+for(const group of ['games','rewards','compete','settings']){
+ const row=p.locator('[data-item="'+group+'"]');
+ await row.click();
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'pf-more-close');
+ await p.keyboard.press('Escape');
+ assert.equal(await row.evaluate(el=>document.activeElement===el),true);
+}
 await p.locator('#pf-return').click();
 await p.waitForFunction(()=>document.activeElement.id==='sr-menu');
 
@@ -15,14 +22,14 @@ assert.deepEqual(await p.locator('#skyhop-route button:visible').evaluateAll(bs=
 await p.evaluate(()=>{const g=Forkade.current(),route=g.route;route.paused=true;route.frame(0);window.routeFrame=route.frame.bind(route);route.frame=()=>{};route.paused=false;});
 const cleared=await p.evaluate(()=>{const g=Forkade.current(),r=g.route,a=g.plats.find(p=>p.gateExit===false),b=g.plats.find(p=>p.gateExit);let phase=0,echo=false;for(let i=0;i<500;i++){const target=phase>=3?b.x+b.w/2:a.x+a.w/2;Forkade.Input.keys={Space:true,ArrowLeft:g.px>target+3,ArrowRight:g.px<target-3};if(!phase&&g.vy<0&&g.vy>=-55&&a.y-(g.py+16-g.cam)>130)phase=1;if(phase===1&&g.echoRewind?.duration>=.35)phase=2;Forkade.Input.keys.KeyR=phase===1;routeFrame(1/60);Forkade.Input.clearPressed();echo||=!!g.echo;if(phase===2&&g.echo&&((g.onGround&&Math.abs(g.py+16-g.cam-g.echo.y)<.01)||(g.vy<-500&&g.py+16-g.cam<g.echo.y)))phase=3;if(g.timeGate?.cleared)return echo;}return false;});assert.equal(cleared,true,'real rewind/echo lesson is completable');
 await p.locator('#sr-next').click();await p.waitForFunction(()=>Forkade.current()?.route?.level===2);assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('forkade-skyhop-levels-v1')).done[0]),1);await p.evaluate(()=>{const g=Forkade.current(),r=g.route;for(let i=0;i<10;i++)r.frame(1/60);g.shield=0;g.py=g.H+200;r.frame(1/60);});await p.waitForFunction(()=>Forkade.current().route.finished);await p.keyboard.down('KeyR');await p.waitForFunction(()=>Forkade.current().state==='play');await p.keyboard.up('KeyR');assert.equal(await p.evaluate(()=>Forkade.current().rewind.frames.some(f=>f.game===null)),false);await p.locator('#sr-exit').click();await p.locator('#pf-home-back').click();await p.reload();assert.ok(await p.locator('#pf-continue').isVisible());assert.ok(await p.locator('#pf-continue').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight),'Continue is above the fold in both orientations');assert.equal(await p.locator('#stage').isVisible(),false);assert.match(await p.locator('#pf-position').innerText(),/Level 2/);await p.screenshot({path:artifact(`play-first/${process.env.WEBKIT?'webkit':'chromium'}-${bundle}-${size.width}-home.png`)});
-await p.locator('#pf-more').click();assert.equal(await p.locator('#pf-home').evaluate(e=>e.inert),true);for(const id of ['open-locker','open-ranks','open-forge'])assert.equal(await p.locator('#'+id).isVisible(),true);await p.locator('#pf-more-close').click();
+await p.locator('#pf-more').click();assert.equal(await p.locator('#pf-home').evaluate(e=>e.inert),true);for(const id of ['games','rewards','compete','settings'])assert.equal(await p.locator('[data-item='+id+']').isVisible(),true);await p.locator('#pf-more-close').click();
 if(bundle==='web'&&size.width===390){
   await p.evaluate(()=>{
     window.originalTop=Forkade.board.top;
     Forkade.board.top=async(game,period)=>{window.picked=[game,period];return {count:0,top:[]};};
   });
   await p.locator('#pf-more').click();
-  await p.locator('#open-ranks').click();
+  await require('./navigation.cjs').item(p,'compete','ranks');
   const games=p.locator('#rgames');
   assert.equal(await games.evaluate(el=>el.tagName),'SELECT');
   assert.equal(await games.locator('option').count(),await p.evaluate(()=>Forkade.registry.length+7));

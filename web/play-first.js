@@ -39,28 +39,148 @@
  const icon=F.glassIcon;
  $('pf-more-close').innerHTML=icon('X');
  for(const id of ['pf-more','pf-gallery-more','pf-all'])$(id).insertAdjacentHTML('afterbegin',icon(id==='pf-all'?'LayoutGrid':'Menu'));
- $('pf-return').onclick=()=>more.hidden=true;
- function openMore(){
-  for(const [selector,glyph,label,detail] of [
-   ['.settings-button','Settings',ArcadeText.t('menu.settings'),ArcadeText.t('menu.preferences')],
-   ['#open-ranks','Trophy',ArcadeText.t('menu.ranks'),''],
-   ['#daily-challenge','Swords',ArcadeText.t('menu.challenges'),ArcadeText.t('menu.daily')],
-   ['#open-locker','LockKeyhole',ArcadeText.t('menu.locker'),ArcadeText.cores('count',F.rewards.cores())]
-  ]){
-   const row=$('pf-more-items').querySelector(selector);
-   if(!row)continue;
-   if(glyph==='Swords')row.title=ArcadeText.t('menu.rules');
-   row.setAttribute('aria-label',label);
-   row.className='btn menu-row '+(glyph==='Settings'?'settings-button':'');
-   row.innerHTML=icon(glyph)+'<span>'+label+(detail?'<small>'+detail+'</small>':'')+'</span>'+icon('ChevronRight');
+ const sheet=more.querySelector('.sheet'),items=$('pf-more-items'),back=$('pf-more-close'),title=sheet.querySelector('h2');
+ const t=(key,args)=>ArcadeText.t('menu.'+key,args);
+ // Keep the original controls and their existing handlers as action targets.
+ const sources=document.createElement('div');
+ sources.hidden=true;
+ sources.append(document.querySelector('.wallet .settings-button'),$('open-ranks'),$('daily-challenge'),$('open-locker'),$('open-forge'),$('daily-claim'),$('install'),more.querySelector('[data-world-row]'));
+ more.append(sources);
+ sheet.querySelector('a').remove();
+ sheet.insertBefore($('dlbox'),$('pf-return'));
+ title.id='pf-menu-title';
+ sheet.setAttribute('role','dialog');
+ sheet.setAttribute('aria-modal','true');
+ sheet.setAttribute('aria-labelledby',title.id);
+ const stageMenu=document.createElement('button');
+ stageMenu.className='btn btn-sm';stageMenu.id='pf-stage-menu';
+ stageMenu.innerHTML=icon('Menu');stageMenu.setAttribute('aria-label',ArcadeText.t('home.menu'));
+ function placeMenu(){
+  const stage=$('stage');
+  const bar=stage.classList.contains('d3')?stage:stage.querySelector('.dc-top,.bc-top')||stage.querySelector('.stagebar');
+  if(bar&&stageMenu.parentNode!==bar)bar.append(stageMenu);
+ }
+ placeMenu();
+ new MutationObserver(placeMenu).observe($('stage'),{childList:true,attributes:true,attributeFilter:['class']});
+ const paths={
+  star:'M12 2l3 6.5 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
+  prize:'M3 8h18v4H3z M5 12v9h14v-9M12 8v13M12 8C2 8 6-3 12 8c6-11 10 0 0 0',
+  badge:'M8 14 6 22l6-3 6 3-2-8 M19 9a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+  add:'M5 12h14M12 5v14',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+  person:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2q0-5 8-5t8 5v2',
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20',
+  download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',shield:'M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 11l3 3 5-5',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  users:'M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2q0-5 7-5t7 5v2M17 4q6 3 0 7m1 4q4 1 4 6'
+ };
+ const glyph=k=>paths[k]?'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>':icon(k);
+ $('dlbox').querySelector('.dlfile').insertAdjacentHTML('afterbegin',glyph('download'));
+ let page='main',opener,pausedGame,clock;
+ function row(key,label,detail,mark,action){
+  const link=typeof action==='string',el=document.createElement(link?'a':'button');
+  el.className='btn menu-row';el.dataset.item=key;
+  el.setAttribute('aria-label',label);
+  el.innerHTML=glyph(mark)+'<span><b></b><small></small></span>'+icon('ChevronRight');
+  el.querySelector('b').textContent=label;
+  el.querySelector('small').textContent=detail;
+  if(link)el.href=action;else el.onclick=action;
+  items.append(el);return el;
+ }
+ function tick(){
+  if(page!=='main'||more.hidden)return;
+  const seconds=Math.max(0,Math.floor((D.challenge().next-Date.now())/1000));
+  const time=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  items.querySelector('[data-item=compete] small').textContent=t('nextIn',{time});
+ }
+ function leave(){
+  more.hidden=true;clearInterval(clock);
+  if(pausedGame&&pausedGame===F.current()&&pausedGame.state==='pause')pausedGame.state='play';
+  pausedGame=null;
+  if($('stage').classList.contains('d3'))$('gframe').contentWindow?.postMessage({t:'forkade-pause',paused:false},'*');
+  opener?.focus({preventScroll:true});
+ }
+ function run(id){leave();$(id).click();}
+ function view(next,focus){
+  page=next;items.replaceChildren();sheet.scrollTop=0;$('dlbox').hidden=true;
+  back.innerHTML=icon(page==='main'?'X':ArcadeText.dir==='rtl'?'ArrowRight':'ArrowLeft');
+  back.setAttribute('aria-label',t(page==='main'?'close':'back'));
+  sheet.classList.toggle('subpage',page!=='main');
+  title.textContent=page==='main'?ArcadeText.t('home.menu'):t(page);
+  $('pf-cores').hidden=page!=='main';
+  const group=(id,desc,mark)=>row(id,t(id),t(desc),mark,()=>view(id));
+  if(page==='main'){
+   group('games','pick','LayoutGrid');group('rewards','rewardList','star');
+   group('compete','challenges','Swords');group('settings','settingList','Settings');tick();
+  }else if(page==='games'){
+   row('all',ArcadeText.t('home.all'),t('pick'),'LayoutGrid',()=>{leave();if($('stage').classList.contains('d3'))ForkadeStage.close();allGames();});
+  }else if(page==='rewards'){
+   row('locker',t('locker'),t('looks'),'LockKeyhole',()=>run('open-locker'));
+   for(const [key,hint,mark,id] of [['machine','luck','prize','prize-machine'],['badges','earned','badge','badges']])
+    row(key,t(key),t(hint),mark,()=>{run('open-locker');$(id).scrollIntoView({block:'start'});});
+   if(!$('daily-claim').hidden)row('claim',t('claim'),'','Trophy',()=>run('daily-claim'));
+  }else if(page==='compete'){
+   row('ranks',t('ranks'),t('weekly'),'Trophy',()=>run('open-ranks'));
+   row('daily',t('challenges'),t('daily'),'Swords',()=>run('daily-challenge'));
+   row('forge',t('create'),t('friend'),'add',()=>run('open-forge'));
+  }else if(page==='settings'){
+   row('sound',t('sound'),t('mute'),'sound',()=>{leave();F.openSettings();});
+   row('nick',ArcadeText.t('settings.nick'),t('shown'),'person',()=>{leave();F.openSettings();$('playername').focus();});
+   const picker=sources.querySelector('.wl-launch');
+   row('lang',ArcadeText.t('picker.title'),picker?.querySelector('small')?.textContent||'','globe',()=>{
+    picker?.click();
+    document.querySelector('dialog[open]')?.addEventListener('close',()=>items.querySelector('[data-item=lang]')?.focus(),{once:true});
+   });
+   row('install',t('install'),'','download',()=>{$('install').click();$('dlbox').scrollIntoView({block:'nearest'});});
+   row('rules',t('policies'),'','shield',()=>view('policies'));
+  }else{
+   row('fair',t('fair'),'','shield','fair.html');
+   row('terms',ArcadeText.t('gallery.terms'),'','book','terms.html');
+   row('privacy',ArcadeText.t('gallery.data'),'','LockKeyhole','privacy.html');
+   row('guidelines',ArcadeText.t('gallery.rules'),'','users','guidelines.html');
   }
-  $('pf-return').innerHTML=icon('Play')+(document.querySelector('#skyhop-route')?ArcadeText.t('menu.game'):ArcadeText.t('menu.back'));
- more.hidden=false;F.showLauncherCores($('pf-cores'),n=>ArcadeText.cores('saved',n));}
- $('pf-all').onclick=allGames;$('pf-more').onclick=$('pf-gallery-more').onclick=openMore;$('pf-home-back').onclick=showHome;$('pf-more-close').onclick=()=>more.hidden=true;more.onclick=e=>{if(e.target===more)more.hidden=true;};more.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();more.hidden=true;}});
- for(const el of [document.querySelector('.wallet .settings-button'),$('open-ranks'),$('daily-challenge'),$('open-locker'),$('open-forge'),$('daily-claim'),$('install')])if(el){$('pf-more-items').append(el);if(el.id!=='install')el.addEventListener('click',()=>more.hidden=true);}
- $('open-locker').insertAdjacentHTML('afterend','<h3>'+ArcadeText.t('menu.options')+'</h3>');
- for(const [label,id]of [[ArcadeText.t('menu.machine'),'prize-machine'],[ArcadeText.t('menu.badges'),'badges']]){const b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=()=>{more.hidden=true;$('open-locker').click();$(id).scrollIntoView({block:'start'});};$('pf-more-items').append(b);}
- more.querySelector('.sheet').append($('dlbox'));$('more-games').hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);const rumble=document.querySelector('.rumble-hero');if(rumble){$('grid').prepend(rumble);rumble.querySelector('h3').textContent='Echo Rumble';rumble.querySelector('.desc').textContent=ArcadeText.t('menu.rumble');}
+  (items.querySelector('[data-item="'+focus+'"]')||back).focus({preventScroll:true});
+ }
+ function controls(){return [...sheet.querySelectorAll('button,a[href]')].filter(el=>el.getClientRects().length&&!el.disabled);}
+ function move(delta){
+  const list=controls(),i=list.indexOf(document.activeElement);
+  list[(i+delta+list.length)%list.length]?.focus();
+ }
+ function controller(){
+  if(more.hidden)return;
+  if(document.querySelector('dialog[open]')){requestAnimationFrame(controller);return;}
+  const pad=Array.from(navigator.getGamepads?.()||[]).find(Boolean);
+  const down=n=>pad?.buttons[n]?.pressed;
+  const cmd=down(1)?'back':down(0)?'select':down(12)||pad?.axes[1]<-.6?'up':down(13)||pad?.axes[1]>.6?'down':'';
+  if(cmd&&cmd!==lastPad){
+   if(cmd==='back')back.click();
+   else if(cmd==='select'&&sheet.contains(document.activeElement))document.activeElement.click();
+   else if(cmd==='up'||cmd==='down')move(cmd==='up'?-1:1);
+  }
+  lastPad=cmd;requestAnimationFrame(controller);
+ }
+ let lastPad='';
+ function openMore(event){
+  if(!more.hidden)return;
+  opener=event.currentTarget;
+  const game=F.current();
+  if(game?.state==='play'&&!$('skyhop-route')){pausedGame=game;game.state='pause';}
+  if($('stage').classList.contains('d3'))$('gframe').contentWindow?.postMessage({t:'forkade-pause',paused:true},'*');
+  F.Input.release();more.hidden=false;
+  F.showLauncherCores($('pf-cores'),n=>ArcadeText.cores('saved',n));
+  $('pf-return').innerHTML=icon('Play')+t('game');
+  view('main');clock=setInterval(tick,1000);requestAnimationFrame(controller);
+ }
+ $('pf-all').onclick=allGames;$('pf-more').onclick=$('pf-gallery-more').onclick=stageMenu.onclick=openMore;
+ $('pf-home-back').onclick=showHome;$('pf-return').onclick=leave;
+ back.onclick=()=>page==='main'?leave():page==='policies'?view('settings','rules'):view('main',page);
+ more.onclick=e=>{if(e.target===more)leave();};
+ more.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  if(!e.defaultPrevented&&['ArrowUp','ArrowDown','Tab'].includes(e.key)){
+   e.preventDefault();move(e.key==='ArrowUp'||e.shiftKey?-1:1);
+  }
+ });
+ $('more-games').hidden=true;document.querySelectorAll('#grid .card').forEach(c=>c.hidden=false);const rumble=document.querySelector('.rumble-hero');if(rumble){$('grid').prepend(rumble);rumble.querySelector('h3').textContent='Echo Rumble';rumble.querySelector('.desc').textContent=ArcadeText.t('menu.rumble');}
  function start(choice,playlist=false){changing=true;try{F.stop(true);home.hidden=true;document.body.classList.remove('pf-gallery');seen();if(!playlist){session=null;state.last=choice.game;write(KEY,state);}const seed='forkade-route-v1:'+choice.game+':'+choice.level;runGame(choice.game,{playFirst:true,seed,demoLevels:choice.game==='demo',breakerLevels:choice.game==='breaker',skyhopRoute:choice.game==='skyhop'?{level:choice.level,onComplete:playlist?advance:null}:undefined});const g=F.current();if(g.campaign){const c=g.campaign;if(playlist){c.commit=()=>{};c.map=()=>F.stop();c.root.addEventListener('click',e=>{const id=e.target.closest('button')?.id;if([choice.game==='demo'?'dc-fire':'bc-launch',choice.game==='demo'?'dc-map-back':'bc-map-back'].includes(id)&&c.sim.phase==='clear'){e.preventDefault();e.stopImmediatePropagation();advance();}},true);}c.start(choice.level);}}finally{changing=false;}}
  function advance(){if(!session)return;session.results.push({game:session.stages[session.index].game,level:session.stages[session.index].level,seconds:Math.round(session.seconds||0)});session.index++;if(session.index<3){session.seconds=0;start(session.stages[session.index],true);}else{const recap=session;changing=true;F.stop();changing=false;showHome();$('pf-recap-list').replaceChildren(...recap.results.map(x=>{const li=document.createElement('li');li.textContent=ArcadeText.t('home.recap',{game:names[x.game],n:x.level,seconds:x.seconds});return li;}));$('pf-recap').hidden=false;document.querySelector('.pf-feature').hidden=true;document.querySelector('.pf-daily').hidden=true;$('pf-recap-close').focus();}}
  $('pf-today').onclick=()=>{const p=M.playlist(D.date());session={...p,index:0,results:[],seconds:0};start(p.stages[0],true);};$('pf-recap-close').onclick=()=>{$('pf-recap').hidden=true;document.querySelector('.pf-feature').hidden=false;document.querySelector('.pf-daily').hidden=false;showHome();};
