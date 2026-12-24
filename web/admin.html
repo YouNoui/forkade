@@ -43,6 +43,10 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
 #tab-stats .card:nth-child(3n+2) i{background:#cba5ff26;color:#dcbaff}
 #tab-stats .card:nth-child(3n) i{background:#7cfed926;color:#82ffda}
 #tab-stats i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#credentials:not([hidden]){display:grid;gap:14px;width:min(100%,420px)}
+#credentials label{display:grid;gap:6px;min-width:0}
+#credentials input{width:100%;min-width:0;min-height:48px;font-size:16px}
+#msg{overflow-wrap:anywhere}
 </style><link rel="stylesheet" href="/ui.css">
 <link href="/world.css" rel="stylesheet"><script src="/arcade-messages.js"></script><script src="/locale.js"></script><script src="/world.js" defer></script></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
   <path id="stat-eye" d="M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/>
@@ -59,9 +63,13 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
 <h1><arcade-label msg="admin.title"></arcade-label></h1>
 <div class="sub">Younes Noui · hello@iamynoui.com · <arcade-label msg="admin.owner"></arcade-label></div><a href="/"><arcade-label msg="docs.back"></arcade-label></a>
 <div class="row">
-  <input id="key" type="password" dir="ltr" autocomplete="current-password">
+  <div id="credentials">
+    <label><arcade-label msg="admin.email"></arcade-label><input id="email" dir="ltr" type="email" autocomplete="username"></label>
+    <label><arcade-label msg="admin.key"></arcade-label><input id="key" dir="ltr" type="password" autocomplete="current-password"></label>
+    <label><arcade-label msg="admin.otp"></arcade-label><input id="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+  </div>
   <select id="days"><option value="7"></option><option value="30" selected></option><option value="90"></option></select>
-  <button class="btn btn-pop" id="go"><arcade-label msg="admin.unlock"></arcade-label></button><button class="btn" id="lock" hidden><arcade-label msg="admin.lock"></arcade-label></button> <span id="msg"></span>
+  <button class="btn btn-pop" id="go"><arcade-label msg="admin.unlock"></arcade-label></button><button class="btn" id="lock" hidden><arcade-label msg="admin.lock"></arcade-label></button> <span id="msg" role="status"></span>
 </div>
 <div id="out" hidden><nav id="admin-nav"><button class="btn" data-tab="stats" aria-pressed="true"><arcade-label msg="admin.stats"></arcade-label></button><button class="btn" data-tab="moderation" aria-pressed="false"><arcade-label msg="admin.mod"></arcade-label></button><button class="btn" data-tab="promo" aria-pressed="false"><arcade-label msg="admin.promo"></arcade-label></button></nav><section id="tab-stats">
   <div id="count-time" role="status"></div>
@@ -103,16 +111,30 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
   const NAMES = { "rumble-normal":"Rumble Normal", "rumble-hard":"Rumble Hard", "rumble-insane":"Rumble Insane", "rumble-nightmare":"Rumble Nightmare", rumble:"Echo Rumble", skyhop: "Sky Hop", swarm: "Neon Swarm", striker: "Sky Striker", breaker: "Pulse Breaker", trail: "Echo Trail",
     drift: "Driftstorm", prism: "Prism Stacks", match: "Core Match", wrecker: "Tower Wrecker", glass: "Glass City", demo: "Demolition Chain", echo3d: "Echo 3D", rampage: "Rampage 3D", playground: "Playground" };
   const $ = id => document.getElementById(id), api = (location.protocol === "file:" ? "https://playforkade.com" : "") + "/api/stats";
-  try { $("key").value = sessionStorage.getItem("forkade-stats-key") || ""; } catch (_) {}
+  let sessionToken='', expiry;
+  const authHeaders=()=>({Authorization:'Bearer '+sessionToken});
+  try { sessionStorage.removeItem("forkade-stats-key"); } catch (_) {}
   try{localStorage.removeItem('forkade-stats-key');}catch(_){}
   async function bounded(url,options={}){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),7000);try{return await fetch(url,{...options,signal:ctl.signal});}catch(e){throw Error(e.name==='AbortError'?adminText('timeout'):adminText('connection'));}finally{clearTimeout(timer);}}
   async function load() {
-    const epoch=adminEpoch; const key = $("key").value.trim(); if (!key) { $("msg").textContent = adminText('enter'); return; }
+    const epoch=adminEpoch;
     $("msg").textContent = adminText('waiting');$("go").disabled=true;if(!$("out").hidden)$("go").textContent=adminText('refreshing');$("out").setAttribute("aria-busy","true");
     try {
-      const r = await bounded(`${api}?days=${$("days").value}&overview=1`,{headers:{"X-Stats-Key":key}});
+      if (!sessionToken) {
+        const reply=await bounded('/api/admin-session',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({action:'login',email:$('email').value,password:$('key').value,code:$('otp').value})
+        });
+        $('key').value='';$('otp').value='';
+        const data=await reply.json();
+        if(epoch!==adminEpoch)return;
+        if(!reply.ok||!data.token)throw Error(adminText('enter'));
+        sessionToken=data.token;
+        $('credentials').hidden=true;$('lock').hidden=false;
+        expiry=setTimeout(()=>$('lock').click(),data.expiresIn*1000);
+      }
+      const r = await bounded(`${api}?days=${$("days").value}&overview=1`,{headers:authHeaders()});
       const d = await r.json(); if(epoch!==adminEpoch)return; if (!r.ok) throw new Error(d.error || adminText('failed'));
-      try { sessionStorage.setItem("forkade-stats-key", key); } catch (_) {}
       const plays = {};
       if(d.counts) showOwnerCounts(d.counts);
       d.days.forEach(x => Object.entries(x.plays).forEach(([g, n]) => plays[g] = (plays[g] || 0) + n));
@@ -130,19 +152,19 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
         const rate=first&&returned<=first?Math.floor(returned*100/first)+'%':adminText('unreliable');
         return '<p>'+adminText('group',{group:b,plays,rate,repeat:returned,first})+'</p>';}).join('');
       $("out").hidden = false; $("lock").hidden=false; $("go").textContent=adminText('refresh'); $("go").classList.remove("btn-pop"); $("msg").textContent = "";
-      loadReports(key);loadForges(key);
+      loadReports();loadForges();
     } catch (err) { $("out").hidden=true; $("go").classList.add("btn-pop"); $("msg").textContent = err.message; } finally {$("go").textContent=$("out").hidden?adminText('unlock'):adminText('refresh');$("go").disabled=false;$("out").removeAttribute("aria-busy");}
   }
   const lbApi = api.replace("/api/stats", "/api/leaderboard");
   const escH = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  async function modCall(key, body) {
-    const r = await bounded(lbApi, { method: "POST", headers: { "Content-Type": "application/json", "X-Stats-Key":key }, body: JSON.stringify({ action: "moderate", ...body }) });
+  async function modCall(body) {
+    const r = await bounded(lbApi, { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ action: "moderate", ...body }) });
     const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || adminText('failed')); return j;
   }
-  async function loadReports(key) {
+  async function loadReports() {
     const box = $("mod");
     try {
-      const { reports, pending = [], history = [] } = await modCall(key, { do: "list" });
+      const { reports, pending = [], history = [] } = await modCall({ do: "list" });
       $('mod-history').innerHTML=history.map(x=>'<p>'+escH(x.action)+' · '+escH(x.source)+' · '+escH(x.reason)+'</p>').join('')||adminText('empty');
       $('pending').innerHTML = pending.length ? pending.map(p => `<div class="r"><b>${escH(p.name)}</b><span>${escH(p.game)}: ${num(p.score)} (${adminText('previous',{score:p.previous})})</span><button class="btn" data-do="approve-score" data-game="${escH(p.game)}" data-t="${p.pid}"><arcade-label msg="admin.approve"></arcade-label></button><button class="btn" data-do="reject-score" data-game="${escH(p.game)}" data-t="${p.pid}"><arcade-label msg="admin.reject"></arcade-label></button></div>`).join('') : adminText('clean');
       box.innerHTML = reports.length ? reports.map(r => `<div class="r"><b>${escH(r.name)}</b><span class="c">${adminText('reports',{n:r.reports})}</span>
@@ -157,12 +179,13 @@ body:has(#out:not([hidden])) #go{background:var(--panel2);color:var(--text);box-
     if (b.dataset.do === "remove" && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = adminText('confirm',{name:b.closest('.r').querySelector('b').textContent}); return; }
     const reason=$("mod-reason").value.trim();if(reason.length<3){$("msg").textContent=adminText('required');$("mod-reason").focus();return;}
     b.disabled = true;
-    try { await modCall($("key").value.trim(), { do: b.dataset.do, target: b.dataset.t, game: b.dataset.game, reason, source:$("mod-source").value }); loadReports($("key").value.trim()); }
+    try { await modCall({ do: b.dataset.do, target: b.dataset.t, game: b.dataset.game, reason, source:$("mod-source").value }); loadReports(); }
     catch (err) { b.disabled = false; b.textContent = err.message; }
   });
-  async function loadForges(key){try{const r=await bounded('/api/forge',{method:'POST',headers:{'Content-Type':'application/json','X-Stats-Key':key},body:JSON.stringify({action:'moderate',do:'list'})});const j=await r.json();if(!r.ok)throw Error(j.error);$('forge-reports').innerHTML=j.items.map(f=>'<div class="r"><b>'+escH(f.name)+'</b><span>'+adminText('reports',{n:f.reports})+(f.hidden?' · '+adminText('hidden'):'')+'</span><button class="btn" data-forge="'+f.code+'" data-action="hide"><arcade-label msg="admin.hideItem"></arcade-label></button><button class="btn" data-forge="'+f.code+'" data-action="dismiss"><arcade-label msg="admin.restore"></arcade-label></button></div>').join('')||adminText('noForge');}catch(e){$('forge-reports').textContent=e.message;}}
-  $('forge-reports').onclick=async e=>{const b=e.target.closest('[data-forge]');if(!b)return;const reason=$('mod-reason').value.trim();if(reason.length<3){$('msg').textContent=adminText('required');return;}b.disabled=true;try{const r=await bounded('/api/forge',{method:'POST',headers:{'Content-Type':'application/json','X-Stats-Key':$('key').value.trim()},body:JSON.stringify({action:'moderate',do:b.dataset.action,code:b.dataset.forge,reason,source:$('mod-source').value})});const j=await r.json();if(!r.ok)throw Error(j.error);await loadForges($('key').value.trim());}catch(err){$('msg').textContent=err.message;b.disabled=false;}};
-  $("go").addEventListener("click", load); $("key").addEventListener("keydown", e => { if (e.key === "Enter") load(); });
-  if ($("key").value) load();
+  async function loadForges(){try{const r=await bounded('/api/forge',{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({action:'moderate',do:'list'})});const j=await r.json();if(!r.ok)throw Error(j.error);$('forge-reports').innerHTML=j.items.map(f=>'<div class="r"><b>'+escH(f.name)+'</b><span>'+adminText('reports',{n:f.reports})+(f.hidden?' · '+adminText('hidden'):'')+'</span><button class="btn" data-forge="'+f.code+'" data-action="hide"><arcade-label msg="admin.hideItem"></arcade-label></button><button class="btn" data-forge="'+f.code+'" data-action="dismiss"><arcade-label msg="admin.restore"></arcade-label></button></div>').join('')||adminText('noForge');}catch(e){$('forge-reports').textContent=e.message;}}
+  $('forge-reports').onclick=async e=>{const b=e.target.closest('[data-forge]');if(!b)return;const reason=$('mod-reason').value.trim();if(reason.length<3){$('msg').textContent=adminText('required');return;}b.disabled=true;try{const r=await bounded('/api/forge',{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({action:'moderate',do:b.dataset.action,code:b.dataset.forge,reason,source:$('mod-source').value})});const j=await r.json();if(!r.ok)throw Error(j.error);await loadForges();}catch(err){$('msg').textContent=err.message;b.disabled=false;}};
+  $("go").addEventListener("click", load); $("key").addEventListener("keydown", e => { if (e.key === "Enter") $("go").click(); });
+  $("otp").addEventListener("keydown", e => { if (e.key === "Enter") $("go").click(); });
+  window.addEventListener("pagehide", () => { if(sessionToken) $("lock").click(); });
 </script>
 <script src="admin.js"></script></main><footer><div data-world-row=""></div></footer></body></html>

@@ -29,13 +29,13 @@ c.used=c.used+1; redis.call('SADD',KEYS[2],ARGV[3]); redis.call('HSET',KEYS[1],c
 return cjson.encode({ok=true,receipt=receipt})`;
 const RATE=`-- forkade-promo-rate-v1
 local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],60) end; return n`;
-function send(res,status,body){res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Access-Control-Allow-Headers','Content-Type,X-Stats-Key');res.setHeader('Access-Control-Allow-Methods','POST,OPTIONS');res.end(JSON.stringify(body));}
+function send(res,status,body){res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Access-Control-Allow-Methods','POST,OPTIONS');res.end(JSON.stringify(body));}
 const body=req=>Security.body(req,8192);
 module.exports=async(req,res)=>{
   if(req.method==='OPTIONS')return send(res,204,{});if(req.method!=='POST')return send(res,405,{error:'Use POST.'});
   let b;try{b=await body(req);if(!b||typeof b!=='object'||Array.isArray(b))throw Error();}catch(e){return send(res,e.status||400,{error:'Invalid request.'});}
   const owner=['create','list','enable','delete','generate'].includes(b.action);
-  const R=LB.redis();if(owner){try{const auth=await Security.owner(req,R);if(auth!==200)return send(res,auth,{error:auth===429?'Too many wrong keys. Try again in ten minutes.':'Wrong key.'});}catch{return send(res,503,{error:'Owner access is unavailable.'});}}
+  const R=LB.redis();if(owner){try{const auth=await Security.owner(req,R);if(auth!==200)return send(res,auth,{error:auth===429?'Too many attempts. Try again in ten minutes.':'Sign in again.'});}catch{return send(res,503,{error:'Owner access is unavailable.'});}}
   if(!owner&&b.action!=='redeem')return send(res,400,{error:'Unknown action.'});
   if(b.action==='generate')return send(res,200,{code:generate()});
   if(!R)return send(res,503,{error:'Codes are unavailable. Try again later.'});

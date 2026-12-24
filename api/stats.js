@@ -1,12 +1,12 @@
 // FORKADE stats - privacy-friendly, first-party counting (same approach as Breekit).
 //
 //   POST /api/stats  { e: "visit" | "play", game? }   -> counts one event (no cookies, no IP stored)
-//   GET  /api/stats?days=30 + X-Stats-Key header   -> owner-only daily totals
+//   GET  /api/stats?days=30 + short-lived owner session   -> owner-only daily totals
 //
 // A visitor is de-duplicated per day with a salted hash of network address + browser,
 // stored only inside a HyperLogLog (an approximate counter that cannot be reversed),
 // and the salt changes every day. No raw IPs, no cookies, no ids, no ad trackers.
-// Needs the same Upstash env vars as the rankings, plus STATS_KEY (any long secret) for the owner view.
+// Needs the same Upstash env vars as the rankings, plus OWNER_AUTH for the owner view.
 
 const crypto = require("crypto");
 const GAMES = ["skyhop", "swarm", "striker", "breaker", "trail", "drift", "prism", "match", "wrecker", "glass", "demo", "echo3d", "rampage", "rumble", "playground"];
@@ -20,7 +20,7 @@ function send(res, code, body) {
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Stats-Key");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Cache-Control", "no-store");
   res.end(JSON.stringify(body));
 }
@@ -58,7 +58,7 @@ module.exports = async function handler(req, res) {
     }
     if (req.method === "GET") {
       const q = new URL(req.url, "http://x").searchParams;
-      const auth=await Security.owner(req,R);if(auth!==200)return send(res,auth,{error:auth===429?'Too many wrong keys. Try again in ten minutes.':'Wrong key.'});
+      const auth=await Security.owner(req,R);if(auth!==200)return send(res,auth,{error:auth===429?'Too many attempts. Try again in ten minutes.':'Sign in again.'});
       const value=q.get('days')??'30';if(!/^[1-9][0-9]?$/.test(value)||Number(value)>90)return send(res,400,{error:'Choose 1–90 days.'});const n=Number(value);
       const overview = q.get('overview') === '1', now = Date.now();
       const days = []; for (let i = (overview ? Math.max(n,30) : n) - 1; i >= 0; i--) { const t = new Date(now); t.setUTCDate(t.getUTCDate() - i); days.push(day(t)); }

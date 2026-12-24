@@ -50,6 +50,14 @@ class Redis {
       default:throw Error('Unsupported Redis command '+op);
     }
   }
+  ownerHeaders(){
+    const auth=require('../lib/admin-auth');
+    const token=require('node:crypto').randomBytes(32).toString('base64url');
+    process.env.OWNER_AUTH ||= 'synthetic-test-only';
+    const prefix=process.env.VERCEL_ENV==='preview'?'preview:'+(process.env.VERCEL_GIT_COMMIT_REF||'forkade')+':':'';
+    this.run(['SET',prefix+auth.sessionKey(token),auth.revision(),'EX',900]);
+    return {authorization:'Bearer '+token};
+  }
   install(){process.env.KV_REST_API_URL='https://redis.test';process.env.KV_REST_API_TOKEN='test-only';const original=global.fetch;
     global.fetch=async(url,opts)=>String(url).startsWith('https://redis.test')?new Response(JSON.stringify(JSON.parse(opts.body).map(c=>({result:this.run(c)})))):original(url,opts);
     return ()=>{global.fetch=original;};

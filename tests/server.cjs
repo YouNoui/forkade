@@ -2,12 +2,17 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {Redis}=require('./redis.cjs');
 const HEADERS=(JSON.parse(fs.readFileSync(path.resolve(__dirname,'..','vercel.json'),'utf8')).headers||[])
   .map(r=>({re:new RegExp('^'+r.source.replace(/\(\.\*\)/g,'.*').replace(/\./g,'\\.').replace(/\\\.\*/g,'.*')+'$'),headers:r.headers}));
-function server(){const db=new Redis();const restore=db.install();process.env.STATS_KEY='owner-test';process.env.PROMO_SALT='test-promo-salt';
+function server(){const db=new Redis();const restore=db.install();require('./owner-fixture.cjs').configure();process.env.PROMO_SALT='test-promo-salt';
  const root=path.resolve(__dirname,'..'),types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.webmanifest':'application/manifest+json'};
  const app=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost'),p=url.pathname;
+  if(p==='/api/language-hint'){
+    res.status=n=>{res.statusCode=n;return res;};
+    res.json=data=>res.end(JSON.stringify(data));
+    return require('../api/language-hint')(req,res);
+  }
   if(p.startsWith('/api/')){let data='';for await(const x of req)data+=x;try{req.body=JSON.parse(data||'{}');}catch{req.body={};}
-    const fn=({'/api/leaderboard':require('../api/leaderboard'),'/api/stats':require('../api/stats'),'/api/rumble':require('../api/rumble'),'/api/forge':require('../api/forge'),'/api/promo':require('../api/promo'),'/api/coop':require('../api/coop')})[p];if(!fn){res.statusCode=404;return res.end('{}');}return fn(req,res);}
+    const fn=({'/api/admin-session':require('../api/admin-session'),'/api/leaderboard':require('../api/leaderboard'),'/api/stats':require('../api/stats'),'/api/rumble':require('../api/rumble'),'/api/forge':require('../api/forge'),'/api/promo':require('../api/promo'),'/api/coop':require('../api/coop')})[p];if(!fn){res.statusCode=404;return res.end('{}');}return fn(req,res);}
   // Honor exact deployed rewrites, so generator regressions cannot be hidden by a test-only route.
   const rewrite=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8')).rewrites.find(r=>r.source===p);
   let file=p.startsWith('/dist/')?path.join(root,p):path.join(root,'web',rewrite?.destination||p);
