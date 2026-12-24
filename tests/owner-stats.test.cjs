@@ -2,7 +2,7 @@ const {Redis,request}=require('./redis.cjs');
 const stats=require('../api/stats'),daily=require('../web/daily');
 async function seed(){
  const db=new Redis(),restore=db.install();
- process.env.STATS_KEY='fixture-owner';
+
  delete process.env.VERCEL_ENV;
  try{
   for(let i=0;i<1002;i++)db.run(['ZADD','lb:swarm:all',String(i),'device-'+i]);
@@ -11,7 +11,7 @@ async function seed(){
   db.run(['HSET','lb:names','unranked-fixture','fixture']);
   db.run(['HSET','lb:reported','device-1','swarm|fixture']);
   for(let i=0;i<31;i++)db.run(['INCR','st:'+daily.date(Date.now()-i*86400000)+':visits']);
-  const result=await request(stats,'GET',{},'/api/stats?overview=1&days=7',{'x-stats-key':'fixture-owner'});
+  const result=await request(stats,'GET',{},'/api/stats?overview=1&days=7',db.ownerHeaders());
   return result;
  }finally{restore()}
 }

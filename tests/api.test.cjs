@@ -5,8 +5,8 @@ test('Singapore daily rollover is deterministic',()=>{
   assert.equal(a.date,'2026-11-18');assert.equal(b.date,'2026-11-19');assert.notEqual(a.game,b.game);assert.equal(a.next,Date.parse('2026-11-18T16:00:00Z'));
 });
 test('real handlers: consent, run binding, replay, speed, expiry, daily, moderation and deletion',async()=>{
- const redis=new Redis(),restore=redis.install(),realNow=Date.now;let now=Date.parse('2026-11-18T03:00:00Z');Date.now=()=>now;process.env.STATS_KEY='owner-test';
- let seed;const pid='a'.repeat(32),other='b'.repeat(32),call=({key,...body})=>request(handler,'POST',{pid,seed,...body},'/api/leaderboard',{'x-stats-key':key});
+ const redis=new Redis(),restore=redis.install(),realNow=Date.now;let now=Date.parse('2026-11-18T03:00:00Z');Date.now=()=>now;
+ let seed;const pid='a'.repeat(32),other='b'.repeat(32),call=({key,...body})=>request(handler,'POST',{pid,seed,...body},'/api/leaderboard',key==='owner-test'?redis.ownerHeaders():{});
  const start=async(game='skyhop',extra={})=>{now+=9000;const r=await call({action:'start',game,...extra});assert.equal(r.status,200);seed=r.body.seed;return r.body.token;};
  try{
   assert.equal((await request(stats,'POST',{e:'play',game:'skyhop'},'/api/stats')).status,204);assert.equal(redis.data.size,0);
@@ -29,5 +29,5 @@ test('real handlers: consent, run binding, replay, speed, expiry, daily, moderat
   await request(handler,'DELETE',{pid});assert.equal((await request(handler,'GET',{},`/api/leaderboard?game=${d.game}&period=daily`)).body.top.length,0);
   token=await start();now+=20000;
   const results=await Promise.all([call({game:'skyhop',score:100,name:'Tester',token}),call({game:'skyhop',score:100,name:'Tester',token})]);assert.equal(results.filter(r=>r.status===200).length,1);
- }finally{restore();Date.now=realNow;delete process.env.STATS_KEY;}
+ }finally{restore();Date.now=realNow;}
 });

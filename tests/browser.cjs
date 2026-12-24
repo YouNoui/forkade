@@ -89,7 +89,7 @@ const {chromium,webkit}=require('playwright'),serve=require('./server.cjs');
   assert.match(await a.locator('#confirm-text').innerText(),/removes every score you posted/);await a.locator('#confirm-no').click();
   await a.locator('#confirm').waitFor({state:'hidden'});assert.match(await a.locator('#rlist').textContent(),/Tester/,'cancel keeps scores');
   await a.evaluate(()=>document.getElementById('close-ranks').click());
-  await a.goto(base+'/stats.html');await a.locator('#key').fill('owner-test');await a.locator('#go').click();await a.locator('#out').waitFor({state:'visible'});
+  await a.goto(base+'/stats.html');await require('./owner-fixture.cjs').fill(a);await a.locator('#go').click();await a.locator('#out').waitFor({state:'visible'});
   await a.goto(base);await a.waitForFunction(()=>window.Forkade);await a.evaluate(()=>document.getElementById('open-ranks').click());await a.waitForTimeout(800);
   await a.evaluate(()=>document.getElementById('forget').click());await a.locator('#confirm-yes').click();
   await a.waitForFunction(()=>/Removed/.test(document.getElementById('forget').textContent));

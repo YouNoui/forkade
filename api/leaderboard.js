@@ -66,7 +66,7 @@ function send(res, code, body) {
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Access-Control-Allow-Origin", "*");          // public data; lets the one-file build use it
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,DELETE,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Stats-Key");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Cache-Control", "no-store");   // always fresh: deletes and new posts show at once
   res.end(JSON.stringify(body));
 }
@@ -92,7 +92,6 @@ async function report(R, b, req, res, week) {
   if (n >= HIDE_AFTER) await R([["SADD", "lb:hidden", target]]);
   return send(res, 200, { ok: true, counted: added === 1 });
 }
-const ownerOk = Security.ownerOk;
 async function auditModeration(R,b){
   await R([['HSET','lb:moderation-history',crypto.randomUUID(),JSON.stringify({action:b.do,target:b.target,source:b.source,reason:b.reason,at:Date.now()})],['EXPIRE','lb:moderation-history','7776000'],['SET','lb:notice:'+b.target,JSON.stringify({action:b.do,reason:b.reason,at:Date.now()}),'EX','5184000']]);
   const [flat]=await R([['HGETALL','lb:moderation-history']]);const rows=[];for(let i=0;i<flat.length;i+=2)rows.push([flat[i],JSON.parse(flat[i+1])]);rows.sort((a,b)=>b[1].at-a[1].at);
@@ -186,7 +185,7 @@ module.exports = async function handler(req, res) {
     if (req.method === "POST") {
       const b = await readBody(req);
       if (b.action === "report") return report(R, b, req, res, week);
-      if (b.action === "moderate") { const auth=await Security.owner(req,R); if(auth!==200)return send(res,auth,{error:auth===429?"Too many wrong keys. Try again in ten minutes.":"Wrong key."}); return moderate(R,b,res,week); }
+      if (b.action === "moderate") { const auth=await Security.owner(req,R); if(auth!==200)return send(res,auth,{error:auth===429?"Too many attempts. Try again in ten minutes.":"Sign in again."}); return moderate(R,b,res,week); }
       // round start: anonymous on purpose (no player id), so it runs before the id check
       if (b.action === 'start') {
         if (!validGame(b.game)) return send(res, 400, { error: "Unknown game." });
@@ -246,6 +245,6 @@ async function saveReplay(R,pid,date,score,replay,name,game='rumble'){
  const key=`rumble:replay:${date}:${game==='rumble'?'':game+':'}${pid}`;const [old]=await R([['GET',key]]);if(old&&JSON.parse(old).score>score)return JSON.parse(old).friend||null;
  const friend=crypto.randomBytes(12).toString('hex');await R([['SET',key,JSON.stringify({score,...replay,name,friend}),'EX',String(ttl)],['SET','rumble:friend:'+friend,JSON.stringify({key,pid,date,game}),'EX',String(ttl)]]);return friend;
 }
-module.exports.redis=redis;module.exports.ownerOk=ownerOk;module.exports.auditModeration=auditModeration;
+module.exports.redis=redis;module.exports.auditModeration=auditModeration;
 
 module.exports.rankedGames = Object.keys(CAPS);

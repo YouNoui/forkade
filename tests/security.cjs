@@ -2,9 +2,9 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs');
 const {Redis,request}=require('./redis.cjs'),LB=require('../api/leaderboard'),promo=require('../api/promo'),forge=require('../api/forge'),stats=require('../api/stats'),ghosts=require('../api/rumble'),S=require('../lib/security'),Rules=require('../web/rumble-rules');
 const owner='local-security-owner-'.repeat(3),pid='a'.repeat(32),other='b'.repeat(32),fuzz=[-1,0,Infinity,NaN,'1e3','words',[],{},'x'.repeat(300001)];
-async function api(){const db=new Redis(),restore=db.install(),clock=Date.now;let now=clock(),address=1;Date.now=()=>now;process.env.STATS_KEY=owner;process.env.PROMO_SALT='isolated-security-promo-salt';
+async function api(){const db=new Redis(),restore=db.install(),clock=Date.now;let now=clock(),address=1;Date.now=()=>now;process.env.PROMO_SALT='isolated-security-promo-salt';
  const call=(fn,method,body={},url='/api/leaderboard',headers={})=>request(fn,method,body,url,{'x-real-ip':'192.0.2.'+(address++%250+1),...headers});
- const auth={'x-stats-key':owner},seedKey=t=>'run:'+crypto.createHash('sha256').update(t).digest('hex');
+ const auth=db.ownerHeaders(),seedKey=t=>'run:'+crypto.createHash('sha256').update(t).digest('hex');
  const start=async game=>{const r=await call(LB,'POST',{action:'start',game});assert.equal(r.status,200);return r.body;};
  const age=(token,seconds)=>{const k=seedKey(token),r=JSON.parse(db.get(k));r.at-=seconds*1000;db.run(['SET',k,JSON.stringify(r),'EX','7200']);};
  const publicOnly=b=>{assert.ok(!JSON.stringify(b).includes(pid));const walk=v=>{if(!v||typeof v!=='object')return;for(const[k,x]of Object.entries(v)){assert.ok(!['pid','owner'].includes(k),'private field '+k);walk(x);}};walk(b);};
