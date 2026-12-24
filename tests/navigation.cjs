@@ -7,4 +7,8 @@ async function gallery(page){
   await page.locator('body.pf-gallery #grid').waitFor();
 }
 async function more(page){if(await page.locator('#pf-more-menu').isVisible())return;await gallery(page);await page.locator('#pf-gallery-more').click();}
-module.exports={gallery,more};
+async function item(page,group,choice){
+  await page.locator('[data-item="'+group+'"]').click();
+  await page.locator('[data-item="'+choice+'"]').click();
+}
+module.exports={gallery,more,item};
