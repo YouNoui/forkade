@@ -55,7 +55,7 @@ DOCS = {
 }
 TPL = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} - FORKADE</title><meta name="theme-color" content="#0b0a10"><link rel="icon" href="icons/icon-192.png">
+<link rel="canonical" href="https://playforkade.com/{name}"><title>{title} - FORKADE</title><meta name="theme-color" content="#0b0a10"><link rel="icon" href="icons/icon-192.png">
 <style>
   body{{margin:0; font-family:"Consolas","SF Mono",ui-monospace,monospace; color:var(--text); line-height:1.45;
     background:radial-gradient(1200px 600px at 50% -10%,#10303a 0%,#0b0a10 60%); min-height:100dvh;}}
@@ -123,7 +123,7 @@ root = pathlib.Path(__file__).resolve().parent.parent / "web"
 for name, (eyebrow, title, intro, secs) in DOCS.items():
     version, updated = (TERMS_VERSION, TERMS_UPDATED) if name == "terms" else (VERSION, UPDATED)
     body = "\n".join(f"<h2>{html.escape(t)}</h2>\n<p>{x}</p>" for t, x in secs)
-    (root / f"{name}.html").write_text(TPL.format(title=title, eyebrow=eyebrow, version=version, updated=updated,
+    (root / f"{name}.html").write_text(TPL.format(name=name, title=title, eyebrow=eyebrow, version=version, updated=updated,
         intro=intro, sections=body, email=EMAIL,
         extra=DELETE_EXTRA if name == "delete" else "", script=DELETE_JS if name == "delete" else ""), encoding="utf-8")
     print("wrote", name + ".html")
