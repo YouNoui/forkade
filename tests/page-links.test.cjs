@@ -44,3 +44,25 @@ test('local page links and sitemap entries have a file, redirect or explicit rou
   }
   console.log(targets.size, 'distinct local paths checked, plus both room routes');
 });
+
+test('sitemap lists only indexable pages with a matching canonical URL', async t => {
+  const {app, restore} = require('./server.cjs')();
+  t.after(() => { app.close(); restore(); });
+  await new Promise(resolve => app.listen(0, '127.0.0.1', resolve));
+  const urls = Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+  assert.ok(urls.length > 0);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const url of urls) {
+    const {pathname} = new URL(url);
+    assert.equal(url, origin + pathname);
+    assert.doesNotMatch(pathname, /\.html$/);
+    const res = await fetch('http://127.0.0.1:' + app.address().port + pathname, {redirect:'manual'});
+    assert.equal(res.status, 200, url);
+    assert.doesNotMatch(res.headers.get('x-robots-tag') || '', /\b(noindex|none)\b/i, url);
+    const head = (await res.text()).split(/<\/head>/i)[0];
+    assert.doesNotMatch(head, /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\b(?:noindex|none)\b/i, url);
+    const canonicals = Array.from(head.matchAll(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi),
+      m => m[0].match(/\bhref=["']([^"']+)["']/i)?.[1]);
+    assert.deepEqual(canonicals, [url], url);
+  }
+});
